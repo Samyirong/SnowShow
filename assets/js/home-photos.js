@@ -166,21 +166,21 @@ window.SNOW_PLAY={
     36:["resorts/whistler/sunny-chairlift.webp", "晴空下的纜車線與寬闊雪坡"]
   },
   ridge:{
-    2026:["resorts/play/ridge-2026.webp", "惠斯勒群峰"],
-    2025:["resorts/play/ridge-2025.webp", "富良野盆地"],
+    2026:["resorts/play/ridge-2026.webp", "惠斯勒的雪峰"],
+    2025:["resorts/play/ridge-2025.webp", "北海道的雪原和山林"],
     2024:["resorts/play/ridge-2024.webp", "上越國際遠方的雪山"],
-    2023:["resorts/play/ridge-2023.webp", "岩原的山谷"],
-    2020:["resorts/nozawa-onsen/2020-07.webp", "野澤溫泉山頂的全景雪山"],
-    2019:["resorts/play/ridge-2019.webp", "斑尾山頂"],
-    2018:["resorts/play/ridge-2018.webp", "白馬谷地"],
-    2016:["resorts/play/ridge-2016.webp", "藏王雪原"],
+    2023:["resorts/play/ridge-2023.webp", "湯澤的群山"],
+    2020:["resorts/play/ridge-2020.webp", "陽光照亮的長野山稜"],
+    2019:["resorts/play/ridge-2019.webp", "斑尾山頂看下去的山谷"],
+    2018:["resorts/play/ridge-2018.webp", "白馬的雪山"],
+    2016:["resorts/play/ridge-2016.webp", "藏王的雪道和山林"],
     2015:["resorts/play/ridge-2015.webp", "二世谷的羊蹄山"],
-    2014:["resorts/appi-kogen/2014-02.webp", "2014 年安比高原：陽光穿透雪霧與針葉林"],
-    2013:["resorts/play/ridge-2013.webp", "白馬的天空"],
-    2012:["resorts/play/ridge-2012.webp", "積雪的山谷"],
-    2011:["resorts/play/ridge-2011.webp", "長野的落葉松林"],
+    2014:["resorts/play/ridge-2014.webp", "安比路上的岩手山"],
+    2013:["resorts/play/ridge-2013.webp", "八方尾根對面的白馬連峰"],
+    2012:["resorts/play/ridge-2012.webp", "積雪的山谷和溪流"],
+    2011:["resorts/play/ridge-2011.webp", "志賀高原的樹冰和群山"],
     2010:["resorts/play/ridge-2010.webp", "苗場對面的山稜"],
-    2008:["resorts/play/ridge-2008.webp", "美國的雪山"]
+    2008:["resorts/play/ridge-2008.webp", "Eldora 路上的雪山"]
   },
   chair:{
     2008:["resorts/play/chair-2008.webp", "2008 年，同伴們站在雪坡上"],

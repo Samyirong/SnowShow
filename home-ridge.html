@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="從 2008 到 2026，每個冬天都是一座山。拖動年份，看山的樣子慢慢改變。"
+      content="從 2008 到 2026，每個冬天都是一座山。往下滑，看十五座山一年一年長出來。"
     />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="SnowShow" />
@@ -13,13 +13,13 @@
     <meta property="og:title" content="稜線 — SnowShow" />
     <meta
       property="og:description"
-      content="從 2008 到 2026，每個冬天都是一座山。拖動年份，看山的樣子慢慢改變。"
+      content="從 2008 到 2026，每個冬天都是一座山。往下滑，看十五座山一年一年長出來。"
     />
     <meta property="og:url" content="https://samyirong.github.io/SnowShow/home-ridge.html" />
     <meta property="og:image" content="https://samyirong.github.io/SnowShow/images/share/ridge.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="標題「冬天，長成了山。」與藍色稜線下的惠斯勒雪山" />
+    <meta property="og:image:alt" content="標題「冬天，長成了山。」與十五座山連成的稜線" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="images/share/icon.svg?v=2" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="images/share/icon-180.png?v=2" />
@@ -41,15 +41,15 @@
     <script src="assets/js/home-ridge.js" defer></script>
   </head>
   <body>
-<a class="skip" href="#winters">跳到主要內容</a>
-<div class="hero">
+<a class="skip" href="#more">跳到主要內容</a>
+<div class="climb"><div class="hero">
  <header><a class="logo" href="index.html">SnowShow</a><nav aria-label="主要導覽"><a href="snowmap.html">雪場地圖</a><a href="resort.html">雪場風景</a><a href="video.html">雪上影像</a><a href="companions.html">一起滑過的我們</a><a href="#about">關於我</a></nav><details class="home-switch"><summary>換首頁樣式</summary><div><a href="index.html" data-home="cabin">雪具間</a><a href="home-ridge.html" data-home="ridge" aria-current="page">稜線</a><a href="home-ten-seconds.html" data-home="ten-seconds">十秒</a><a href="home-one-day.html" data-home="one-day">一天</a><a href="home-photo-wall.html" data-home="photo-wall">合照</a><a href="home-ticket.html" data-home="ticket">雪票</a><a href="home-snow-map.html" data-home="snow-map">雪地圖</a><a href="home-ski-run.html" data-home="ski-run">滑下去</a><a href="home-goggles.html" data-home="goggles">雪鏡</a><a href="home-snow-globe.html" data-home="snow-globe">雪花球</a><a href="home-chairlift.html" data-home="chairlift">纜車</a><a href="home-inn.html" data-home="inn">旅館</a><a href="home-classic.html" data-home="classic">經典</a></div></details></header>
  <h1>冬天，<br>長成了山。</h1>
- <div class="ridge" aria-hidden="true"><div class="peaks"></div><div class="pin"><b></b></div></div>
- <div class="base"><input type="range" min="2008" max="2026" step="1" value="2026" aria-label="選擇冬天"><div class="now" aria-live="polite"></div></div>
-</div>
-<main>
-<section class="wrap" id="winters"><h2>十五個冬天，一座山</h2><p class="lead">上面的稜線是用滑雪紀錄畫的：那年去的雪場越多，山就越高。拉動年份，換一個冬天看。</p><div id="list"></div></section>
+ <div class="when"><b></b><ul></ul></div>
+ <div class="ridge" aria-hidden="true"><canvas class="peaks"></canvas><div class="pin"><b></b></div></div>
+ <div class="base"><div class="grow"><p>往下滑，一年長一座。<br>去的雪場越多，山越高。</p><button type="button" class="all">直接看整座山</button></div><div class="look"><input type="range" min="2008" max="2026" step="1" value="2026" aria-label="選擇冬天"><p>十五個冬天，長成這片山。左右拉，回去看任何一年。</p></div></div>
+</div></div>
+<main id="more">
 <a class="film" href="video.html"><img src="images/resorts/whistler/misty-forest-trail.webp" alt="薄霧環繞的雪道與覆雪針葉林" loading="lazy"><div><h2>有些風景，<br>動起來才完整。</h2><p>每座雪場留一小段，大約十秒。</p><span>觀看雪場短片</span></div></a>
 <section class="wrap us"><div><h2>一起滑過的我們</h2><p class="lead" style="margin-bottom:20px">從 2008 年的 Eldora，到 2026 年的惠斯勒。</p><a class="more" href="companions.html">翻開同行合照</a></div><a href="companions.html"><img src="images/resorts/play/extra-ridge-friends.webp" alt="2018 白馬，五位夥伴站在雪山前" loading="lazy"></a></section>
 <section class="about" id="about"><div class="wrap"><div><h2>寫程式，也寫自己的雪道。</h2><p>我是 Sam Chen，一個熱愛單板滑雪的程式設計師。從日本的粉雪到更遠的山脈，每趟旅行都是一次重新充電。</p><a class="more" href="https://www.instagram.com/yirong310/" target="_blank" rel="noopener noreferrer">在 Instagram 找到我</a></div><img src="images/profile/sam-whistler.webp" alt="Sam 在惠斯勒雪地手持單板的個人照" loading="lazy"></div></section>
