@@ -2,8 +2,8 @@
 body{background:var(--snow);color:var(--ink);font:17px/1.8 "Instrument Sans","Chocolate Classical Sans",sans-serif}
 h1,h2,h3{font-weight:400}
 :focus-visible{outline:3px solid var(--cobalt);outline-offset:4px}
-/* .climb 很長，.hero 黏在畫面上；往下捲時山一座一座長出來 */
-.climb{height:720svh}.hero{background:linear-gradient(#c3d7f2,#e4eefb 62%);height:100svh;min-height:560px;display:flex;flex-direction:column;position:sticky;top:0;overflow:hidden;--title:1}
+/* .climb 很長，.hero 黏在畫面上；往下捲時山一座一座長出來。手機網址列收起時會多露出一條，底色和下方色塊相同 */
+.climb{height:720svh;background:var(--ink)}.hero{background:linear-gradient(#c3d7f2,#e4eefb 62%);height:100svh;min-height:560px;display:flex;flex-direction:column;position:sticky;top:0;overflow:hidden;--title:1}
 header{display:flex;justify-content:space-between;align-items:center;padding:22px 4vw;position:relative;z-index:3;gap:24px}
 .logo{font-size:22px;font-weight:700;letter-spacing:-.02em}
 header nav{display:flex;gap:26px;font-size:16px}header nav a{padding:8px 0;white-space:nowrap}header nav a:hover{text-decoration:underline;text-underline-offset:6px}
@@ -18,8 +18,8 @@ h1{font-size:clamp(52px,8.2vw,132px);line-height:1.12;letter-spacing:-.02em;opac
 .pin b{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-size:24px;font-weight:600;line-height:1;padding-bottom:8px}
 .base{margin-top:auto;height:112px;background:var(--ink);color:#fff;position:relative;z-index:3}.base p{line-height:1.6}
 .grow{height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:0 4vw}.whole .grow,.hero:not(.whole) .look{display:none}
-.all{flex:none;min-height:52px;padding:0 26px;border:0;border-radius:4px;background:var(--glow);color:var(--ink);font-weight:600}.all:hover{background:#ffcbb9}
-.look p{padding:2px 4.5% 0}
+.all{touch-action:manipulation;flex:none;min-height:52px;padding:0 26px;border:0;border-radius:4px;background:var(--glow);color:var(--ink);font-weight:600}@media(hover:hover){.all:hover{background:#ffcbb9}}
+.look p{padding:2px 4.5% 0}.look span{display:inline-block}
 .base input{display:block;width:calc(91% + 26px);margin:8px calc(4.5% - 13px) 0;height:44px;appearance:none;background:none;cursor:ew-resize}
 .base input::-webkit-slider-runnable-track{height:2px;background:#ffffff66}
 .base input::-webkit-slider-thumb{appearance:none;width:26px;height:26px;margin-top:-12px;border-radius:50%;background:var(--glow)}

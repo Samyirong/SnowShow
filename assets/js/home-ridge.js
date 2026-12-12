@@ -41,7 +41,7 @@ function loop(ts){raf=0;const dt=Math.min(.05,(ts-t0)/1000||.016);t0=ts;read();
  if(still)q=p;else{const s=(p-q)*Math.min(1,dt*7);q+=cl(s,-dt*9,dt*(q<0?1.1:7));if(q<0&&p-q>.0)q=Math.min(p,q+dt*.35);if(Math.abs(p-q)<.0015)q=p}
  year(free??cl(Math.round(q+.18),0,last));if(fade<1)fade=imgs[now]?.ok?cl(fade+dt/.32):0;paint();if(q!==p||fade<1)raf=requestAnimationFrame(loop);else t0=0}
 function kick(){if(raf&&t0&&performance.now()-t0>400){cancelAnimationFrame(raf);raf=0}if(!raf)raf=requestAnimationFrame(loop)}
-function size(){const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h||(w===W&&h===H))return;W=w;H=h;phone=innerWidth<800;scale=phone?.62:.96;const D=Math.min(phone?2:1.5,devicePixelRatio||1);cv.width=W*D;cv.height=H*D;c.setTransform(D,0,0,D,0,0);kick()}
+function size(){const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h||(w===W&&h===H))return;W=w;H=h;phone=innerWidth<800;scale=phone?.56:.96;const D=Math.min(phone?2:1.5,devicePixelRatio||1);cv.width=W*D;cv.height=H*D;c.setTransform(D,0,0,D,0,0);kick()}
 // 整座山長完後，左右拉或用方向鍵回去看任何一年
 const pick=i=>{free=cl(i,0,last);kick()},nearest=y=>years.reduce((a,b,i)=>Math.abs(b-y)<Math.abs(years[a]-y)?i:a,0);
 const at=e=>{if(!hero.classList.contains('whole'))return;const v=view(last),i=nearest(v.left+e.clientX/W*v.span);if(i!==now)pick(i)};

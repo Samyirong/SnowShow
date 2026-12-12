@@ -21,7 +21,7 @@ header nav{display:flex;gap:26px}header nav a{padding:8px 0;white-space:nowrap}h
 .times button{border:0;background:none;min-height:54px;min-width:36px;padding:0;font-size:17px;border-top:4px solid transparent;white-space:nowrap}
 .times button[aria-current]{font-weight:700;border-color:currentColor}
 /* 捲動版：畫面固定，照片與天色隨捲動交疊 */
-.live{height:calc(var(--n)*120svh)}
+.live{height:calc(var(--n)*120svh);background:var(--sky)}
 .live .pin{position:sticky;top:0;height:100svh;min-height:560px;overflow:hidden;background:var(--sky)}
 .live .scene{position:absolute;inset:0;height:auto;min-height:0;background:none;opacity:0;visibility:hidden}
 .live .scene img{bottom:54px;height:calc(80% - 54px)}
