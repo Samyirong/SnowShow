@@ -1,0 +1,30 @@
+{
+  "id": "./",
+  "name": "SnowShow",
+  "short_name": "SnowShow",
+  "description": "Sam Chen 的單板滑雪生活",
+  "lang": "zh-Hant",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#25695a",
+  "theme_color": "#25695a",
+  "icons": [
+    {
+      "src": "images/share/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "images/share/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "images/share/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
