@@ -16,5 +16,7 @@ window.SNOW_HOME=(()=>{
   '美國':'<path fill="#fff" d="M0 0h30v20H0z"/><path stroke="#b22234" stroke-width="2.2" d="M0 1.100h30M0 5.500h30M0 10h30M0 14.500h30M0 18.900h30"/><path fill="#3c3b6e" d="M0 0h13v11H0z"/><path stroke="#fff" stroke-width="1.300" stroke-dasharray="1.300 1.900" d="M1.700 2.500h11M1.700 5.500h11M1.700 8.500h11"/>',
   '澳洲':'<path fill="#012169" d="M0 0h30v20H0z"/><path stroke="#fff" stroke-width="2.4" d="M0 0l15 10M15 0L0 10"/><path stroke="#e4002b" stroke-width="1" d="M0 0l15 10M15 0L0 10"/><path stroke="#fff" stroke-width="4" d="M7.500 0v10M0 5h15"/><path stroke="#e4002b" stroke-width="2.200" d="M7.500 0v10M0 5h15"/>'+star(7.5,15,3)+star(22.5,3.5,1.7)+star(18.500,8.500,1.7)+star(26.500,7.500,1.7)+star(22.5,16,2)};
   const flag=(n,at='')=>`<svg class="flag" ${at} viewBox="0 0 30 20" aria-hidden="true">${flags[n]}<path d="M.5.5h29v19H.5z" fill="none" stroke="#163a52"/></svg>`;
-  return{R,G,gallery,years,byYear,small,short,img,flag};
+  // 每種玩法自己的照片，清單在 home-photos.js
+  const play=(page,key)=>{const a=window.SNOW_PLAY?.[page]?.[key];return a&&{src:'images/'+a[0],alt:a[1]}};
+  return{R,G,play,gallery,years,byYear,small,short,img,flag};
 })();

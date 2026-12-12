@@ -1,6 +1,6 @@
 (()=>{
-const {R,gallery,short,small}=SNOW_HOME,$=s=>document.querySelector(s),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const all=R.map(r=>({r,p:r.id===34?{src:'images/companions/2008-eldora.webp',alt:'Eldora 同行合照'}:gallery(r).photos?.[0],href:r.id===34?'companions.html?year=2008':'resort.html?id='+r.id})).filter(a=>a.p);
+const {R,play,short,small}=SNOW_HOME,$=s=>document.querySelector(s),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const all=R.map(r=>({r,p:play('globe',r.id),href:r.id===34?'companions.html?year=2008':'resort.html?id='+r.id})).filter(a=>a.p);
 let bag=[],now=null;const draw1=()=>{if(!bag.length)bag=all.filter(a=>a!==now).sort(()=>Math.random()-.5);return bag.pop()};
 const load=a=>a.q||(a.q=new Promise(ok=>{const i=new Image(),s=innerWidth<800?small(a.p.src):a.p.src;i.onload=()=>ok(i.src);i.onerror=()=>{if(i.dataset.f)return ok(i.src);i.dataset.f=1;i.src=a.p.src};i.src=s}));
 const globe=$('.globe'),ball=$('.ball'),im=$('.ball img'),cv=$('.ball canvas'),c=cv.getContext('2d');let S,D,raf=0,t0=0,energy=0,white=0,next=null,ready=null,ox=0,oy=0,vx=0,vy=0,grab=null,ang=0;

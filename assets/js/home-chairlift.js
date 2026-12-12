@@ -1,8 +1,8 @@
 (()=>{
-const {small}=SNOW_HOME,$=s=>document.querySelector(s),still=matchMedia('(prefers-reduced-motion:reduce)').matches,ride=$('.ride'),stage=$('.stage');
+const {small,years,play}=SNOW_HOME,$=s=>document.querySelector(s),still=matchMedia('(prefers-reduced-motion:reduce)').matches,ride=$('.ride'),stage=$('.stage');
 // 對面下山的吊椅，每一張坐著一年的同伴
-const P=[[2008,'2008-eldora'],[2010,'2010-cimg3224'],[2011,'2011-r0027244'],[2012,'2012-img_2814'],[2013,'2013-img_3221'],[2014,'2014-img_1048'],[2015,'2015-img_1312'],[2016,'2016-niseko'],[2018,'2018-1517112451307'],[2019,'2019-20190127_092917'],[2020,'2020-nagano'],[2023,'2023-1674910258622_original'],[2024,'2024-img_1199'],[2025,'2025-img_2661'],[2026,'2026-whistler-mountains']];
-$('.seats').innerHTML=P.map(([y,f])=>`<div class="seat"><svg viewBox="0 0 500 560" aria-hidden="true"><path d="M250 0V70M250 70L24 150V500H476V150Z" fill="none" stroke="#f0642a" stroke-width="14" stroke-linejoin="round"/><circle cx="250" cy="4" r="15" fill="#2f1a3d"/><path d="M10 486H490V552H10Z" fill="#2f1a3d"/></svg><a href="companions.html?year=${y}"><img src="images/companions/${f}.webp" alt="${y} 年的同行合照" ${y>2010?'loading="lazy"':''}></a><b>${y}</b></div>`).join('');
+const P=years;
+$('.seats').innerHTML=P.map(y=>{const p=play('chair',y);return`<div class="seat"><svg viewBox="0 0 500 560" aria-hidden="true"><path d="M250 0V70M250 70L24 150V500H476V150Z" fill="none" stroke="#f0642a" stroke-width="14" stroke-linejoin="round"/><circle cx="250" cy="4" r="15" fill="#2f1a3d"/><path d="M10 486H490V552H10Z" fill="#2f1a3d"/></svg><a href="companions.html?year=${y}"><img src="${innerWidth<800?small(p.src):p.src}" onerror="this.onerror=null;this.src='${p.src}'" alt="${p.alt}" ${y>2010?'loading="lazy"':''}></a><b>${y}</b></div>`}).join('');
 const seats=[...document.querySelectorAll('.seat')],cv=$('.snow'),c=cv.getContext('2d'),flakes=Array.from({length:240},()=>({x:Math.random(),y:Math.random(),r:1+Math.random()*3.4,v:.05+Math.random()*.12}));
 // 手機停止捲動後，讓吊椅滑到最近的一張，照片不會停在切一半的位置
 let rest=0,moved=0;let W,H,w,p=0,q=null,sp=0,raf=0,seen=true,t0=0;const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ease=v=>v*v*(3-2*v);

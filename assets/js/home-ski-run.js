@@ -1,7 +1,7 @@
 (()=>{
-const {R,gallery,img,short}=SNOW_HOME,$=s=>document.querySelector(s),run=$('.run'),cv=$('canvas'),c=cv.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const {R,play,img,short}=SNOW_HOME,$=s=>document.querySelector(s),run=$('.run'),cv=$('canvas'),c=cv.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const last=r=>Math.max(...r.years),list=[...R].sort((a,b)=>last(a)-last(b)||a.lat-b.lat),years=[...new Set(list.map(last))];
-const pic=r=>r.id===34?{src:'images/companions/2008-eldora.webp',alt:'Eldora 同行合照'}:gallery(r).photos?.[0]||(r.id===13?{src:'images/resorts/okushiga/route-poster.webp',alt:'奧志賀的滑行路線'}:null),href=r=>r.id===34?'companions.html?year=2008':'resort.html?id='+r.id;
+const pic=r=>play('ski',r.id)||(r.id===13?{src:'images/resorts/okushiga/route-poster.webp',alt:'奧志賀的滑行路線'}:null),href=r=>r.id===34?'companions.html?year=2008':'resort.html?id='+r.id;
 const hash=(i,j)=>{const v=Math.sin(i*127.1+j*311.7)*43758.5453;return v-Math.floor(v)};
 let W,H,D,L,GW,gates,state='idle',x=0,y=0,turn=0,sp=0,track=[],puff=[],ptr=null,keys={},got=new Set(),t0=0,raf=0,seen=true,crash=0,yr=0;
 function size(){const b=run.getBoundingClientRect();W=b.width;H=b.height;D=Math.min(2,devicePixelRatio||1);cv.width=W*D;cv.height=H*D;L=Math.min(W*.4,430);GW=W<800?150:200;let gy=760,py=0;gates=list.map((r,i)=>{if(i&&last(r)!==last(list[i-1]))gy+=300;const g={r,y:gy,x:(i%2?1:-1)*(.15+.5*hash(i,3))*(L-GW*.4)};gy+=500;return g});if(!raf)draw()}

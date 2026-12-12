@@ -1,7 +1,7 @@
 (()=>{
-const {R,short}=SNOW_HOME,$=s=>document.querySelector(s),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const {R,play,short}=SNOW_HOME,$=s=>document.querySelector(s),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 // 挑中間夠深、擦開後對比明顯的橫式風景
-const S=[[36,'whistler/high-ridge-panorama','湛藍天空下綿延的高山雪稜'],[35,'kiroro/snow-monsters','藍天下被厚雪覆蓋的樹冰'],[14,'nozawa-onsen/2020-03','野澤溫泉晨光下的雪道與山稜'],[8,'ishiuchi-maruyama/blue-sky-valley','石打丸山藍天下的山谷'],[4,'furano/lone-tree','富良野雪原上的一棵樹'],[23,'hakuba-happo/2018-02','八方尾根的雪山'],[32,'niseko/2015-02','二世谷夕陽下的羊蹄山'],[3,'hoshino-tomamu/summit-panorama','星野山頂的雪景'],[36,'whistler/cloud-sea','惠斯勒山谷的雲海'],[30,'zao-onsen/2016-06','藏王溫泉的雪景'],[33,'appi-kogen/2014-02','安比高原的雪景']].map(([id,p,alt])=>({r:R.find(r=>r.id===id),src:'images/resorts/'+p+'.webp',alt}));
+const S=[36,14,8,4,23,32,3,30,33].map(id=>({r:R.find(r=>r.id===id),...play('goggles',id)}));
 const mask=$('.mask'),lens=$('.lens'),im=lens.querySelector('img'),cv=lens.querySelector('canvas'),c=cv.getContext('2d',{willReadFrequently:true}),tiny=document.createElement('canvas'),paths=document.querySelectorAll('.frame path');let W,H,D,i=0,open=false,busy=false,prev=null,ran=0,drops=[],raf=0;
 const load=k=>{const s=S[k%S.length];return s.p||(s.p=new Promise(ok=>{const n=new Image();n.onload=()=>ok(n);n.onerror=()=>ok(n);n.src=s.src}))};
 function shape(){const m=innerWidth<800,M=mask.getBoundingClientRect(),x=m?22:M.width*.06,y=m?122:92,w=M.width-2*x,h=M.height-y-(m?186:128),r=Math.min(h*.38,w*.2),n=m?.13:.1,nh=h*(m?.12:.2);W=w;H=h;Object.assign(lens.style,{left:x+'px',top:y+'px',width:w+'px',height:h+'px'});

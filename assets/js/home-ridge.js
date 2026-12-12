@@ -1,6 +1,6 @@
 (() => {
-const {years,byYear,short,img}=SNOW_HOME,$=s=>document.querySelector(s),r='images/resorts/',c='images/companions/';
-const photo={2026:r+'whistler/mountain-panorama',2025:r+'furano/frosted-ridge',2024:r+'ishiuchi-maruyama/blue-sky-valley',2023:r+'ishiuchi-maruyama/extra-layered-snow-peaks',2020:r+'nozawa-onsen/2020-06',2019:r+'myoko-suginohara/2019-04',2018:r+'hakuba-happo/2018-02',2016:r+'niseko/2016-01',2015:r+'niseko/2015-02',2014:r+'appi-kogen/2014-01',2013:c+'2013-img_3221',2012:c+'2012-img_2814',2011:c+'2011-r0027244',2010:c+'2010-cimg3224',2008:c+'2008-eldora'};
+const {years,byYear,short,img,play}=SNOW_HOME,$=s=>document.querySelector(s);
+const photo=Object.fromEntries(years.map(y=>[y,play('ridge',y).src]));
 const box=$('.peaks'),still=matchMedia('(prefers-reduced-motion:reduce)').matches,imgs={},count=Object.fromEntries(years.map(y=>[y,byYear(y).length]));let W,H,year=2026,shown=0,z=0;
 const pad=()=>innerWidth<800?.06:.045,X=y=>W*(pad()+(1-2*pad())*(y-2008)/18);
 const noise=x=>{let v=0,a=1,f=.011;for(let i=0;i<5;i++){v+=a*Math.abs(((Math.sin(x*f+i*9.1)*1.7+Math.sin(x*f*1.73+i*4))%1));a*=.52;f*=2.1}return v/2};
@@ -12,7 +12,7 @@ function draw(){const w=box.clientWidth,h=box.clientHeight;if(w===W&&h===H)retur
  box.style.clipPath=`path("${d}L${W} ${H}Z")`;const t=Math.min(...years.map(top_));box.style.setProperty('--h',H-t+'px');pin()}
 function pin(){const t=H-height(X(year)),l=year===2026?84:34,p=$('.pin');p.style.height=l+'px';p.style.transform=`translate(${X(year)}px,${t-l}px)`;$('.pin b').textContent=year;$('.pin b').style.marginLeft=Math.min(0,W-34-X(year))+'px'}
 // 先解碼再顯示，淡入時才不會停頓；手機用小圖，沒有小圖就退回原圖
-function load(y){if(imgs[y])return imgs[y];const im=new Image(),src=photo[y]+'.webp',s=innerWidth<800?src.replace('images/','images/small/'):src;im.alt='';im.draggable=false;im.src=s;box.append(im);
+function load(y){if(imgs[y])return imgs[y];const im=new Image(),src=photo[y],s=innerWidth<800?src.replace('images/','images/small/'):src;im.alt='';im.draggable=false;im.src=s;box.append(im);
  const ready=im.decode().catch(()=>{if(s===src)return;im.src=src;return im.decode().catch(()=>{})});return imgs[y]={im,ready}}
 function show(y){load(y).ready.then(()=>{if(y!==year||y===shown)return;const {im}=imgs[y],first=!shown;shown=y;im.style.zIndex=++z;im.classList.add('on');
  const done=()=>{if(shown===y)box.querySelectorAll('.on').forEach(i=>i!==im&&i.classList.remove('on'))};if(still||first)return done();im.animate({opacity:[0,1]},{duration:350,easing:'ease-out'}).finished.then(done,()=>{})})}
@@ -26,5 +26,5 @@ $('.ridge').addEventListener('pointermove',at);$('.ridge').addEventListener('poi
 // 略過沒有紀錄的年份，方向鍵才不會卡住
 $('.base input').addEventListener('keydown',e=>{const s={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key];if(s){e.preventDefault();pick(years[Math.max(0,Math.min(years.length-1,years.indexOf(year)+s))])}});
 $('.base input').addEventListener('input',e=>pick(+e.target.value));addEventListener('resize',draw);draw();pick(2026);
-$('#list').innerHTML=[...years].reverse().map(y=>`<div class="winter"><b>${y}</b><ul>${byYear(y).map(a=>`<li><a href="resort.html?id=${a.id}">${short(a)}</a></li>`).join('')}</ul>${img(photo[y]+'.webp','')}</div>`).join('');
+$('#list').innerHTML=[...years].reverse().map(y=>`<div class="winter"><b>${y}</b><ul>${byYear(y).map(a=>`<li><a href="resort.html?id=${a.id}">${short(a)}</a></li>`).join('')}</ul>${img(photo[y],'')}</div>`).join('');
 })();
