@@ -8,9 +8,9 @@ header{display:flex;justify-content:space-between;align-items:center;padding:22p
 header nav{display:flex;gap:26px;font-size:16px}header nav a{padding:8px 0;white-space:nowrap}header nav a:hover{text-decoration:underline;text-underline-offset:6px}
 h1{position:absolute;z-index:2;left:4vw;top:15%;font-size:clamp(52px,8.2vw,132px);line-height:1.12;letter-spacing:-.02em}
 .ridge{position:absolute;inset:0 0 132px;touch-action:pan-y;cursor:ew-resize}
-.ridge svg{width:100%;height:100%;display:block}
-.ridge image{opacity:0;transition:opacity .45s}.ridge image.on{opacity:1}
-.pin{position:absolute;width:2px;background:var(--ink);transition:left .3s,top .3s,height .3s;pointer-events:none}
+.peaks{position:absolute;inset:0}
+.peaks img{position:absolute;left:0;bottom:0;width:100%;height:var(--h);max-width:none;object-fit:cover;visibility:hidden}.peaks img.on{visibility:visible}
+.pin{position:absolute;left:0;top:0;width:2px;background:var(--ink);pointer-events:none}.pin.move{transition:transform .3s}
 .pin b{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-size:24px;font-weight:600;line-height:1;padding-bottom:8px}
 .base{margin-top:auto;height:132px;background:var(--ink);color:#fff;position:relative;z-index:3;display:grid;grid-template-rows:44px 1fr}
 .base input{width:calc(91% + 26px);margin:0 calc(4.5% - 13px);height:44px;appearance:none;background:none;cursor:ew-resize}
