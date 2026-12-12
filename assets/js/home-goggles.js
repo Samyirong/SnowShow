@@ -21,6 +21,6 @@ lens.addEventListener('pointerdown',e=>{if(busy)return;lens.setPointerCapture(e.
 const wait=ms=>new Promise(r=>setTimeout(r,still?0:ms));
 $('.wipe').onclick=async()=>{if(busy)return;busy=true;const n=Math.ceil(H/(brush()*.55));for(let q=0;q<n;q++){const y=(q+.5)*H/n,a=[0,y],b=[W,y+10];for(let s=0;s<6;s++){const f=k=>q%2?1-k/6:k/6;rub([a[0]+(b[0]-a[0])*f(s),y],[a[0]+(b[0]-a[0])*f(s+1),y]);await wait(14)}}busy=false;open=true;say()};
 $('.new').onclick=async()=>{if(busy)return;busy=true;const old=await load(i);drops=[];cv.style.transition='none';cv.style.opacity=0;const keep=cv.width;fog(old,['']);cv.offsetWidth;cv.style.transition='';cv.style.opacity=1;i=(i+1)%S.length;const n=await load(i);await wait(850);im.src=n.src;im.alt=S[i].alt;fog(n,[short(S[i].r)]);busy=false;say();load(i+1)};
-async function start(){shape();const n=await load(i);im.src=n.src;im.alt=S[i].alt;await document.fonts?.load('80px Iansui','把日常留在山下。').catch(()=>{});fog(n,W<700?['把日常','留在','山下。']:['把日常','留在山下。']);say();load(1)}
+async function start(){shape();const n=await load(i);im.src=n.src;im.alt=S[i].alt;await document.fonts?.load('80px Iansui','擦開霧就看見山。').catch(()=>{});fog(n,W<700?['擦開霧','就看見','山。']:['擦開霧','就看見山。']);say();load(1)}
 let w0=innerWidth;addEventListener('resize',()=>{if(innerWidth===w0)return;w0=innerWidth;start()});start();
 })();

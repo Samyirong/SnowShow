@@ -11,7 +11,7 @@ const S=[
 {"t": "入夜", "l": "雪還在下，去街上找晚餐。", "id": 21, "n": "赤倉溫泉", "y": 2019, "p": "akakura-onsen/2019-03", "a": "赤倉溫泉街的雪夜", "c": "#363028", "k": "#ffffff", "pos": "50% 75%"},
 {"t": "深夜", "l": "森林裡，有一盞燈。", "id": 4, "n": "富良野", "y": 2025, "p": "furano/warm-tent-night", "a": "雪林裡亮起暖光的帳篷", "c": "#070403", "k": "#ffffff", "pos": "50% 78%"}];
 const $=s=>document.querySelector(s),stage=$('.stage'),pin=$('.pin'),root=document.documentElement,N=S.length;
-pin.innerHTML=S.map((s,i)=>`<article class="scene" style="--c:${s.c};--t:${s.k};--pos:${s.pos||'50% 60%'}"><img src="images/resorts/${s.p}.webp" alt="${s.a}" ${i?'loading="lazy"':'fetchpriority="high"'}><div class="copy">${i?`<h2>${s.t}</h2>`:'<h1>把日常<br>留在山下。</h1>'}<p>${s.l}<br><a href="resort.html?id=${s.id}">${s.n}，${s.y}</a></p></div></article>`).join('')+`<div class="times" role="group" aria-label="跳到時段">${S.map((s,i)=>`<button type="button" data-i="${i}">${s.t}</button>`).join('')}</div>`;
+pin.innerHTML=S.map((s,i)=>`<article class="scene" style="--c:${s.c};--t:${s.k};--pos:${s.pos||'50% 60%'}"><img src="images/resorts/${s.p}.webp" alt="${s.a}" ${i?'loading="lazy"':'fetchpriority="high"'}><div class="copy">${i?`<h2>${s.t}</h2>`:'<h1>從天亮，<br>滑到天黑。</h1>'}<p>${s.l}<br><a href="resort.html?id=${s.id}">${s.n}，${s.y}</a></p></div></article>`).join('')+`<div class="times" role="group" aria-label="跳到時段">${S.map((s,i)=>`<button type="button" data-i="${i}">${s.t}</button>`).join('')}</div>`;
 const scenes=[...pin.querySelectorAll('.scene')],btn=[...pin.querySelectorAll('button')],rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
 const still=matchMedia('(prefers-reduced-motion:reduce)');let tick=0;
 const top0=()=>stage.getBoundingClientRect().top+scrollY,step=()=>(stage.offsetHeight-innerHeight)/(N-1);
