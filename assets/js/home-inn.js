@@ -15,7 +15,7 @@ const ROOMS=[
 [2024,'越後湯澤','柴火爐燒著，整間屋子都是暖的。','老屋客廳中央燒著柴火爐'],
 [2025,'北海道','兩座高塔，站在星野的雪山前。','藍天下的兩座高塔，後面是有雪道的山'],
 [2026,'惠斯勒','沙發留給滑累的人。','有大窗和沙發的客廳']
-].map(([y,at,line,alt])=>({y,at,line,alt}));
+].map(([y,at,line,alt])=>({y,at,line,alt})).reverse();
 // 房間裡的合照：年份、檔名編號、說明；地方和那年的房間不同時才另外寫。-s 是小圖
 const TABLES=[[2010,44,'圍著吃的一鍋'],[2010,73,'餐廳裡的大桌'],[2010,74,'鍋子上桌，先合照'],[2011,75,'冰柱旁的一餐'],[2012,46,'滑完先碰杯'],
 [2012,47,'面對雪道的早餐'],[2012,76,'大家靠過來'],[2013,52,'原木屋裡的晚餐'],[2013,77,'原木屋的餐廳'],[2013,78,'原木牆邊的一桌'],
@@ -52,7 +52,7 @@ const DISHES=[[2010,1,'咖哩飯'],[2010,43,'每樣都想點的櫥窗'],[2011,3,
 ].map(([y,n,name,at])=>({y,name,at:at||ROOMS.find(r=>r.y===y).at,src:`images/inn/dish-${String(n).padStart(2,'0')}.webp`}));
 const $=s=>document.querySelector(s),still=matchMedia('(prefers-reduced-motion:reduce)').matches,wait=ms=>new Promise(r=>setTimeout(r,ms));
 
-// 窗戶：最早兩年在閣樓，往下依序排到最近一年。第一次點開燈，再點一次走進去
+// 窗戶：最近兩年在閣樓，往下依序排到最早一年。第一次點開燈，再點一次走進去
 const night=$('.night'),say=$('.say'),btn=$('.all');
 ROOMS.forEach((r,i)=>{const b=r.b=document.createElement('button');b.type='button';b.className='win';b.innerHTML=`<span class="pane"><img src="images/inn/window-${r.y}.webp" alt=""><i></i><i></i></span><b>${r.y}</b>`;b.setAttribute('aria-label',`${r.y} 年，${r.at}，開燈`);b.onclick=()=>r.on?enter(i):light(r);(i<2?$('.attic'):$('.rooms')).append(b)});
 let running=false;
