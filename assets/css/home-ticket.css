@@ -18,6 +18,7 @@ h1{font-size:clamp(42px,6.4vw,104px);line-height:1.12}.intro p{max-width:17em}h1
 .front{display:block;width:100%;border:0;padding:44px 16px 14px;text-align:left;background:var(--c);color:var(--ink)}
 .front b{white-space:nowrap;position:absolute;right:14px;top:46px;writing-mode:vertical-rl;font-weight:400;font-size:var(--fs);line-height:1.15;max-height:calc(100% - 170px)}
 .front i{position:absolute;left:16px;top:46px;font-style:normal;font-size:16px;line-height:1.45}
+.flag{display:block;width:42px;height:28px;margin-bottom:8px}.back .flag{display:inline-block;width:24px;height:16px;margin:0 8px 0 0;vertical-align:-1px}
 .front em{position:absolute;left:0;right:0;bottom:0;padding:10px 16px 12px;font-style:normal;border-top:3px dotted var(--ink);font-size:15px;line-height:1.4;min-height:104px}
 .front em strong{display:block;font-weight:400;font-size:54px;line-height:1}
 .back{transform:rotateY(180deg);background:#fff;color:var(--ink);display:flex;flex-direction:column}

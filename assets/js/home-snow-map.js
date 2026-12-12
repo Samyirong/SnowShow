@@ -1,5 +1,5 @@
 (()=>{
-const {R,gallery,img}=SNOW_HOME,$=s=>document.querySelector(s),map=$('.map'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const {R,gallery,img,flag}=SNOW_HOME,$=s=>document.querySelector(s),map=$('.map'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 // 海岸線為手繪簡化版，只供辨認方位
 const coast=[
 [130.9,33.95,130.9,34.35,131.4,34.42,132.1,34.85,132.65,35.45,133.1,35.6,133.9,35.53,134.9,35.67,135.3,35.75,135.75,35.5,136,35.65,136.05,35.98,136.6,36.6,136.75,36.95,136.7,37.3,137.3,37.52,137,37.1,137,36.8,137.35,36.76,137.9,37.05,138.25,37.18,138.55,37.38,138.85,37.83,139.4,38.15,139.8,38.6,139.85,39.1,140.05,39.5,139.7,39.93,140,40.2,139.9,40.6,140.3,40.8,140.35,41.2,140.65,41.17,140.75,40.85,141.2,40.9,141.1,41.2,140.85,41.2,140.9,41.53,141.45,41.4,141.4,40.95,141.5,40.55,141.8,40.2,142,39.6,141.9,39.1,141.5,38.75,141.5,38.35,141.1,38.35,140.93,38,141.03,37.5,140.98,36.95,140.65,36.4,140.85,35.75,140.4,35.4,140.3,35.1,139.85,34.92,139.8,35.3,140.05,35.6,139.77,35.6,139.7,35.25,139.2,35.25,139.1,34.8,138.8,34.62,138.8,35.05,138.5,35,138.2,34.62,137.1,34.6,137,34.85,136.9,35.05,136.6,34.75,136.9,34.3,136.3,34.1,135.95,33.6,135.75,33.45,135.15,33.9,135.15,34.3,135.45,34.65,134.9,34.7,134.2,34.65,133.4,34.45,132.5,34.33,132.1,33.95,131.5,34],
@@ -18,14 +18,6 @@ const short=r=>({5:'布勒山',36:'惠斯勒',12:'燒額山',20:'樂天 ARAI'}[r
 const P=R.map(r=>{const[x,y]=far[r.id]||[r.lng,r.lat];return{r,x:wx(x),y:wy(y),a:Object.keys(area).find(k=>area[k].includes(r.id))}});
 const L=$('.land'),S=$('.snow'),c=L.getContext('2d'),s=S.getContext('2d'),pins=$('.pins'),MAX=3600,NEAR=1200;
 let W,H,D,V={x:0,y:0,k:60},home,raf=0;
-// 國旗用 SVG 畫（Windows 不顯示國旗表情符號），畫布 30×20，小尺寸下省略細節
-const star=(x,y,r)=>`<path fill="#fff" d="M${Array.from({length:14},(_,i)=>{const a=i*Math.PI/7-Math.PI/2,q=i%2?r*.45:r;return(x+Math.cos(a)*q).toFixed(1)+' '+(y+Math.sin(a)*q).toFixed(1)}).join('L')}Z"/>`;
-const flags={
-'日本':'<path fill="#fff" d="M0 0h30v20H0z"/><circle cx="15" cy="10" r="6" fill="#bc002d"/>',
-'加拿大':'<path fill="#fff" d="M0 0h30v20H0z"/><path fill="#d80621" d="M0 0h7.5v20H0zM22.5 0H30v20h-7.5zM15 3l1.5 2.8 1.6-.8-.7 4 2-2 .5 1.3 2-.3-.8 2.2.9.6-3.5 2.8.4 1.3-3.5-.5.1 3h-1l.1-3-3.5.5.4-1.3L8 10.800l.9-.6L8.100 8l2 .3.5-1.300 2 2-.7-4 1.600.8z"/>',
-'美國':'<path fill="#fff" d="M0 0h30v20H0z"/><path stroke="#b22234" stroke-width="2.2" d="M0 1.100h30M0 5.500h30M0 10h30M0 14.500h30M0 18.900h30"/><path fill="#3c3b6e" d="M0 0h13v11H0z"/><path stroke="#fff" stroke-width="1.300" stroke-dasharray="1.300 1.900" d="M1.700 2.500h11M1.700 5.500h11M1.700 8.500h11"/>',
-'澳洲':'<path fill="#012169" d="M0 0h30v20H0z"/><path stroke="#fff" stroke-width="2.4" d="M0 0l15 10M15 0L0 10"/><path stroke="#e4002b" stroke-width="1" d="M0 0l15 10M15 0L0 10"/><path stroke="#fff" stroke-width="4" d="M7.500 0v10M0 5h15"/><path stroke="#e4002b" stroke-width="2.200" d="M7.500 0v10M0 5h15"/>'+star(7.5,15,3)+star(22.5,3.5,1.7)+star(18.500,8.500,1.7)+star(26.500,7.500,1.7)+star(22.5,16,2)};
-const flag=(n,at='')=>`<svg class="flag" ${at} viewBox="0 0 30 20" aria-hidden="true">${flags[n]}<path d="M.5.5h29v19H.5z" fill="none" stroke="#163a52"/></svg>`;
 const peak=f=>`<svg viewBox="0 0 54 40" aria-hidden="true"><path d="M2 39 19 12l7 8L33 5l19 34Z" fill="#fff" stroke="#163a52" stroke-width="1.6" stroke-linejoin="round"/><path d="M33 5l19 34H36l-5-14 4-6Z M19 12l7 8 1 9-4 10H15l5-12Z" fill="#b5ccda"/><path d="M33 5V-13" stroke="#163a52" stroke-width="1.6"/>${flag(f,'x="33" y="-13" width="21" height="14"')}</svg>`;
 const sx=x=>(x-V.x)*V.k+W/2,sy=y=>(y-V.y)*V.k+H/2,els=new Map();
 function size(){const r=map.getBoundingClientRect();W=r.width;H=r.height;D=Math.min(2,devicePixelRatio||1);[L,S].forEach(e=>{e.width=W*D;e.height=H*D});const m=W<800;home=m?{x:3.4,y:-7.5+(H/2-200)/Math.min(W/9.4,(H-270)/11),k:Math.min(W/9.4,(H-270)/11)}:{x:2.4,y:-2.1,k:Math.min(H/10.6,W/13)}}
