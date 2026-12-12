@@ -1,0 +1,58 @@
+/* 雪夜裡的木造旅館：每扇窗一個雪季，一樓是食堂。--w 是旅館的寬度 */
+:root{--night:#33497c;--far:#465f98;--snow:#edf3fb;--wood:#6b4431;--dark:#3d2519;--glow:#ffd27a;--cloth:#b3322a;--pane:#93a7cd}
+body{background:var(--night);color:#fff;font:500 18px/1.8 "Noto Serif TC","Songti TC",serif}
+h1,h2,b{font-weight:900}:focus-visible{outline:3px solid var(--glow);outline-offset:3px}
+.night{position:relative;min-height:max(100svh,660px);overflow:hidden;display:flex;align-items:flex-end;justify-content:space-between;padding:80px 4vw 34px;--w:min(56vw,calc((max(100svh,660px) - 140px)/.83));background:radial-gradient(ellipse 70% 46% at 22% 100%,var(--far) 0 99.5%,#0000) no-repeat,radial-gradient(ellipse 60% 38% at 96% 100%,#3d558c 0 99.5%,#0000) no-repeat}
+.snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.yard{position:absolute;left:-4%;right:-4%;bottom:0;height:74px;background:var(--snow);border-radius:50% 50% 0 0/34px 34px 0 0}
+.words{position:relative;z-index:4;align-self:center;width:30vw;margin-bottom:8vh}.words h1{font-size:clamp(52px,6.6vw,112px);line-height:1.16;white-space:nowrap}.say{margin:18px 0 24px;min-height:5.4em;max-width:17em}
+.btns button{min-height:52px;padding:0 26px;border:0;border-radius:4px;background:var(--glow);color:var(--dark);font-weight:900;font-size:19px}.btns button:hover{background:#ffe3a8}
+.inn{position:relative;z-index:2;flex:none;width:var(--w);font-size:calc(var(--w)*.021)}
+.gable{position:relative;margin:0 -4%}.gable svg{display:block;width:100%}.attic{position:absolute;left:50%;bottom:2%;translate:-50% 0;display:flex;gap:calc(var(--w)*.02)}
+.wall{margin:0 5%;padding:calc(var(--w)*.016) 2% calc(var(--w)*.012);background:repeating-linear-gradient(90deg,var(--wood) 0 calc(var(--w)*.044),#5d3a29 calc(var(--w)*.044) calc(var(--w)*.047))}
+.rooms{display:grid;grid-template-columns:repeat(6,1fr);gap:calc(var(--w)*.012) calc(var(--w)*.016)}
+.win{display:block;width:100%;padding:0;border:0;background:none;color:#fff;text-align:center}.attic .win{width:calc(var(--w)*.125)}
+.win .pane{position:relative;display:block;aspect-ratio:5/4;overflow:hidden;border:calc(var(--w)*.006) solid var(--dark);background:var(--dark);transition:box-shadow .5s}
+.win img{width:100%;height:100%;object-fit:cover;filter:brightness(.25);transition:filter .5s}
+/* 兩片紙門，開燈後往兩邊滑開 */
+.win i{position:absolute;top:0;bottom:0;width:50%;background:linear-gradient(90deg,#0000 47%,#5c719f 47% 53%,#0000 53%),linear-gradient(#0000 31%,#5c719f 31% 35%,#0000 35% 64%,#5c719f 64% 68%,#0000 68%),var(--pane);border:1px solid #5c719f;transition:transform .55s cubic-bezier(.3,.8,.3,1) .12s,background-color .12s}
+.win i:first-of-type{left:0}.win i:last-of-type{right:0}.win:hover i{background-color:#b4c4e2}
+.win.on i{background-color:var(--glow)}.win.on i:first-of-type{transform:translateX(-88%)}.win.on i:last-of-type{transform:translateX(88%)}
+.win.on img{filter:none}.win.on .pane{box-shadow:0 0 calc(var(--w)*.03) calc(var(--w)*.006) #ffd27a8c}
+.win.on:hover .pane{box-shadow:0 0 0 3px var(--glow),0 0 calc(var(--w)*.04) calc(var(--w)*.01) #ffd27ab0}
+.win b{display:block;font-size:max(13px,1em);line-height:1.6}.win.on b{color:var(--glow)}
+.eave{height:calc(var(--w)*.034);margin:0 -1%;background:var(--snow);border-radius:calc(var(--w)*.02) calc(var(--w)*.02) calc(var(--w)*.008) calc(var(--w)*.008);box-shadow:0 calc(var(--w)*.01) 0 var(--dark)}
+.ground{display:grid;grid-template-columns:1fr 38% 1fr;margin:calc(var(--w)*.01) 5% 0;height:calc(var(--w)*.2);background:var(--dark)}
+.lattice{position:relative;margin:7% 8% 0;background:repeating-linear-gradient(90deg,#54341f 0 8%,#0000 8% 14%),#7c8fb8;transition:background-color 1s}.full .lattice{background-color:var(--glow)}
+.lamp{position:absolute;left:50%;top:8%;width:calc(var(--w)*.062);height:calc(var(--w)*.082);translate:-50% 0;border-radius:42%;background:repeating-linear-gradient(#0000 0 14%,#8c221c55 14% 17%),#c9564b;border-block:calc(var(--w)*.008) solid #241510;transition:.8s}.any .lamp{background-color:#ff9a5c;box-shadow:0 0 calc(var(--w)*.04) calc(var(--w)*.008) #ffb066a0}
+.noren{position:relative;border:0;padding:0;background:var(--glow);overflow:hidden}
+.peek{position:absolute;inset:0;background:linear-gradient(#0000 88%,#a8693b 88%),linear-gradient(#ffe3a8,#ffc65c)}
+.cloths{position:absolute;inset:0 0 22%;display:flex;gap:1.2%}.cloths b{flex:1;display:grid;place-items:center;background:var(--cloth);color:#fff;font-size:calc(var(--w)*.062);transform-origin:50% 0;transition:transform .5s cubic-bezier(.3,.8,.3,1)}
+.noren:hover .cloths b:first-child,.noren:focus-visible .cloths b:first-child{transform:skewX(7deg)}.noren:hover .cloths b:last-child,.noren:focus-visible .cloths b:last-child{transform:skewX(-7deg)}
+.noren.open .cloths b:first-child{transform:translateX(-72%) skewX(16deg)}.noren.open .cloths b:nth-child(2){transform:translateY(-84%)}.noren.open .cloths b:last-child{transform:translateX(72%) skewX(-16deg)}
+/* 食堂 */
+.diner{background:var(--cloth);overflow:hidden;padding:52px 0 60px;--p:clamp(140px,15vw,208px)}
+.dhead{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;padding:0 4vw 28px}.dhead h2{font-size:clamp(34px,3.9vw,60px)}.dhead p{flex:none;max-width:19em}
+.belt{position:relative;height:calc(var(--p) + 44px);background:linear-gradient(#0000 0 14px,#d9dfe6 14px calc(100% - 14px),#0000 0);border-block:14px solid #7a4a2c;touch-action:pan-y;cursor:grab;user-select:none}
+.plate{position:absolute;left:0;top:50%;width:var(--p);height:var(--p);margin-top:calc(var(--p)/-2);padding:calc(var(--p)*.055);border:0;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 calc(var(--p)*.02) #fff,0 5px 0 #0003;will-change:transform}
+.plate img,.big img{width:100%;height:100%;object-fit:cover;border-radius:50%;pointer-events:none}.plate img{transition:scale .25s}.plate:hover img{scale:1.05}.plate.gone{visibility:hidden}.plate:focus-visible{outline-color:var(--dark)}
+.table{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:end;padding:34px 4vw 0}
+.eat{display:flex;align-items:center;gap:36px}.big{flex:none;width:min(250px,30vw);aspect-ratio:1;border-radius:50%;border:3px dashed #ffffff80}.big.has{border:0;padding:14px;background:var(--c);box-shadow:inset 0 0 0 5px #fff}
+.what b{display:block;font-size:clamp(28px,3.2vw,46px);line-height:1.3}.what span{font-size:20px}
+.bill{display:flex;align-items:flex-end;gap:28px}.bill p{font-size:20px}.sum{display:block;text-wrap:balance}.again{margin-top:12px;min-height:46px;padding:0 20px;border:2px solid #fff;border-radius:4px;background:none;font-weight:900}.again:hover{background:#fff;color:var(--cloth)}
+.stack{display:flex;flex-wrap:wrap-reverse;align-content:flex-start;flex:none;width:214px;gap:0 10px}.stack span{display:flex;flex-direction:column-reverse}.stack i{width:100px;height:15px;margin-bottom:-2px;border-radius:4px 4px 50px 50px;background:var(--c);border-top:4px solid #fff}
+/* 走進房間 */
+.room{width:min(1180px,94vw);max-width:none;max-height:94svh;margin:auto;padding:0;border:0;background:var(--dark);color:#fff;overflow:auto}.room::backdrop{background:#1c2b50d9}
+.room .in{position:relative;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr)}.room figure{background:#241510;height:min(78svh,700px)}.room figure img{width:100%;height:100%;object-fit:contain}
+.note{display:flex;flex-direction:column;align-items:flex-start;padding:74px 30px 26px}.note h2{font-size:clamp(30px,3.2vw,46px)}.note h2 span{display:block;font-size:20px;font-weight:500}.line{margin:12px 0 20px}
+.ate{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:18px}.ate figure{height:auto;width:92px;background:none;font-size:14px;line-height:1.4;text-align:center}.ate figure img{height:92px;border-radius:50%;object-fit:cover;margin-bottom:6px}
+.lk{display:inline-flex;align-items:center;min-height:44px}.step{display:flex;gap:10px;width:100%;margin-top:auto;padding-top:18px}.step button{flex:1;min-height:48px;border:0;border-radius:4px;background:var(--wood)}.step button:hover{background:#845640}
+.shut{position:absolute;right:16px;top:14px;z-index:2;min-height:44px;padding:0 18px;border:0;border-radius:4px;background:var(--glow);color:var(--dark);font-weight:900}
+.next{max-width:none;width:100%;margin:0;padding-inline:4vw;background:var(--snow);color:#22335c}.about{background:#fff;color:#22335c}footer{background:#22335c}
+@media(max-width:800px){
+ .night{display:block;min-height:0;padding:108px 5vw 30px;--w:min(90vw,560px)}.words{width:auto;margin:0 0 14px}.words h1{font-size:min(14.5vw,76px)}.say{margin:8px 0 12px;min-height:3.6em;max-width:none}.btns button{min-height:48px}
+ .inn{margin:0 auto}.attic .win{width:calc(var(--w)*.15)}.attic{bottom:-7%}.wall{margin:0 3%;padding-top:calc(var(--w)*.05)}.rooms{grid-template-columns:repeat(3,1fr);gap:8px calc(var(--w)*.03)}.win b{font-size:15px}.win .pane{border-width:3px}
+ .ground{height:calc(var(--w)*.34);margin-inline:3%;grid-template-columns:1fr 50% 1fr}.cloths b{font-size:calc(var(--w)*.1)}.lamp{width:calc(var(--w)*.11);height:calc(var(--w)*.14)}
+ .diner{padding:60px 0 56px}.dhead{display:block;padding:0 5vw 26px}.dhead p{margin-top:10px}.table{grid-template-columns:1fr;gap:34px;padding:32px 5vw 0}.eat{gap:20px}.big{width:40vw}.what span,.bill p{font-size:17px}.stack{width:150px;gap:0 8px}.stack i{width:70px;height:12px}.bill{gap:20px}
+ .room{width:100vw;max-height:100svh;height:100svh}.room .in{grid-template-columns:1fr;min-height:100%;grid-template-rows:auto 1fr}.room figure{height:auto}.room>.in>figure img{height:auto;max-height:50svh}.ate figure{height:auto}.note{padding:20px 5vw 22px}.ate figure{width:76px}.ate figure img{height:76px}.next{padding-inline:5vw}}
+@media(prefers-reduced-motion:reduce){.snow{display:none}}

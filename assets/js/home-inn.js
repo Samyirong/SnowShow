@@ -1,0 +1,77 @@
+(()=>{
+// 每個雪季一扇窗：年份、地方、一句話、照片說明
+const ROOMS=[
+[2010,'苗場、神樂','窗邊一張小桌，兩張椅子。','飯店房間，窗邊擺著小桌和兩張椅子'],
+[2011,'長野','棉被沒折，人已經上山了。','飯店房間，床上的花棉被還沒折'],
+[2012,'苗場、神樂','滑完回家那天，江戶小路的燈籠亮著。','屋簷下掛著兩排亮著的白色燈籠'],
+[2013,'白馬','原木小屋，牆是一根一根的樹。','原木小屋的客廳，有皮沙發和木桌'],
+[2014,'安比高原','一桌長腳蟹，配上啤酒。','擺滿長腳蟹和啤酒的餐桌'],
+[2015,'北海道','一整排拉麵店，燈都還亮著。','夜裡亮著招牌的一排拉麵店'],
+[2016,'藏王','斜屋頂下的房間，沙發夠大家一起坐。','斜屋頂下的飯店房間，有沙發和床'],
+[2018,'白馬','路邊的樹，從樹根亮到樹梢。','雪地裡纏滿燈泡的樹'],
+[2019,'妙高','窗外是雪，屋裡爐火正旺。','燒著柴火爐的客廳，窗外積著厚雪'],
+[2020,'長野','被褥鋪好了，壁櫥裡還有好幾床。','榻榻米房間，鋪著三床被褥'],
+[2023,'越後湯澤','榻榻米上，棉被排成一排。','寬敞的榻榻米房間，棉被沿著窗排成一排'],
+[2024,'越後湯澤','柴火爐燒著，整間屋子都是暖的。','老屋客廳中央燒著柴火爐'],
+[2025,'北海道','雪地裡，一頂亮著燈的帳篷。','夜晚雪地上亮著黃光的帳篷'],
+[2026,'惠斯勒','沙發留給滑累的人。','有大窗和沙發的客廳']
+].map(([y,at,line,alt])=>({y,at,line,alt}));
+// 順序對應 images/inn/dish-01.webp 起的檔名
+const DISHES=[[2010,'咖哩飯'],[2010,'豬排咖哩'],[2011,'自助餐，什麼都拿一點'],[2011,'鮭魚便當'],[2012,'雪場裡的一碗丼飯'],[2013,'鮭魚卵海膽鮪魚丼'],[2013,'滿滿的海膽丼'],[2014,'長腳蟹'],[2014,'一盤一盤的小菜'],[2014,'霜淇淋'],[2015,'披薩','苗場、神樂'],[2015,'溏心蛋拉麵'],[2015,'白湯拉麵'],[2015,'海膽軍艦'],[2015,'一疊吃完的壽司盤'],[2016,'壽喜燒'],[2016,'蔬菜拉麵'],[2016,'叉燒拉麵','北海道'],[2016,'淋滿醬汁的蛋包飯','北海道'],[2018,'一鍋蛋粥'],[2018,'漢堡排'],[2018,'插著小旗子的咖哩'],[2018,'一人分一碗'],[2019,'大家的火鍋'],[2019,'滑完先乾杯'],[2020,'竹籃蕎麥麵'],[2020,'海苔叉燒拉麵'],[2020,'冒著煙的土鍋'],[2023,'炸豬排定食'],[2023,'滑蛋丼飯'],[2023,'醬油拉麵'],[2024,'一大碗草莓'],[2024,'厚切炸豬排'],[2024,'看著雪山吃午餐'],[2024,'山頂的霜淇淋'],[2025,'握壽司'],[2025,'味噌拉麵'],[2025,'厚切豬排咖哩'],[2025,'三杯啤酒'],[2026,'起司漢堡'],[2026,'一盤肉丸'],[2026,'牛排']]
+.map(([y,name,at],i)=>({y,name,at:at||ROOMS.find(r=>r.y===y).at,src:`images/inn/dish-${String(i+1).padStart(2,'0')}.webp`}));
+const $=s=>document.querySelector(s),still=matchMedia('(prefers-reduced-motion:reduce)').matches,wait=ms=>new Promise(r=>setTimeout(r,ms));
+
+// 窗戶：第一次點開燈，再點一次走進去
+const night=$('.night'),say=$('.say'),btn=$('.all');
+ROOMS.forEach((r,i)=>{const b=r.b=document.createElement('button');b.type='button';b.className='win';b.innerHTML=`<span class="pane"><img src="images/inn/window-${r.y}.webp" alt=""><i></i><i></i></span><b>${r.y}</b>`;b.setAttribute('aria-label',`${r.y} 年，${r.at}，開燈`);b.onclick=()=>r.on?enter(i):light(r);(i>11?$('.attic'):$('.rooms')).append(b)});
+let running=false;
+function light(r){r.on=true;r.b.classList.add('on');r.b.setAttribute('aria-label',`${r.y} 年，${r.at}，走進房間`);night.classList.add('any');const left=ROOMS.filter(a=>!a.on).length;
+ if(!left){night.classList.add('full');say.textContent='整間旅館都亮了。走進哪一晚都可以，肚子餓就掀開一樓的暖簾。';btn.hidden=true}
+ else if(!running)say.textContent=`${r.y} 年，${r.at}。${r.line}再點一次，走進去看看。`}
+btn.onclick=async()=>{if(running)return;running=true;for(const r of ROOMS.filter(a=>!a.on).sort(()=>Math.random()-.5)){if(r.on)continue;light(r);if(!still)await wait(170)}running=false};
+
+// 房間
+const room=$('.room');let at=0;
+function fill(i){at=(i+ROOMS.length)%ROOMS.length;const r=ROOMS[at];if(!r.on)light(r);const im=room.querySelector('figure img');im.src=`images/inn/room-${r.y}.webp`;im.alt=r.alt;$('#rt').innerHTML=`${r.y}<span>${r.at}</span>`;room.querySelector('.line').textContent=r.line;
+ room.querySelector('.ate').innerHTML=DISHES.filter(d=>d.y===r.y).map(d=>`<figure><img src="${d.src}" alt="">${d.name}</figure>`).join('');room.querySelector('.lk').href='companions.html?year='+r.y;
+ room.querySelectorAll('[data-go]').forEach(b=>{const n=ROOMS[(at+ +b.dataset.go+ROOMS.length)%ROOMS.length];b.textContent=`${b.dataset.go<0?'上一間':'下一間'} ${n.y}`});room.scrollTop=0}
+function enter(i){fill(i);room.showModal()}
+room.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)fill(at+ +g.dataset.go);else if(e.target===room||e.target.closest('.shut'))room.close()});
+room.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')fill(at-1);if(e.key==='ArrowRight')fill(at+1)});
+room.addEventListener('close',()=>ROOMS[at].b.focus({preventScroll:true}));
+
+// 暖簾
+const noren=$('.noren');noren.onclick=async()=>{noren.classList.add('open');if(!still)await wait(480);$('#diner').scrollIntoView({behavior:still?'instant':'smooth'});await wait(1300);noren.classList.remove('open')};
+
+// 迴轉台：盤子離開左邊就從右邊回來，被拿走的轉出畫面後由後面的補上
+const belt=$('.belt'),big=$('.big'),stack=$('.stack'),sum=$('.sum'),again=$('.again');let line=[],gap=200,seen=false,hold=0,drag=null,moved=0,taken=[];
+const order=DISHES.map((d,i)=>({d,k:i*17%DISHES.length})).sort((a,b)=>a.k-b.k).map(a=>a.d);
+order.forEach((d,i)=>{const b=d.b=document.createElement('button');d.c=['#1f5d8c','#e9a928','#2f7d5b','#7b4a9a','#1d2b4a'][i%5];b.type='button';b.className='plate';b.style.setProperty('--c',d.c);b.setAttribute('aria-label',`${d.name}，${d.y} 年，${d.at}`);b.innerHTML='<img alt="" draggable="false">';b.onclick=e=>{if(e.detail&&moved>8)return;take(d)};
+ b.onfocus=()=>{if(!b.matches(':focus-visible'))return;hold=performance.now()+6e4;if(!line.includes(d))return;shift(d.x-belt.clientWidth/2+gap/2)};b.onblur=()=>hold=0;belt.append(b)});
+function shift(n){const W=belt.clientWidth;line.forEach(d=>d.x-=n);line=line.filter(d=>!(taken.includes(d)&&(d.x<-gap||d.x>W)));if(!line.length)return;
+ const by=f=>line.reduce((m,d)=>f(m.x,d.x)===m.x?m:d);
+ for(let i=0;i<line.length;i++){const l=by(Math.min);if(l.x>=-gap)break;l.x=Math.max(by(Math.max).x+gap,W)}
+ for(let i=0;i<line.length&&n<0;i++){const l=by(Math.min),r=by(Math.max);if(l.x<=0||r.x<=W)break;r.x=l.x-gap}
+ line.forEach(d=>{d.b.style.transform=`translateX(${d.x.toFixed(1)}px)`;if(seen&&!d.in&&d.x<W+gap*2){d.in=1;d.b.firstChild.src=d.src}})}
+function measure(){gap=(belt.firstChild.offsetWidth||180)*1.16;line=order.filter(d=>!taken.includes(d));line.forEach((d,i)=>d.x=i*gap+gap*.1);shift(0)}
+function take(d){if(taken.includes(d))return;const back=document.activeElement===d.b&&d.b.matches(':focus-visible');taken.push(d);
+ if(!still){const f=d.b.getBoundingClientRect(),t=big.getBoundingClientRect(),g=d.b.cloneNode(true);g.removeAttribute('aria-label');g.setAttribute('aria-hidden','true');g.tabIndex=-1;g.style.cssText+=`;position:fixed;left:${f.left}px;top:${f.top}px;width:${f.width}px;height:${f.height}px;margin:0;transform:none;z-index:40;pointer-events:none;transform-origin:0 0`;document.body.append(g);g.animate([{transform:'none'},{transform:`translate(${t.left-f.left}px,${t.top-f.top}px) scale(${t.width/f.width})`}],{duration:420,easing:'cubic-bezier(.3,.8,.3,1)'}).onfinish=()=>{g.remove();serve(d)}}else serve(d);
+ d.b.classList.add('gone');if(back){const n=order.indexOf(d);for(let i=1;i<order.length;i++){const o=order[(n+i)%order.length];if(!taken.includes(o)){o.b.focus();break}}}count()}
+function serve(d){big.classList.add('has');big.style.setProperty('--c',d.c);big.innerHTML=`<img src="${d.src}" alt="">`;$('.what').innerHTML=`<b>${d.name}</b><span>${d.y} 年，${d.at}</span>`}
+function count(){const n=taken.length,y=new Set(taken.map(d=>d.y)).size;stack.innerHTML='';for(let i=0;i<n;i+=11){const s=document.createElement('span');s.innerHTML=taken.slice(i,i+11).map(d=>`<i style="--c:${d.c}"></i>`).join('');stack.append(s)}
+ sum.textContent=n===order.length?`${n} 盤全部吃完，${y} 個冬天都在肚子裡了。`:n?`今晚吃了 ${n} 盤，走過 ${y} 個冬天。`:'桌上還是空的。';again.hidden=!n}
+again.onclick=()=>{taken=[];order.forEach(d=>d.b.classList.remove('gone'));measure();big.className='big';big.innerHTML='';$('.what').innerHTML='<b>還沒拿</b><span>先拿一盤吧。</span>';count();belt.scrollIntoView({block:'center',behavior:still?'instant':'smooth'})};
+belt.addEventListener('pointerdown',e=>{drag={x:e.clientX,l:e.clientX};moved=0});
+addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x;moved=Math.max(moved,Math.abs(dx));if(moved>8){shift(drag.l-e.clientX);drag.l=e.clientX}});
+['pointerup','pointercancel'].forEach(t=>addEventListener(t,()=>{drag=null}));
+belt.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){e.preventDefault();shift(e.deltaX)}},{passive:false});
+const touch=matchMedia('(hover:none)').matches;let bt=0,br=0;const roll=t=>{br=0;const dt=Math.min(.05,(t-bt)/1000);bt=t;if(!drag&&t>hold&&(touch||!belt.matches(':hover')))shift(dt*46);if(seen)br=requestAnimationFrame(roll)};
+new IntersectionObserver(e=>{seen=e[0].isIntersecting;if(seen){shift(0);if(!still&&!br){bt=performance.now();br=requestAnimationFrame(roll)}}},{rootMargin:'200px'}).observe(belt);
+
+// 下雪
+const cv=$('.snow'),c=cv.getContext('2d');let W,H,D,F=[],vis=false,sr=0,st=0;
+function size(){D=Math.min(2,devicePixelRatio||1);W=night.clientWidth;H=night.clientHeight;cv.width=W*D;cv.height=H*D;F=Array.from({length:Math.min(130,W/8)},()=>({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.4,k:Math.random()*6}));measure()}
+const fall=t=>{sr=0;const dt=Math.min(.05,(t-st)/1000);st=t;c.setTransform(D,0,0,D,0,0);c.clearRect(0,0,W,H);c.fillStyle='#fffffff0';c.beginPath();for(const p of F){p.y+=dt*(16+p.r*13);p.x+=Math.sin(t/1400+p.k)*dt*12;if(p.y>H)p.y=-5;c.moveTo(p.x+p.r,p.y);c.arc(p.x,p.y,p.r,0,7)}c.fill();if(vis)sr=requestAnimationFrame(fall)};
+if(!still)new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis&&!sr){st=performance.now();sr=requestAnimationFrame(fall)}}).observe(night);
+new ResizeObserver(size).observe(night);size();count();
+})();

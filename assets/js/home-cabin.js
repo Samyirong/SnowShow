@@ -33,7 +33,7 @@
       ? "每玩一樣，就亮一顆燈。"
       : n < links.length
         ? `玩過 ${n} / ${links.length}，還有 ${links.length - n} 顆燈沒亮。`
-        : "十一顆燈都亮了，看看窗外。";
+        : "十二顆燈都亮了，看看窗外。";
   }
 
   let leaving = false;
