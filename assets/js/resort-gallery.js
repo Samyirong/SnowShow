@@ -1,4 +1,6 @@
 (() => {
+  const setImage =
+    window.snowImage || ((image, src) => void (image.src = src));
   const resorts = window.SNOW_RESORTS || [];
   const groups = window.SNOW_SHARED_GALLERIES || [];
   const albums = [...resorts.filter((r) => !r.sharedGalleryId), ...groups];
@@ -66,9 +68,9 @@
           link.href = photo.src;
           link.dataset.gallery = "";
           const image = document.createElement("img");
-          image.src = photo.src;
           image.alt = photo.alt;
           image.loading = "lazy";
+          setImage(image, photo.src);
           if (photo.position) image.style.objectPosition = photo.position;
           const caption = document.createElement("figcaption");
           caption.textContent =
@@ -135,9 +137,9 @@
       link.className = "scenery-card";
       if (resort.photos?.length) {
         const image = document.createElement("img");
-        image.src = resort.photos[0].src;
         image.alt = resort.photos[0].alt;
         image.loading = "lazy";
+        setImage(image, resort.photos[0].src);
         link.append(image);
       } else {
         const placeholder = document.createElement("div");

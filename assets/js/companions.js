@@ -2,6 +2,8 @@
   "use strict";
   const data = window.SNOW_COMPANIONS;
   if (!data) return;
+  const setImage =
+    window.snowImage || ((image, src) => void (image.src = src));
   const $ = (selector) => document.querySelector(selector);
   const create = (tag, className, text) => {
     const node = document.createElement(tag);
@@ -23,13 +25,13 @@
     link.dataset.openPhoto = photo.id;
     link.setAttribute("aria-label", "放大照片：" + photo.alt);
     const image = document.createElement("img");
-    image.src = photo.src;
     image.alt = photo.alt;
     image.width = photo.width;
     image.height = photo.height;
     image.loading = eager ? "eager" : "lazy";
     image.decoding = "async";
     if (eager) image.fetchPriority = "high";
+    setImage(image, photo.src);
     const expand = create("span", "friends-photo-expand", "↗");
     expand.setAttribute("aria-hidden", "true");
     link.append(image, expand);

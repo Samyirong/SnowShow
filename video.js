@@ -19,6 +19,25 @@
     if (text !== undefined) element.textContent = text;
     return element;
   };
+  const setPoster = (video) => {
+    video.poster = (
+      (window.matchMedia("(max-width: 760px)").matches && window.snowSmall) ||
+      String
+    )(video.dataset.poster);
+  };
+  // 影片捲到附近時才下載封面。
+  const posterObserver =
+    "IntersectionObserver" in window
+      ? new IntersectionObserver(
+          (entries) =>
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              setPoster(entry.target);
+              posterObserver.unobserve(entry.target);
+            }),
+          { rootMargin: "600px 0px" },
+        )
+      : null;
   let count = 0;
   const shownSources = new Set();
   selected.forEach((resort) => {
@@ -34,7 +53,9 @@
       video.playsInline = true;
       video.preload = "none";
       video.muted = true;
-      video.poster = clip.poster;
+      video.dataset.poster = clip.poster;
+      if (posterObserver) posterObserver.observe(video);
+      else setPoster(video);
       video.setAttribute("aria-label", displayName + " · " + clip.title);
       const source = create("source");
       source.src = clip.src;

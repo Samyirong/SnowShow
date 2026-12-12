@@ -15,6 +15,7 @@
   let tileLayer;
   let tileFailures = 0;
   const markerById = new Map();
+  const popupPhotos = new Map();
   // 以太平洋為中心，避免美洲負經度讓亞洲與美洲分散在地圖兩端。
   const position = (resort) => [
     resort.lat,
@@ -62,11 +63,11 @@
         const photoLink = document.createElement("a");
         photoLink.href = "resort.html?id=" + resort.id;
         const photo = document.createElement("img");
-        photo.src = resort.photos[0].src;
         photo.alt = resort.photos[0].alt;
         photo.className = "popup-scenery";
         photoLink.append(photo);
         popup.append(photoLink);
+        popupPhotos.set(resort.id, photo);
       }
       const galleryLink = document.createElement("a");
       galleryLink.href = resort.sharedGalleryId
@@ -99,6 +100,12 @@
       })
         .bindPopup(popup)
         .bindTooltip(resort.name, { direction: "top", offset: [0, -32] });
+      // 開啟彈出視窗時才下載照片。
+      marker.on("popupopen", () => {
+        const photo = popupPhotos.get(resort.id);
+        if (photo && !photo.src)
+          photo.src = (window.snowSmall || String)(resort.photos[0].src);
+      });
       marker.on("click", () => {
         list.querySelectorAll("button").forEach((button) => {
           button.setAttribute(
