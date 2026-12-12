@@ -1,0 +1,23 @@
+/* 雪場地圖、雪場風景、雪上影像、一起滑過的我們共用：和雪具間同一間屋子，綠木板牆、木層板、白標籤 */
+:root{--wall:#25695a;--groove:#1c5447;--wood:#dc9f55;--edge:#b0713a;--floor:#6b3b25;--ink:#15302a;--lamp:#ffcf3d;--snow:#f4fbff}
+body{background:var(--wall);color:#fff;font:500 18px/1.7 "Chiron GoRound TC",sans-serif}
+h1,h2,h3{font-weight:800}:focus-visible{outline:3px solid var(--lamp);outline-offset:4px}
+header .back{display:flex;align-items:center;min-height:44px;padding:0 16px;border-radius:4px;background:#fff;color:var(--ink);font-size:16px;font-weight:800;white-space:nowrap}header .back:hover{background:var(--lamp)}
+header nav [aria-current]{text-decoration:underline;text-decoration-color:var(--lamp);text-decoration-thickness:4px;text-underline-offset:8px}
+.wall{background:repeating-linear-gradient(90deg,var(--wall) 0 94px,var(--groove) 94px 98px)}
+.top{padding:124px 4vw 0}.top h1{font-size:clamp(48px,6.4vw,104px);line-height:1.12}.top p{margin-top:14px;font-size:20px}
+/* 一排小按鈕：選地方、選年份 */
+.chips{display:flex;flex-wrap:wrap;gap:10px}.chips button{min-height:46px;padding:0 18px;border:2px solid #fff;border-radius:23px;background:none;font-weight:800;white-space:nowrap}.chips button:hover{background:#ffffff26}.chips [aria-pressed=true],.chips [aria-pressed=true]:hover{border-color:var(--lamp);background:var(--lamp);color:var(--ink)}
+/* 白紙上的照片，一排一排，不裁切 */
+.paper{padding:4vw 4vw 80px;background:var(--snow);color:var(--ink)}
+.row{display:flex;gap:22px;margin-bottom:26px}.row figure{flex:var(--r) 1 0;min-width:0}.row button{display:block;width:100%;padding:0;border:0;background:#d5e4ea;aspect-ratio:var(--r);cursor:zoom-in}.row img{width:100%;height:100%;object-fit:cover}.row figcaption{margin-top:8px;font-size:17px;line-height:1.5}
+/* 放大看 */
+.viewer{width:100vw;height:100svh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#0d221d;color:#fff}.viewer[open]{display:grid;grid-template-rows:1fr auto}.viewer img{width:100%;height:100%;min-height:0;object-fit:contain}.viewer figure{min-height:0;touch-action:pan-y pinch-zoom}
+.bar{display:flex;align-items:center;gap:12px;padding:12px 4vw}.bar p{flex:1;line-height:1.5}.bar button{min-height:48px;padding:0 18px;border:0;border-radius:4px;background:#fff;color:var(--ink);font-weight:800;white-space:nowrap}.bar button:hover{background:var(--lamp)}
+footer{background:var(--floor)}footer a{text-decoration:underline;text-underline-offset:6px}
+[hidden]{display:none!important}
+@media(max-width:800px){body>header .back{position:absolute;right:5vw;top:8px}.wall{background:repeating-linear-gradient(90deg,var(--wall) 0 46px,var(--groove) 46px 48px)}
+ .top{padding:124px 5vw 0}.top h1{font-size:min(13vw,72px)}.top p{font-size:18px}
+ .chips{flex-wrap:nowrap;margin-inline:-5vw;padding:4px 5vw;overflow-x:auto;scrollbar-width:none}
+ .paper{padding:5vw 5vw 60px}.row{gap:12px;margin-bottom:20px}.row figcaption{font-size:16px}
+ .bar{flex-wrap:wrap;padding:10px 5vw 14px}.bar p{flex:1 0 100%;min-height:3em}.bar button{flex:1}}

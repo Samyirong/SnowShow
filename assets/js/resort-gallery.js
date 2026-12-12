@@ -1,190 +1,52 @@
 (() => {
-  const setImage =
-    window.snowImage || ((image, src) => void (image.src = src));
-  const resorts = window.SNOW_RESORTS || [];
-  const groups = window.SNOW_SHARED_GALLERIES || [];
-  const albums = [...resorts.filter((r) => !r.sharedGalleryId), ...groups];
-  const parameters = new URLSearchParams(window.location.search);
-  const requestedId = parameters.get("id");
-  const requestedGroup = parameters.get("group");
-  const galleryUrl = (album) =>
-    "resort.html?" +
-    (album.memberIds ? "group=" : "id=") +
-    encodeURIComponent(album.id);
-  const $ = (selector) => document.querySelector(selector);
-  if (requestedId !== null || requestedGroup !== null) {
-    const original = resorts.find((item) => String(item.id) === requestedId);
-    if (original?.sharedGalleryId) {
-      window.location.replace(
-        "resort.html?group=" + encodeURIComponent(original.sharedGalleryId),
-      );
-      return;
-    }
-    const resort =
-      requestedGroup !== null
-        ? groups.find((item) => item.id === requestedGroup)
-        : original;
-    $("#catalog").hidden = true;
-    $("#resort-detail").hidden = false;
-    if (!resort) {
-      $("#scenery-title").textContent = "找不到這座雪場";
-      $("#scenery-description").textContent =
-        "請回到雪場風景集，選擇要瀏覽的相簿。";
-      $("#scenery-pending").hidden = false;
-      $("#scenery-pending h2").textContent = "從地圖，重新出發。";
-      $("#scenery-pending p").textContent = "目前沒有對應的雪場紀錄。";
-      $("#detail-map-link").hidden = true;
-      return;
-    }
-    document.title = resort.name + "風景 — SnowShow";
-    $("#scenery-title").textContent = resort.name;
-    $("#scenery-eyebrow").textContent = resort.country + " / MOUNTAIN SCENES";
-    const photos = resort.photos || [];
-    $("#scenery-description").textContent =
-      resort.years.join(" · ") +
-      " 滑雪足跡" +
-      (photos.length
-        ? " / " + photos.length + " " + (resort.photoLabel || "張精選風景")
-        : " / 風景照片整理中");
-    $("#detail-map-link").href =
-      "snowmap.html?country=" + encodeURIComponent(resort.country);
-    $("#scenery-pending").hidden = photos.length > 0;
-    if (resort.sceneryNote && !photos.length)
-      $("#scenery-pending p").textContent = resort.sceneryNote;
-    if (resort.classificationNote) {
-      const note = document.createElement("p");
-      note.className = "small-note";
-      note.style.marginBottom = "24px";
-      note.textContent = resort.classificationNote;
-      $("#scenery-photos").before(note);
-    }
-    const renderPhotos = (year = "all") => {
-      $("#scenery-photos").replaceChildren();
-      photos
-        .filter((photo) => year === "all" || String(photo.year) === year)
-        .forEach((photo) => {
-          const figure = document.createElement("figure");
-          const link = document.createElement("a");
-          link.href = photo.src;
-          link.dataset.gallery = "";
-          const image = document.createElement("img");
-          image.alt = photo.alt;
-          image.loading = "lazy";
-          setImage(image, photo.src);
-          if (photo.position) image.style.objectPosition = photo.position;
-          const caption = document.createElement("figcaption");
-          caption.textContent =
-            (photo.year ? photo.year + " · " : "") +
-            photo.alt.replace(/^20\d{2} 年/, "");
-          link.append(image);
-          figure.append(link, caption);
-          $("#scenery-photos").append(figure);
-        });
-    };
-    const years = [
-      ...new Set(photos.map((photo) => photo.year).filter(Boolean)),
-    ].sort((a, b) => b - a);
-    if (years.length > 1) {
-      const toolbar = document.createElement("div");
-      toolbar.className = "scenery-toolbar";
-      const label = document.createElement("label");
-      label.textContent = "照片年份 ";
-      const select = document.createElement("select");
-      select.id = "photo-year";
-      select.setAttribute("aria-label", "篩選照片年份");
-      for (const year of ["all", ...years]) {
-        const option = document.createElement("option");
-        option.value = year;
-        option.textContent = year === "all" ? "全部年份" : year + " 年";
-        select.append(option);
-      }
-      select.addEventListener("change", () => renderPhotos(select.value));
-      label.append(select);
-      toolbar.append(label);
-      $("#scenery-photos").before(toolbar);
-    }
-    renderPhotos();
-    return;
-  }
-  const render = () => {
-    const query = $("#scenery-search").value.trim().toLocaleLowerCase();
-    const country = $("#scenery-country").value;
-    const filtered = albums
-      .filter(
-        (resort) =>
-          (country === "全部" || resort.country === country) &&
-          (
-            resort.name +
-            (resort.memberNames || []).join(" ") +
-            resort.country +
-            resort.years.join(" ")
-          )
-            .toLocaleLowerCase()
-            .includes(query),
-      )
-      .sort(
-        (a, b) =>
-          Number(Boolean(b.photos?.length)) -
-            Number(Boolean(a.photos?.length)) ||
-          Math.max(...b.years) - Math.max(...a.years) ||
-          (a.memberIds?.[0] || a.id) - (b.memberIds?.[0] || b.id),
-      );
-    const gallery = $("#resort-catalog");
-    gallery.replaceChildren();
-    filtered.forEach((resort) => {
-      const link = document.createElement("a");
-      link.href = galleryUrl(resort);
-      link.className = "scenery-card";
-      if (resort.photos?.length) {
-        const image = document.createElement("img");
-        image.alt = resort.photos[0].alt;
-        image.loading = "lazy";
-        setImage(image, resort.photos[0].src);
-        link.append(image);
-      } else {
-        const placeholder = document.createElement("div");
-        placeholder.className = "scenery-placeholder";
-        const mountain = document.createElement("span");
-        mountain.textContent = "↟";
-        mountain.setAttribute("aria-hidden", "true");
-        const status = document.createElement("span");
-        status.textContent = "風景照整理中";
-        placeholder.append(mountain, status);
-        link.append(placeholder);
-      }
-      const body = document.createElement("div");
-      body.className = "scenery-card-body";
-      const meta = document.createElement("p");
-      meta.className = "eyebrow";
-      meta.textContent =
-        resort.country +
-        " / " +
-        resort.years.join(" · ") +
-        (resort.memberIds ? " / 連通行程・未逐張定位" : "");
-      const title = document.createElement("h2");
-      title.textContent = resort.name;
-      const count = document.createElement("span");
-      count.textContent = resort.photos?.length
-        ? resort.photos.length + " 張精選照片 ↗"
-        : "查看雪場紀錄 ↗";
-      body.append(meta, title, count);
-      link.append(body);
-      gallery.append(link);
-    });
-    const ready = new Set(
-      filtered
-        .filter((resort) => resort.photos?.length)
-        .map((resort) => resort.galleryGroup || resort.id),
-    ).size;
-    $("#scenery-count").textContent =
-      resorts.filter((r) => country === "全部" || r.country === country)
-        .length +
-      " 座雪場紀錄 · " +
-      ready +
-      " 本風景相簿（連通雪域各僅一個入口）";
-    $("#catalog-empty").hidden = filtered.length > 0;
-  };
-  $("#scenery-search").addEventListener("input", render);
-  $("#scenery-country").addEventListener("change", render);
-  render();
+const {$,small,make,picture,name,cover,when,places,chips,rows,viewer}=SnowRoom;
+const resorts=window.SNOW_RESORTS||[],all=[...resorts.filter(r=>!r.sharedGalleryId),...(window.SNOW_SHARED_GALLERIES||[])];
+const list=places(all).flatMap(({place,color,list})=>list.map(a=>({...a,place,color,label:name(a),cover:cover(a)})));
+const full=list.filter(a=>a.photos.length),bare=list.filter(a=>!a.photos.length);
+const link=(a,text)=>{const e=make('a','',text);e.href=`resort.html?${a.memberIds?'group':'id'}=${encodeURIComponent(a.id)}`;return e};
+const q=new URLSearchParams(location.search),id=q.get('id'),group=q.get('group');
+if(id!==null||group!==null)album();else shelves();
+
+// 相簿牆
+function shelves(){
+ let place='全部';const box=$('#shelves'),input=$('#find'),names=[...new Set(full.map(a=>a.place))];
+ chips($('#places'),['全部',...names].map(n=>[n,n]),place,n=>{place=n;draw()});
+ function card(a,n,of){
+  const li=make('li'),e=link(a),book=make('span','book'),inside=make('span','inside'),cover=make('span','cover'),tag=make('span','tag'),info=make('i');
+  // 電腦一排三本，湊不滿時最前面改成一排兩本；手機一排兩本，多出來的那本放大
+  if(of%3===1&&of>1?n<4:of%3===2?n<2:of===1)li.classList.add('wide');
+  if(!n||of%2===0&&n===of-1)li.classList.add('big');
+  book.style.setProperty('--c',a.color);const next=a.photos.find(p=>p!==a.cover),size='(max-width:800px) 90vw, 44vw';
+  // 封面底下那張要翻開才看得到，滑鼠移過來才載入
+  if(next)e.addEventListener('pointerenter',ev=>{if(ev.pointerType==='mouse'&&!inside.firstChild)inside.append(picture({...next,alt:''},size,false))});
+  cover.append(picture(a.cover,size));book.append(inside,cover);info.append(make('span','',when(a.years)+'，'),make('span','',`${a.photos.length} 張`));tag.append(make('b','',a.label),info);e.append(book,tag);li.append(e);return li}
+ function draw(){
+  const t=input.value.trim().toLocaleLowerCase(),hit=a=>(place==='全部'||a.place===place)&&[a.name,a.label,...(a.memberNames||[]),a.country,a.country==='日本'?a.place:'',...a.years].join(' ').toLocaleLowerCase().includes(t);
+  box.replaceChildren();let total=0;
+  for(const p of names){const set=full.filter(a=>a.place===p&&hit(a));if(!set.length)continue;total+=set.length;
+   const s=make('section','shelf'),ul=make('ul','albums');ul.append(...set.map((a,i)=>card(a,i,set.length)));s.append(make('h2','',p),ul);box.append(s)}
+  if(!total)box.append(make('p','none','架上沒有這一本，換個名字或年份找找看。'));
+  if(place==='全部'&&!t&&bare.length){const p=make('p','bare','去過，但還沒放照片的：');bare.forEach((a,i)=>p.append(i?'、':'',link(a,a.label)));box.append(p)}
+  $('#found').textContent=place==='全部'&&!t?'':`找到 ${total} 本相簿`}
+ input.oninput=draw;draw()}
+
+// 翻開的一本
+function album(){
+ const member=resorts.find(r=>String(r.id)===id);if(member?.sharedGalleryId){location.replace('resort.html?group='+encodeURIComponent(member.sharedGalleryId));return}
+ $('#catalog').hidden=true;$('#album').hidden=false;document.body.classList.add('open');
+ const a=list.find(a=>group!==null?a.memberIds&&a.id===group:!a.memberIds&&String(a.id)===id);
+ if(!a){$('#name').textContent='架上沒有這本相簿。';$('#when').textContent='回到相簿牆，再挑一本吧。';$('#tomap').hidden=$('.paper').hidden=true;return}
+ document.title=`${a.label}風景 — SnowShow`;$('#name').textContent=a.label;
+ $('#when').textContent=`${a.country==='日本'?a.place:a.country}，${a.years.join('、')}${a.photos.length?`，${a.photos.length} 張照片`:''}`;
+ $('#tomap').href='snowmap.html?id='+(a.memberIds?.[0]||a.id);
+ const why=$('#why');if(a.memberIds)why.textContent='這兩座雪場連在一起滑，照片分不出是在哪一座拍的，所以放在同一本。';else if(!a.photos.length)why.textContent='這座山滑過了，照片還沒放上來。';why.hidden=!why.textContent;
+ let shown=a.photos;const box=$('#photos'),years=[...new Set(a.photos.map(p=>p.year).filter(Boolean))].sort((x,y)=>y-x);
+ const words=p=>(years.length>1&&p.year?`${p.year}，`:'')+p.alt.replace(/^20\d{2} 年/,'').replace(/，未逐張定位|（影片擷取）/g,'');
+ const open=viewer(i=>{box.querySelectorAll('button')[i]?.focus({preventScroll:true});box.querySelectorAll('figure')[i]?.scrollIntoView({block:'nearest',behavior:'instant'})});
+ const draw=()=>rows(box,shown.map(p=>p.ratio||1.5),(k,size)=>{const f=make('figure'),b=make('button'),w=words(shown[k]);b.type='button';b.setAttribute('aria-label',`放大：${w}`);b.append(picture(shown[k],size,k>1));b.onclick=()=>open(shown.map(p=>({...p,words:words(p)})),k);f.append(b,make('figcaption','',w));return f});
+ if(years.length>1){$('#years').hidden=false;chips($('#years'),[['','全部年份'],...years.map(y=>[y,y])],'',y=>{shown=y?a.photos.filter(p=>p.year===y):a.photos;draw()})}
+ draw();small.addEventListener('change',draw);
+ // 上一本、下一本
+ const k=full.indexOf(a);[[-1,'上一本'],[1,'下一本']].forEach(([d,t])=>{const b=full[((k<0&&d<0?0:k)+d+full.length)%full.length],e=link(b),s=make('span','',b.label);s.prepend(make('small','',t));e.append(picture({...b.cover,alt:''},'50vw'),s);$('#turn').append(e)});
+}
 })();

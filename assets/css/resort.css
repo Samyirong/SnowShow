@@ -1,0 +1,31 @@
+/* 雪場風景：相簿照地方排在木層板上；翻開一本就是那座山的照片 */
+.lead{display:flex;justify-content:space-between;align-items:flex-end;gap:40px}.find{margin-top:26px}
+.lead input{width:260px;min-height:48px;padding:0 18px;border:0;border-radius:24px;background:#fff;color:var(--ink);font:inherit}.lead input::placeholder{color:#5b716b;opacity:1}
+.shelves{padding:10px 4vw 110px}.shelf{padding-top:64px}.shelf h2{font-size:clamp(30px,3.2vw,48px)}
+.albums{display:grid;grid-template-columns:repeat(6,1fr);gap:38px 44px;margin-top:22px}.albums li{position:relative;grid-column:span 2}.albums .wide{grid-column:span 3}
+/* 層板一段一段接起來，蓋住書和書中間的空隙 */
+.albums a{display:flex;flex-direction:column}.albums a:after{content:"";order:1;height:16px;margin:0 -22px;background:var(--wood);box-shadow:0 7px 0 var(--edge)}
+.book{position:relative;display:block;aspect-ratio:3/2;perspective:1500px}.albums .wide .book{aspect-ratio:16/9}
+.book>span{position:absolute;inset:0}.inside{padding:10px 10px 10px 26px;background:#fff;inset:8px 0 0 8px!important}.cover{border-left:20px solid var(--c);background:var(--c);transform-origin:0 50%;transition:transform .5s cubic-bezier(.3,.8,.3,1);box-shadow:inset 2px 0 0 #0003}
+.book img{width:100%;height:100%;object-fit:cover}
+.tag{position:relative;order:2;width:fit-content;max-width:100%;margin:19px auto 0;padding:3px 16px 5px;border-radius:4px;background:#fff;color:var(--ink);text-align:center;line-height:1.5}.tag b{display:block;font-size:22px;font-weight:800;line-height:1.35}.tag i{font-style:normal;font-size:16px}.tag i span{display:inline-block}
+.albums a:hover .tag,.albums a:focus-visible .tag{background:var(--lamp)}
+@media(hover:hover){.albums a:hover .cover{transform:rotateY(-38deg)}}.albums a:focus-visible .cover{transform:rotateY(-38deg)}
+.bare,.none{padding-top:56px}.bare a{text-decoration:underline;text-underline-offset:6px}
+/* 翻開的一本 */
+.open .top{padding-bottom:44px}.open .top h1{margin-top:6px}.ways{display:flex;flex-wrap:wrap;gap:4px 28px}.ways a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:6px}.open .chips{margin-top:22px}
+.why{max-width:36em;margin-bottom:28px}
+.paper h2{margin:50px 0 22px;font-size:clamp(30px,3.6vw,54px)}
+.films{display:flex;flex-wrap:wrap;gap:30px 22px}.films figure{flex:var(--r) 1 0;max-width:calc(var(--r)*min(62svh,460px))}.films video{width:100%;aspect-ratio:var(--r);background:var(--ink);object-fit:cover}.films figcaption{margin-top:8px;font-size:17px}.films a{text-decoration:underline}
+.turn{display:grid;grid-template-columns:1fr 1fr;background:var(--ink)}.turn a{position:relative;display:flex;align-items:flex-end;min-height:min(44vw,420px);padding:26px 4vw;overflow:hidden;font-size:clamp(26px,3.4vw,52px);font-weight:800;line-height:1.25}.turn a:last-child{justify-content:flex-end;text-align:right}.turn img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:scale .5s}.turn a:hover img{scale:1.04}.turn a:before{content:"";position:absolute;z-index:1;inset:40% 0 0;background:linear-gradient(#0d221d00,#0d221dd0)}.turn span{position:relative;z-index:2}.turn small{display:block;font-size:18px;font-weight:500}
+@media(min-width:801px) and (max-width:1100px){.albums{gap:34px 30px}}
+@media(max-width:800px){
+ .lead{display:block}.lead input{width:100%;margin-top:18px}.find{margin-top:14px}
+ .shelves{padding:0 5vw 80px}.shelf{padding-top:52px}.shelf h2{font-size:34px}
+ .albums,.albums:has(.wide){grid-template-columns:1fr 1fr;gap:28px 18px;margin-top:16px}.albums li,.albums .wide{grid-column:auto}.albums .big{grid-column:1/-1}
+ .albums a:after{height:12px;margin:0 -9px;box-shadow:0 5px 0 var(--edge)}.albums .big a:after{margin:0 -5vw}
+ .book,.albums .wide .book{aspect-ratio:1}.albums .big .book{aspect-ratio:3/2}.cover{border-left-width:12px}.inside{inset:5px 0 0 5px!important}
+ .tag{margin-top:13px;padding:2px 10px 4px}.tag b{font-size:19px}.big .tag b{font-size:22px}
+ .open .top{padding-bottom:30px}
+ .turn a{min-height:210px;padding:16px 5vw;font-size:23px}.turn small{font-size:16px}
+ .films figure{flex:none;width:100%}}

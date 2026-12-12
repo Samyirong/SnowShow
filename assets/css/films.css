@@ -1,0 +1,16 @@
+/* 雪上影像：木板牆上拉下來的投影幕，寬度跟著片子變；下面一排一排的片子 */
+.show{display:grid;grid-template-columns:minmax(0,33vw) 1fr;gap:3vw;min-height:max(100svh,640px);padding-bottom:50px}.show .top{padding-right:0}.top h1{font-size:clamp(40px,4.9vw,84px)}
+.plate{margin-top:40px}.plate b{display:block;font-size:clamp(28px,2.8vw,44px);font-weight:800;line-height:1.3}.plate p{margin:0;min-height:6.2em;font-size:18px}.plate span{display:block}
+.keys{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 12px}.keys button{min-height:48px;padding:0 18px;border:0;border-radius:24px;background:#fff;color:var(--ink);font-weight:800}#play{min-width:80px;background:var(--lamp)}.keys button:hover{background:#ffe694}.plate a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:6px}
+.screen{--h:min(68svh,660px);display:flex;flex-direction:column;align-items:center;padding:96px 4vw 0 0}
+.rod{width:100%;height:26px;border-radius:13px;background:var(--wood);box-shadow:0 6px 0 var(--edge);z-index:1}
+/* 幕布：白邊，底下一根木桿和拉環 */
+.sheet{position:relative;width:min(100%,calc(var(--r)*var(--h) + 44px));padding:26px 22px 30px;background:#fff;box-shadow:0 14px 30px #0d221d66;transition:width .6s cubic-bezier(.3,.8,.3,1);cursor:pointer;animation:drop 1s cubic-bezier(.3,.8,.3,1);transform-origin:50% 0}@keyframes drop{from{clip-path:inset(0 0 70%)}}
+.sheet:before{content:"";position:absolute;left:-10px;right:-10px;bottom:-12px;height:14px;border-radius:7px;background:var(--edge)}.sheet:after{content:"";position:absolute;left:50%;bottom:-44px;width:20px;height:20px;margin-left:-10px;border:4px solid #fff;border-radius:50%;box-shadow:0 -12px 0 -8px #fff}
+#film{width:100%;aspect-ratio:var(--r);max-height:var(--h);background:var(--ink);object-fit:cover}#oops{position:absolute;inset:auto 22px 30px;padding:12px;background:var(--ink)}
+#reel .row{gap:16px;margin-bottom:18px}#reel .row button{cursor:pointer}#reel [aria-pressed=true]{outline:6px solid var(--lamp)}#reel button:focus-visible{outline:4px solid #d8432f}#reel img{transition:scale .3s}#reel button{overflow:hidden}#reel button:hover img{scale:1.04}
+#reel figcaption{display:flex;flex-wrap:wrap;gap:0 10px;font-weight:800}#reel figcaption span{font-weight:500}
+.paper h2{margin-bottom:24px;font-size:clamp(30px,3.6vw,54px)}.long{display:flex;align-items:flex-end;gap:30px}.long video{width:100%;aspect-ratio:var(--r);background:var(--ink);object-fit:cover}.long figure{flex:0 1 calc(var(--r)*560px);min-width:0}.long figcaption{margin-top:8px}.paper #reel{margin-bottom:70px}
+@media(max-width:800px){.show{display:flex;flex-direction:column;min-height:0;gap:0;padding-bottom:40px}.show .top{display:contents}.show h1{order:0;padding:124px 5vw 0;font-size:min(12vw,68px)}.show .top>p{order:1;margin-top:10px;padding:0 5vw}.screen{order:2;--h:58svh;padding:22px 5vw 0}.plate{order:3;margin-top:56px;padding:0 5vw}.plate p{min-height:5.4em}.keys button{flex:1}
+ .rod{height:18px;box-shadow:0 5px 0 var(--edge)}.sheet{width:min(100%,calc(var(--r)*var(--h) + 24px));padding:18px 12px 20px}#reel .row{gap:10px;margin-bottom:14px}#reel figcaption{font-size:16px}
+ .long{gap:12px}.long figure{flex:var(--r) 1 0}.long figcaption{font-size:16px}.long{align-items:flex-start;flex-direction:column}.long figure{flex:none;width:min(100%,calc(var(--r)*64svh))}}

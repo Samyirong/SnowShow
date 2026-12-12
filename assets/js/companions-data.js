@@ -10,7 +10,7 @@ window.SNOW_COMPANIONS = {
     {
       "year": 2008,
       "place": "美國 · Eldora",
-      "title": "把一起滑過的冬天，從這裡翻起。",
+      "title": "最早的一張合照。",
       "text": "Eldora 的藍天與雪道，留下這張同行合照。翻開早年的一頁，把身邊的夥伴也一起留下。",
       "resorts": [
         34

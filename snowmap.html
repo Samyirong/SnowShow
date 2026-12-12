@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="探索 Sam 的 36 座滑雪足跡，以互動地圖搜尋日本、加拿大、美國與澳洲的雪場。"
+      content="滑過的 36 座雪場都釘在這張地圖上，從北海道、白馬到加拿大的惠斯勒。點一根圖釘，看那座山的照片。"
     />
-    <meta name="theme-color" content="#173e39" />
+    <meta name="theme-color" content="#25695a" />
     <title>雪場地圖 — SnowShow</title>
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="SnowShow" />
@@ -15,7 +15,7 @@
     <meta property="og:title" content="雪場地圖 — SnowShow" />
     <meta
       property="og:description"
-      content="探索 Sam 的 36 座滑雪足跡，以互動地圖搜尋日本、加拿大、美國與澳洲的雪場。"
+      content="滑過的 36 座雪場都釘在這張地圖上，從北海道、白馬到加拿大的惠斯勒。點一根圖釘，看那座山的照片。"
     />
     <meta property="og:url" content="https://samyirong.github.io/SnowShow/snowmap.html" />
     <meta property="og:image" content="https://samyirong.github.io/SnowShow/images/share/cover.jpg" />
@@ -28,121 +28,29 @@
     <meta name="apple-mobile-web-app-title" content="SnowShow" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400..800&family=Noto+Serif+TC:wght@600..700&display=swap"
-    />
-    <link
-      rel="stylesheet"
-      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-    />
-    <link rel="stylesheet" href="assets/css/site.css" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@500;800&display=swap" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="assets/css/home-shared.css" />
+    <link rel="stylesheet" href="assets/css/home-play.css" />
+    <link rel="stylesheet" href="assets/css/rooms.css" />
+    <link rel="stylesheet" href="assets/css/snowmap.css" />
     <script src="assets/js/image-variants.js" defer></script>
     <script src="assets/js/resorts.js" defer></script>
-    <script src="assets/js/site.js" defer></script>
-    <script
-      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
-      defer
-    ></script>
+    <script src="assets/js/rooms.js" defer></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
     <script src="assets/js/snowmap.js" defer></script>
   </head>
-  <body class="map-page">
-    <a class="skip-link" href="#main">跳到主要內容</a>
-    <header class="site-header">
-      <a class="brand" href="index.html" aria-label="SnowShow 首頁"
-        ><span class="brand-mark" aria-hidden="true">↟</span> SNOWSHOW<span
-          class="brand-dot"
-          >.</span
-        ></a
-      >
-      <nav class="site-nav" aria-label="主要導覽">
-        <a href="index.html">首頁</a
-        ><a href="snowmap.html" aria-current="page">雪場地圖</a
-        ><a href="resort.html">雪場風景</a><a href="video.html">雪上影像</a
-        ><a href="companions.html">一起滑過的我們</a><a href="index.html#about">關於我</a>
-      </nav>
-      <a
-        class="header-social"
-        href="https://www.instagram.com/yirong310/"
-        target="_blank"
-        rel="noopener noreferrer"
-        >Instagram ↗</a
-      >
-    </header>
-    <main id="main" class="map-main">
-      <div class="map-heading">
-        <div>
-          <p class="eyebrow">A PERSONAL ATLAS / 2008 — 2026</p>
-          <h1>每一座山，<br class="mobile-break" />都是一段故事。</h1>
-        </div>
-        <div class="map-stat">
-          <strong data-total-resorts>36</strong
-          ><span>座雪場 · <span data-total-countries>4</span> 個國家</span>
-        </div>
-      </div>
-      <div class="map-workspace">
-        <aside class="resort-sidebar" aria-label="搜尋與篩選雪場">
-          <div class="sidebar-tools">
-            <label class="search-label" for="resort-search"
-              >尋找雪上的回憶</label
-            >
-            <div class="search-box">
-              <span aria-hidden="true">⌕</span
-              ><input
-                id="resort-search"
-                type="search"
-                placeholder="搜尋雪場、國家或年份…"
-                autocomplete="off"
-              />
-            </div>
-            <div class="country-filters" role="group" aria-label="依國家篩選">
-              <button type="button" data-country="全部" aria-pressed="true">
-                全部</button
-              ><button type="button" data-country="日本" aria-pressed="false">
-                日本</button
-              ><button type="button" data-country="加拿大" aria-pressed="false">
-                加拿大</button
-              ><button type="button" data-country="美國" aria-pressed="false">
-                美國</button
-              ><button type="button" data-country="澳洲" aria-pressed="false">
-                澳洲
-              </button>
-            </div>
-            <div class="list-summary">
-              <span id="result-count" role="status">載入雪場清單…</span
-              ><span>按名稱定位 ↗</span>
-            </div>
-          </div>
-          <ul class="resort-list" id="resort-list"></ul>
-          <p class="no-results" id="no-results" hidden>
-            沒有符合的雪場。<br />試試其他名稱或年份，或選擇「全部」。
-          </p>
-        </aside>
-        <section class="map-stage" aria-label="互動雪場地圖">
-          <div
-            id="map"
-            role="region"
-            aria-label="日本、加拿大、美國與澳洲的滑雪足跡"
-          ></div>
-          <button id="reset-map" type="button" class="map-reset">
-            ↗ 顯示全部雪場
-          </button>
-          <div class="map-legend">
-            <span class="legend-dot"></span> 滑過的雪場
-            <span class="legend-note">點選圖釘查看紀錄</span>
-          </div>
-          <p id="map-error" class="map-error" hidden>
-            地圖暫時無法載入，請檢查網路後重新整理。<br />你仍可從清單查看全部雪場。
-          </p>
-        </section>
-      </div>
-      <p class="map-footnote">從一片粉雪，到世界另一頭。慢慢滑，繼續收藏。</p>
-      <noscript
-        ><p class="noscript-note">
-          請啟用 JavaScript 以使用互動地圖與雪場搜尋。
-        </p></noscript
-      >
-    </main>
+  <body>
+<a class="skip" href="#main">跳到主要內容</a>
+<header><a class="logo" href="index.html">SnowShow</a><nav aria-label="主要導覽"><a href="snowmap.html" aria-current="page">雪場地圖</a><a href="resort.html">雪場風景</a><a href="video.html">雪上影像</a><a href="companions.html">一起滑過的我們</a><a href="index.html#about">關於我</a></nav><a class="back" href="index.html">回雪具間</a></header>
+<main id="main" class="wall"><div class="top"><h1>滑過的山，<br>都釘在這張地圖上。</h1>
+<div class="chips" id="views" role="group" aria-label="把地圖移到"></div></div>
+<div class="desk"><section class="frame" aria-label="雪場地圖"><div id="map"></div><p id="map-error" hidden>地圖現在載不出來，看看網路有沒有連上。旁邊的清單還是可以用。</p>
+<div class="card" id="card" hidden></div></section>
+<p class="two">用兩根手指，可以移動和放大地圖。</p>
+<aside class="names" aria-label="雪場清單"><input id="find" type="search" aria-label="找雪場" placeholder="找雪場、國家或年份" autocomplete="off"><p class="vh" id="found" role="status"></p><div id="list"></div></aside></div>
+<noscript><p>請打開 JavaScript，才看得到地圖。</p></noscript></main>
+<footer><span>下一場雪，山上見。</span><span>© 2026 Sam Chen</span></footer>
 <script>/* Safari 可能在樣式載完前就執行 defer 的程式，量錯畫面大小；這一行會讓它等 */0</script>
   </body>
 </html>

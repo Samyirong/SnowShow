@@ -1,193 +1,24 @@
+// 一年一串：合照用夾子夾在繩子上，最近的一年在最上面
 (() => {
-  "use strict";
-  const data = window.SNOW_COMPANIONS;
-  if (!data) return;
-  const setImage =
-    window.snowImage || ((image, src) => void (image.src = src));
-  const $ = (selector) => document.querySelector(selector);
-  const create = (tag, className, text) => {
-    const node = document.createElement(tag);
-    if (className) node.className = className;
-    if (text !== undefined) node.textContent = text;
-    return node;
-  };
-  const photos = [
-    data.hero,
-    ...data.years.flatMap((entry) =>
-      entry.photos.map((photo) => ({ ...photo, year: entry.year })),
-    ),
-    ...data.moments,
-  ];
-  const byId = new Map(photos.map((photo) => [photo.id, photo]));
-  const photoLink = (photo, eager = false) => {
-    const link = create("a", "friends-photo-link");
-    link.href = photo.src;
-    link.dataset.openPhoto = photo.id;
-    link.setAttribute("aria-label", "放大照片：" + photo.alt);
-    const image = document.createElement("img");
-    image.alt = photo.alt;
-    image.width = photo.width;
-    image.height = photo.height;
-    image.loading = eager ? "eager" : "lazy";
-    image.decoding = "async";
-    if (eager) image.fetchPriority = "high";
-    setImage(image, photo.src);
-    const expand = create("span", "friends-photo-expand", "↗");
-    expand.setAttribute("aria-hidden", "true");
-    link.append(image, expand);
-    return link;
-  };
-  $("#hero-photo").append(photoLink(data.hero, true));
-  const resortLabels = new Map([
-    [12, "燒額山"],
-    [34, "Eldora"],
-    [6, "舞子"],
-    [7, "岩原"],
-    [10, "苗場"],
-    [11, "神樂"],
-    [16, "菅平高原"],
-    [17, "杉之原"],
-    [18, "斑尾高原"],
-    [23, "八方尾根"],
-    [30, "藏王"],
-    [32, "二世谷"],
-    [33, "安比高原"],
-    [35, "KIRORO"],
-    [36, "惠斯勒"],
-  ]);
-  data.years.forEach((entry) => {
-    const article = create("article", "memory");
-    article.dataset.memoryYear = entry.year;
-    article.setAttribute("aria-labelledby", "memory-title-" + entry.year);
-    const year = create("div", "memory-year", String(entry.year));
-    year.setAttribute("aria-hidden", "true");
-    const body = create("div", "memory-body");
-    const copy = create("div", "memory-copy");
-    const meta = create("p", "eyebrow", entry.year + " / " + entry.place);
-    const title = create("h3", "", entry.title);
-    title.id = "memory-title-" + entry.year;
-    copy.append(meta, title, create("p", "", entry.text));
-    const resorts = create("div", "memory-resorts");
-    for (const id of entry.resorts) {
-      const link = create("a", "", (resortLabels.get(id) || "雪場") + "風景 ↗");
-      link.href = "resort.html?id=" + id;
-      resorts.append(link);
-    }
-    copy.append(resorts);
-    const gallery = create(
-      "div",
-      "memory-photos" + (entry.photos.length > 1 ? " two" : ""),
-    );
-    entry.photos.forEach((photo) => {
-      const figure = create("figure", "memory-photo");
-      figure.append(photoLink(photo), create("figcaption", "", photo.caption));
-      gallery.append(figure);
-    });
-    body.append(copy, gallery);
-    article.append(year, body);
-    $("#timeline-list").append(article);
-  });
-  for (const choice of [
-    "all",
-    ...data.years.map((entry) => String(entry.year)),
-  ]) {
-    const button = create("button", "", choice === "all" ? "全部" : choice);
-    button.type = "button";
-    button.dataset.filterYear = choice;
-    button.setAttribute("aria-pressed", String(choice === "all"));
-    $("#year-filter").append(button);
-  }
-  const filter = (year) => {
-    document.querySelectorAll("[data-memory-year]").forEach((entry) => {
-      entry.hidden = year !== "all" && entry.dataset.memoryYear !== year;
-    });
-    document
-      .querySelectorAll("[data-filter-year]")
-      .forEach((button) =>
-        button.setAttribute(
-          "aria-pressed",
-          String(button.dataset.filterYear === year),
-        ),
-      );
-    const visible = data.years.filter(
-      (entry) => year === "all" || String(entry.year) === year,
-    );
-    const count = visible.reduce((sum, entry) => sum + entry.photos.length, 0);
-    $("#memory-status").textContent =
-      year === "all"
-        ? visible.length + " 個有合照的年份 · " + count + " 張同行紀錄"
-        : year + " 年 · " + count + " 張同行紀錄";
-  };
-  $("#year-filter").addEventListener("click", (event) => {
-    const button = event.target.closest("[data-filter-year]");
-    if (!button) return;
-    filter(button.dataset.filterYear);
-    $("#timeline-list").scrollIntoView({ block: "start", behavior: "auto" });
-  });
-  // 從首頁合照牆進來時，直接顯示網址指定的年份
-  const requestedYear = new URLSearchParams(location.search).get("year");
-  const hasYear = data.years.some(
-    (entry) => String(entry.year) === requestedYear,
-  );
-  filter(hasYear ? requestedYear : "all");
-  if (hasYear)
-    requestAnimationFrame(() =>
-      $(".friends-year-bar").scrollIntoView({
-        block: "start",
-        behavior: "instant",
-      }),
-    );
-  data.moments.forEach((photo) => {
-    const figure = create("figure", "friends-moment");
-    const caption = create("figcaption", "", photo.caption);
-    caption.append(
-      create("small", "", String(photo.year) + " / A MOMENT TO KEEP"),
-    );
-    figure.append(photoLink(photo), caption);
-    $("#moments-grid").append(figure);
-  });
-  const dialog = $("#friends-viewer");
-  let active = [],
-    index = 0,
-    opener;
-  const renderViewer = () => {
-    const photo = byId.get(active[index]);
-    $("#viewer-image").src = photo.src;
-    $("#viewer-image").alt = photo.alt;
-    $("#viewer-caption").textContent =
-      (photo.year ? photo.year + " · " : "") + photo.alt;
-    $("#viewer-count").textContent = index + 1 + " / " + active.length;
-  };
-  document.addEventListener("click", (event) => {
-    const link = event.target.closest("[data-open-photo]");
-    if (!link || typeof dialog.showModal !== "function") return;
-    event.preventDefault();
-    active = [...document.querySelectorAll("[data-open-photo]")]
-      .filter((node) => !node.closest("[hidden]"))
-      .map((node) => node.dataset.openPhoto);
-    index = active.indexOf(link.dataset.openPhoto);
-    opener = link;
-    renderViewer();
-    dialog.showModal();
-    $("#viewer-close").focus();
-  });
-  const move = (step) => {
-    index = (index + step + active.length) % active.length;
-    renderViewer();
-  };
-  $("#viewer-prev").addEventListener("click", () => move(-1));
-  $("#viewer-next").addEventListener("click", () => move(1));
-  $("#viewer-close").addEventListener("click", () => dialog.close());
-  dialog.addEventListener("close", () =>
-    opener?.focus({ preventScroll: true }),
-  );
-  dialog.addEventListener("click", (event) => {
-    if (event.target === dialog) dialog.close();
-  });
-  dialog.addEventListener("keydown", (event) => {
-    if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
-      event.preventDefault();
-      move(event.key === "ArrowRight" ? 1 : -1);
-    }
-  });
+const {$,still,small,make,picture,chips,rows,viewer}=SnowRoom,data=window.SNOW_COMPANIONS;if(!data)return;
+const LABEL={12:'燒額山',34:'Eldora',6:'舞子',7:'岩原',10:'苗場',11:'神樂',16:'菅平高原',17:'杉之原',18:'斑尾高原',23:'八方尾根',30:'藏王',32:'二世谷',33:'安比高原',35:'KIRORO',36:'惠斯勒'};
+const tidy=t=>t.replace(/ · /g,'，').replace(/／/g,'、'),years=[...data.years].sort((a,b)=>b.year-a.year).map(y=>({...y,photos:[...y.photos]}));
+years.find(y=>y.year===2018)?.photos.push({...data.hero,caption:'白馬，飄雪裡的五個人'});
+const shots=years.flatMap(y=>y.photos.map(p=>({...p,words:`${y.year}，${tidy(p.caption)}`}))),moments=data.moments.map(p=>({...p,words:`${p.year}，${p.caption}`}));
+let from;const open=viewer(()=>from?.focus({preventScroll:true}));
+const shot=(p,size,set,eager)=>{const b=make('button'),i=set.findIndex(s=>s.id===p.id);b.type='button';b.setAttribute('aria-label',`放大：${set[i].words}`);b.append(picture(p,size,!eager));b.onclick=()=>{from=b;open(set,i)};return b};
+years.forEach((y,n)=>{
+ const s=make('section','year'),head=make('div','head'),words=make('div'),line=make('div','line'),links=make('p','to');s.id='y'+y.year;
+ words.append(make('h3','',y.title),make('p','',tidy(y.place).replace('，',' ')));y.resorts.forEach(id=>{const a=make('a','',(LABEL[id]||'雪場')+'相簿');a.href='resort.html?id='+id;links.append(a)});head.append(make('h2','',`${y.year}`),words,links);
+ line.innerHTML='<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 3Q50 63 100 3" fill="none" stroke="#f7ead2" stroke-width="4" vector-effect="non-scaling-stroke"/></svg>';
+ const total=y.photos.reduce((t,p)=>t+p.width/p.height,0);let x=0;
+ y.photos.forEach((p,k)=>{const r=p.width/p.height,f=make('figure');
+  // 繩子中間低，兩邊高；夾子跟著繩子的高度。桌機上照片大約佔畫面中間的 --span
+  const span=Math.min(.92,total*.34),u=.5-span/2+span*(x+r/2)/total;x+=r;
+  f.style.cssText=`--r:${r.toFixed(3)};--drop:${(120*u*(1-u)).toFixed(1)}px;--t:${[-1.2,.9,-.6,1.3][(n+k)%4]}deg`;f.append(shot(p,small.matches?'88vw':`${Math.round(92*r/Math.max(total,2.7))}vw`,shots,!n),make('figcaption','',tidy(p.caption)));line.append(f)});
+ s.append(head,line);$('#strings').append(s)});
+const jump=(y,how)=>$('#y'+y).scrollIntoView({block:'start',behavior:how||(still?'instant':'smooth')}),mark=chips($('#years'),years.map(y=>[y.year,y.year]),years[0].year,y=>jump(y));
+const draw=()=>rows($('#moments'),moments.map(p=>p.width/p.height),(k,size)=>{const f=make('figure');f.append(shot(moments[k],size,moments),make('figcaption','',moments[k].words));return f},{wide:4.2,lead:false});draw();small.addEventListener('change',draw);
+// 從首頁的合照進來時，直接到那一年
+const want=new URLSearchParams(location.search).get('year');if(years.some(y=>String(y.year)===want)){mark(want);const now=()=>jump(want,'instant');requestAnimationFrame(now);addEventListener('load',now,{once:true});document.fonts?.ready.then(now)}
 })();

@@ -1,0 +1,22 @@
+/* 雪場地圖：木框裡的大地圖，旁邊一張清單 */
+.top h1{font-size:clamp(40px,5vw,82px)}.top .chips{margin-top:24px}
+.desk{display:grid;grid-template-columns:1fr 330px;gap:34px;padding:34px 4vw 90px;--h:max(560px,calc(100svh - 120px))}
+.frame{position:relative;height:var(--h);border:16px solid var(--wood);box-shadow:0 7px 0 var(--edge);background:#aad3df;isolation:isolate}#map{height:100%;background:#aad3df;font:inherit}
+.leaflet-tile-pane{filter:saturate(.7) brightness(1.04)}.leaflet-container a{color:var(--ink)}
+.leaflet-bar,.leaflet-touch .leaflet-bar{border:0}.leaflet-touch .leaflet-bar a,.leaflet-bar a{width:46px;height:46px;line-height:46px;font-size:24px;color:var(--ink)}.leaflet-bar a:hover{background:var(--lamp)}.leaflet-container .leaflet-control-attribution{font-size:12px}
+#map-error{position:absolute;z-index:500;left:16px;right:80px;top:16px;padding:12px 16px;background:#fff;color:var(--ink);line-height:1.5}
+/* 圖釘和牌子 */
+.pin{position:absolute;inset:0;font-size:17px;color:var(--ink)}.dot{position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#d8432f;border:3px solid #fff;box-shadow:0 2px 5px #0006}
+.pin b{position:absolute;left:13px;top:13px;translate:var(--x) calc(var(--y) - 50%);padding:2px 9px 3px;border-radius:4px;background:#fff;font-weight:800;line-height:1.45;white-space:nowrap;box-shadow:0 2px 6px #0004}.pin.left b{left:auto;right:13px}
+.pin b i{font-style:normal;font-weight:500;margin-left:8px}.many b{font-size:19px;padding:5px 12px 6px}.many .dot{left:0;top:0;width:26px;height:26px}.pin s{position:absolute;left:13px;top:12px;height:3px;background:#d8432f;transform-origin:0 50%}
+.bare b{display:none}.spot:hover .bare b,.spot.on .bare b,.spot:focus .bare b{display:block}.spot:hover b,.spot.on b{background:var(--lamp)}.spot.on{z-index:900!important}.spot.on .dot{background:var(--lamp);border-color:var(--ink)}
+.card{position:absolute;z-index:600;left:18px;bottom:18px;width:310px;padding:10px 10px 14px;background:#fff;color:var(--ink);box-shadow:0 8px 24px #0005}.card img{width:100%;aspect-ratio:3/2;object-fit:cover}.card div{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 12px;padding:8px 6px 0}.card b{font-size:25px;font-weight:800;line-height:1.3}.card p{grid-column:1/-1;font-size:17px}.card a{display:flex;align-items:center;justify-content:center;min-height:46px;margin-top:10px;border-radius:4px;background:var(--lamp);font-weight:800}.card a:hover{background:var(--ink);color:#fff}.card button{min-height:46px;margin-top:10px;padding:0 14px;border:0;border-radius:4px;background:#e3edf1}.card a{grid-row:3;grid-column:1}.card button{grid-row:3}
+.names{display:flex;flex-direction:column;height:var(--h);background:#fff;color:var(--ink);box-shadow:0 7px 0 #17453966}.names input{flex:none;min-height:54px;margin:14px 14px 8px;padding:0 16px;border:2px solid var(--ink);border-radius:4px;background:#fff;color:inherit;font:inherit}.names input::placeholder{color:#5b716b;opacity:1}
+#list{position:relative;flex:1;min-height:0;overflow-y:auto;padding:0 14px 20px}#list[data-empty]:not([data-empty=""]):before{content:attr(data-empty);display:block;padding:12px 4px}#list h2{margin:18px 4px 4px;font-size:22px}
+#list button{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:44px;padding:4px 10px;border:0;border-radius:4px;background:none;text-align:left;line-height:1.35}#list button:hover{background:#e3edf1}#list [aria-current]{background:var(--lamp)!important}#list button b{font-weight:500}#list button span{flex:none;font-size:15px}
+@media(min-width:801px) and (max-width:1100px){.desk{grid-template-columns:1fr 280px;gap:24px}}
+.two{display:none}
+@media(max-width:800px){.two{display:block;margin:22px 5vw -14px;font-size:17px}.top h1{font-size:min(10.4vw,60px)}.top .chips{margin-top:16px}.desk{display:block;padding:18px 0 60px}.frame{height:max(440px,66svh);border-width:12px 0}
+ .card{left:10px;right:10px;bottom:28px;width:auto;display:flex;gap:4px;padding:8px}.card img{width:36%;aspect-ratio:1;align-self:center}.card div{flex:1;padding:0 4px 0 8px;gap:0 8px}.card b{grid-column:1/-1;font-size:22px}.card p{font-size:16px;line-height:1.4}.card button{padding:0 10px}
+ .pin{font-size:16px}.many b{font-size:16px;padding:3px 8px}.many b i{margin-left:5px}
+ .names{height:auto;margin:34px 5vw 0}#list ul{display:grid;grid-template-columns:1fr 1fr;gap:0 6px}#list button{flex-direction:column;align-items:flex-start;justify-content:center;gap:0;min-height:56px;padding:6px 8px}}
