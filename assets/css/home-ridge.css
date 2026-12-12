@@ -20,7 +20,7 @@ h1{position:absolute;z-index:2;left:4vw;top:15%;font-size:clamp(52px,8.2vw,132px
 .base input:focus-visible{outline-color:var(--glow);outline-offset:-4px}
 .now{display:flex;gap:8px 28px;align-items:baseline;padding:4px 4vw 0;flex-wrap:wrap}
 .now strong{font-size:22px;font-weight:500;white-space:nowrap}.now ul{display:flex;flex-wrap:wrap;gap:2px 18px}
-.now li a{text-decoration:underline;text-decoration-color:#ffffff70;text-underline-offset:5px;padding:4px 0}.now li a:hover{color:var(--glow)}
+.now li a{text-decoration:underline;text-decoration-color:#ffffff70;text-underline-offset:5px;padding:4px 0;position:relative}.now li a::after{content:"";position:absolute;inset:-7px -8px}.now li a:hover{color:var(--glow)}
 .wrap{width:min(92%,1280px);margin:auto}
 section.wrap{padding:110px 0}
 h2{font-size:clamp(34px,4.6vw,64px);letter-spacing:-.01em}
@@ -28,7 +28,7 @@ h2{font-size:clamp(34px,4.6vw,64px);letter-spacing:-.01em}
 .winter{display:grid;grid-template-columns:150px 1fr 220px;gap:32px;align-items:center;padding:16px 0}
 .winter+.winter{border-top:1px solid #c4d3ea}
 .winter>b{font-size:44px;font-weight:500;letter-spacing:-.04em;line-height:1}
-.winter ul{display:flex;flex-wrap:wrap;gap:0 22px;font-size:20px}.winter li a:hover{color:var(--cobalt);text-decoration:underline;text-underline-offset:6px}
+.winter ul{display:flex;flex-wrap:wrap;gap:0 22px;font-size:20px}.winter li a{display:inline-flex;align-items:center;min-height:40px}.winter li a:hover{color:var(--cobalt);text-decoration:underline;text-underline-offset:6px}
 .winter img{width:220px;height:104px;object-fit:cover;justify-self:end}
 .film{position:relative;display:block;color:#fff}.film img{width:100%;height:min(76vh,720px);object-fit:cover}
 .film div{position:absolute;left:4vw;bottom:44px;background:var(--ink);padding:26px 30px;max-width:440px}

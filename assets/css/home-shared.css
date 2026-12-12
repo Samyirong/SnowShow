@@ -10,3 +10,5 @@ h1,h2,h3{line-height:1.25;text-wrap:balance}
 .skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;color:#000;padding:10px;z-index:99}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 header nav{scrollbar-width:none}
+/* 單行的文字連結：外觀不變，可點範圍往外擴 */
+.lk,.more,.about a{position:relative}.lk::after,.more::after,.about a::after{content:"";position:absolute;inset:-12px -8px}

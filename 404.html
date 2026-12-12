@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#9fd0ea" />
+    <title>這裡沒有雪道 — SnowShow</title>
+    <!-- 打錯的網址可能在任何一層，所以這頁的路徑都從 /SnowShow/ 開始，樣式也直接寫在頁面裡 -->
+    <link rel="icon" href="/SnowShow/images/share/icon.svg?v=2" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@500;800&display=swap" />
+    <style>
+      *{box-sizing:border-box}
+      body{margin:0;background:#9fd0ea;color:#15302a;font:500 18px/1.7 "Chiron GoRound TC","PingFang TC","Microsoft JhengHei",sans-serif;-webkit-font-smoothing:antialiased}
+      main{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;display:flex;flex-direction:column}
+      a{color:inherit}:focus-visible{outline:3px solid #15302a;outline-offset:4px}
+      .logo{align-self:flex-start;padding:16px 5vw;font-size:24px;font-weight:800;text-decoration:none}
+      .words{position:relative;z-index:1;padding:4vh 5vw 0}
+      h1{margin:0;font-size:clamp(52px,8.4vw,124px);font-weight:800;line-height:1.12}
+      p{margin:14px 0 22px;max-width:22em}
+      .go{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px}
+      .go a{display:inline-flex;align-items:center;min-height:48px;text-underline-offset:6px}
+      .go a:first-child{padding:0 24px;border-radius:24px;background:#ffcf3d;font-weight:800;text-decoration:none}.go a:first-child:hover{background:#ffde78}
+      svg{position:absolute;left:0;bottom:0;width:100%;height:58%}
+      @media(max-width:800px){svg{height:50%}h1{font-size:min(15.5vw,84px)}.words{padding-top:1vh}}
+    </style>
+  </head>
+  <body>
+    <main>
+      <a class="logo" href="/SnowShow/">SnowShow</a>
+      <div class="words">
+        <h1>這裡<br />沒有雪道。</h1>
+        <p>網址可能打錯了，或是這一頁已經搬走。先回雪具間，再挑一條路上山。</p>
+        <div class="go"><a href="/SnowShow/">回雪具間</a><a href="/SnowShow/snowmap.html">打開雪場地圖</a></div>
+      </div>
+      <svg viewBox="0 0 1200 460" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+        <path fill="#c9e6f4" d="M0 300C180 210 330 250 520 190S900 60 1200 130V460H0Z" />
+        <g fill="#25695a"><path d="M690 250l34-84 34 84zM698 214l26-74 26 74zM640 268l26-64 26 64zM646 240l20-56 20 56z" /><path d="M1120 220l36-92 36 92zM1128 180l28-80 28 80z" /></g>
+        <path fill="#fff" d="M0 380C220 300 420 350 640 300S980 210 1200 260V460H0Z" />
+        <!-- 滑過來的痕跡，到這裡就沒了 -->
+        <path fill="none" stroke="#b9dbeb" stroke-width="13" stroke-linecap="round" d="M1200 296C1120 290 1090 330 1030 322S970 342 955 356" />
+        <g transform="rotate(-14 930 260)">
+          <path stroke="#1f4fa3" stroke-width="27" stroke-linecap="round" d="M914 300l-5-72M948 300l5-72" />
+          <path fill="#15302a" d="M890 206h37v34h-37zM935 206h37v34h-37z" />
+          <rect x="838" y="182" width="186" height="28" rx="14" fill="#e5472f" /><path fill="#ffcf3d" d="M866 182h22v28h-22zM974 182h22v28h-22z" />
+        </g>
+        <path fill="#fff" d="M830 384c10-52 52-76 106-76s92 28 104 76z" />
+        <path fill="none" stroke="#b9dbeb" stroke-width="5" stroke-linecap="round" d="M862 344c8-14 20-22 34-27M1006 342c-7-11-16-19-27-24" />
+        <g fill="#fff"><circle cx="846" cy="288" r="9" /><circle cx="822" cy="318" r="6" /><circle cx="1032" cy="282" r="8" /><circle cx="1056" cy="312" r="5" /><circle cx="872" cy="262" r="5" /></g>
+      </svg>
+    </main>
+  </body>
+</html>

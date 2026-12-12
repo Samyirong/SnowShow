@@ -1716,3 +1716,40 @@ button {
     animation: none !important;
   }
 }
+/* 單行的文字連結：外觀不變，可點範圍往外擴 */
+.header-social,
+.site-footer > a,
+.film-album-link,
+.home-text-link,
+.friends-text-link,
+.memory-resorts a {
+  position: relative;
+}
+.header-social::after,
+.site-footer > a::after,
+.film-album-link::after,
+.home-text-link::after,
+.friends-text-link::after,
+.memory-resorts a::after {
+  content: "";
+  position: absolute;
+  inset: -13px -8px;
+}
+.home-text-link::after,
+.film-album-link::after,
+.friends-text-link::after,
+.memory-resorts a::after {
+  inset-block: -8px;
+}
+@media (pointer: coarse), (max-width: 760px) {
+  .country-filters button,
+  .map-reset {
+    min-height: 40px;
+  }
+  .leaflet-touch .leaflet-bar a,
+  .leaflet-bar a {
+    width: 40px;
+    height: 40px;
+    line-height: 40px;
+  }
+}

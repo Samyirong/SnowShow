@@ -320,7 +320,7 @@
 .memory-resorts {
   display: flex;
   flex-wrap: wrap;
-  gap: 9px 16px;
+  gap: 16px;
   margin-top: 25px;
 }
 .memory-resorts a {
