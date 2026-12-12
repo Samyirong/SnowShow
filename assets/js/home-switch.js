@@ -1,14 +1,19 @@
-// 記住訪客選的首頁樣式；index.html 會依這個值帶回上次的頁面
+// 首頁樣式選單；打開過的樣式會記下來，讓雪具間亮燈
 (() => {
   const menu = document.querySelector(".home-switch");
   if (!menu) return;
+  const here = menu.querySelector("[aria-current]")?.dataset.home;
+  if (here && here !== "cabin") {
+    try {
+      const key = "snowshow-played";
+      const saved = JSON.parse(localStorage.getItem(key));
+      const played = new Set(Array.isArray(saved) ? saved : []);
+      localStorage.setItem(key, JSON.stringify([...played.add(here)]));
+    } catch {}
+  }
   menu.addEventListener("click", (event) => {
     const link = event.target.closest("[data-home]");
-    if (!link) return;
-    try {
-      localStorage.setItem("snowshow-home", link.dataset.home);
-    } catch {}
-    if (link.hasAttribute("aria-current")) {
+    if (link?.hasAttribute("aria-current")) {
       event.preventDefault();
       menu.open = false;
     }

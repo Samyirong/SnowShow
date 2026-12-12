@@ -35,6 +35,9 @@
   padding: 0 16px;
   white-space: nowrap;
 }
+.home-switch [data-home="cabin"] {
+  grid-column: 1 / -1;
+}
 .home-switch a:hover {
   background: #e6edf7;
 }

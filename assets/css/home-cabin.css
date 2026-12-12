@@ -1,0 +1,76 @@
+/* 雪具間：漆成綠色的木板牆，十一樣東西各自通往一種首頁。--u 是布景的一個單位（布景 1600×900） */
+:root{--wall:#25695a;--groove:#1c5447;--wood:#dc9f55;--edge:#b0713a;--floor:#6b3b25;--ink:#15302a;--lamp:#ffcf3d}
+body{background:var(--wall);color:#fff;font:500 18px/1.7 "Chiron GoRound TC",sans-serif}
+h1,h2{font-weight:800}:focus-visible{outline:3px solid var(--lamp);outline-offset:4px}
+.room{--u:min(calc(100vw / 1600),calc(max(100svh,640px) / 900));position:relative;overflow:hidden;background:linear-gradient(var(--floor),var(--floor)) bottom/100% calc(62*var(--u)) no-repeat,linear-gradient(#174539,#174539) 0 calc(100% - 62*var(--u))/100% calc(22*var(--u)) no-repeat,repeating-linear-gradient(90deg,var(--wall) 0 calc(94*var(--u)),var(--groove) calc(94*var(--u)) calc(98*var(--u)))}
+.set{position:relative;width:calc(1600*var(--u));height:calc(900*var(--u));margin:auto}
+.bulbs{position:absolute;left:0;right:0;top:calc(70*var(--u));display:grid;grid-template-columns:repeat(11,1fr)}
+.bulbs i{position:relative;height:calc(26*var(--u));border-bottom:2px solid var(--ink);border-radius:0 0 50% 50%}
+.bulbs i:after{content:"";position:absolute;left:50%;top:100%;width:max(15px,calc(30*var(--u)));aspect-ratio:3/4;translate:-50% 0;border-radius:45% 45% 50% 50%;background:#5d978a;border:2px solid #8fc0b4;border-top:5px solid var(--ink);transition:background .4s,box-shadow .4s}
+.bulbs .on:after{background:var(--lamp);border-color:#ffe694;border-top-color:var(--ink);box-shadow:0 0 18px 6px #ffcf3d80}
+.bulbs .on:nth-child(3n+2):after{background:#ff8a66;box-shadow:0 0 18px 6px #ff8a6680}.bulbs .on:nth-child(3n):after{background:#9adcff;box-shadow:0 0 18px 6px #9adcff80}
+.words{position:absolute;left:calc(70*var(--u));top:calc(150*var(--u));width:calc(460*var(--u))}
+.words h1{font-size:calc(88*var(--u));line-height:1.12}.words p{margin-top:calc(10*var(--u));font-size:max(15px,calc(21*var(--u)))}
+.btns{display:flex;align-items:center;gap:20px;margin-top:calc(12*var(--u))}
+.pick{min-height:48px;padding:0 22px;border:0;border-radius:24px;background:var(--lamp);color:var(--ink);font-weight:800;white-space:nowrap}.pick:hover{background:#fff}.pick:disabled{background:#fff;cursor:default}
+.direct{padding:10px 0;white-space:nowrap;text-decoration:underline;text-underline-offset:6px}.words .count{margin-top:calc(6*var(--u))}
+.rail,.plank{position:absolute;background:var(--wood);box-shadow:0 calc(6*var(--u)) 0 var(--edge)}
+.rail{left:calc(60*var(--u));top:calc(506*var(--u));width:calc(480*var(--u));height:calc(14*var(--u))}
+.plank{left:calc(745*var(--u));top:calc(752*var(--u));width:calc(815*var(--u));height:calc(18*var(--u))}
+.things li{position:absolute;left:calc(var(--x)*var(--u));top:calc(var(--y)*var(--u));width:calc(var(--w)*var(--u))}
+.things li:hover,.things li:focus-within{z-index:5}
+.things a{display:block;position:relative}.things svg{display:block;width:100%;overflow:visible;transition:transform .35s cubic-bezier(.3,1.5,.5,1)}.things svg *{transform-box:view-box}
+.t-ridge{--x:570;--y:140;--w:450}.t-photo-wall{--x:1070;--y:140;--w:290}.t-one-day{--x:1400;--y:165;--w:150}
+.t-ten-seconds{--x:75;--y:512;--w:112}.t-ticket{--x:214;--y:512;--w:122}.t-snow-map{--x:362;--y:532;--w:184}
+.t-ski-run{--x:594;--y:494;--w:118}
+.t-goggles{--x:760;--y:613;--w:232}.t-snow-globe{--x:1030;--y:554;--w:153}.t-chairlift{--x:1212;--y:552;--w:200}.t-classic{--x:1434;--y:594;--w:136}
+.tag{position:absolute;top:calc(100% + 8*var(--u));left:50%;translate:-50% 0;padding:1px 12px;border-radius:4px;background:#fff;color:var(--ink);text-align:center;white-space:nowrap;font-size:max(14px,calc(20*var(--u)));line-height:1.6}
+.tag b{font-weight:800}.tag i{display:none;font-style:normal;font-size:max(14px,calc(18*var(--u)))}
+.t-goggles .tag,.t-snow-globe .tag,.t-chairlift .tag,.t-classic .tag{top:calc(100% + 24*var(--u))}
+.t-ski-run .tag{top:auto;bottom:calc(-34*var(--u))}
+.played .tag{background:var(--lamp)}.played .tag b:after{content:" ✓"}
+@media(min-width:801px){.things a:hover .tag i,.things a:focus-visible .tag i,.things .hit .tag i{display:block}}
+.things a:hover svg,.things a:focus-visible svg,.things .spot svg{transform:translateY(calc(-6*var(--u)))}
+.things .spot .tag{background:#ff6b4a;color:#fff}
+/* 每樣東西自己的反應 */
+.ph{transform:rotate(var(--r))}.fall{animation:fall 14s linear infinite}.aurora{opacity:0;transition:opacity 1.5s}.all .aurora{opacity:.8}
+.hand{transform-origin:80px 80px}.sw{transform-origin:60px 166px}.lean{transform-origin:73px 380px;transform:rotate(5deg)}.t-ten-seconds svg,.t-ticket svg{transform-origin:50% 2%}.cover{transform-origin:10px 0}
+a:is(:hover,:focus-visible,.hit) .fall{animation-duration:4s}
+a:is(:hover,:focus-visible,.hit) .ph{animation:sway .9s ease-in-out}
+a:is(:hover,:focus-visible,.hit) .hand{animation:turn .9s cubic-bezier(.5,0,.2,1)}a:is(:hover,:focus-visible,.hit) .h2{animation-duration:1.4s}
+.t-ten-seconds a:is(:hover,:focus-visible,.hit) svg{animation:swing 1.1s ease-in-out}
+.t-ticket a:is(:hover,:focus-visible,.hit) svg{animation:flip .9s ease-in-out}
+a:is(:hover,:focus-visible,.hit) .pin{animation:drop .6s cubic-bezier(.3,1.6,.5,1)}
+a:is(:hover,:focus-visible,.hit) .lean{animation:lean .9s ease-in-out}
+a:is(:hover,:focus-visible,.hit) .glare{animation:glare .8s ease-in-out}
+a:is(:hover,:focus-visible,.hit) .shk{animation:shk .6s linear}a:is(:hover,:focus-visible,.hit) .flakes{animation:flakes 1.4s ease-out}.shk,.flakes{transform-origin:85px 110px}
+a:is(:hover,:focus-visible,.hit) .chair{animation:ride 1.2s ease-in-out}
+a:is(:hover,:focus-visible,.hit) .cover{transform:scaleX(.72) skewY(-5deg)}.cover{transition:transform .45s}
+@keyframes fall{to{transform:translateY(272px)}}
+@keyframes sway{30%{transform:rotate(calc(var(--r) + 7deg))}65%{transform:rotate(calc(var(--r) - 5deg))}}
+@keyframes turn{to{transform:rotate(360deg)}}
+@keyframes swing{25%{transform:rotate(11deg)}60%{transform:rotate(-8deg)}85%{transform:rotate(3deg)}}
+@keyframes flip{to{transform:rotateY(360deg)}}
+@keyframes drop{0%{transform:translateY(-50px)}}
+@keyframes lean{35%{transform:rotate(-3deg)}70%{transform:rotate(8deg)}}
+@keyframes glare{to{transform:translateX(340px)}}
+@keyframes shk{20%,60%{transform:rotate(-9deg) translateX(-6px)}40%,80%{transform:rotate(9deg) translateX(6px)}}
+@keyframes flakes{0%{transform:translateY(50px)}35%{transform:translateY(-46px) rotate(50deg)}}
+@keyframes ride{50%{transform:translate(60px,-12px)}}
+.veil{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .35s .35s;z-index:20}.leaving .veil{opacity:1}
+.next{max-width:none;width:100%;margin:0;padding-inline:4vw;background:#f4fbff;color:var(--ink)}.about{background:#fff;color:var(--ink)}footer{background:var(--floor)}
+@media(max-width:800px){
+.room{--u:calc(100vw / 800);padding:112px 0 40px;background:repeating-linear-gradient(90deg,var(--wall) 0 46px,var(--groove) 46px 48px)}
+.set{width:auto;height:auto}.bulbs{position:relative;top:0;margin-bottom:34px}.bulbs i{height:14px}
+.words{position:static;width:auto;padding:0 5vw}.words h1{font-size:min(15.5vw,84px)}.words p{margin-top:8px;font-size:17px}.btns{margin-top:14px}.words .count{margin-top:8px}
+.rail,.plank{display:none}
+.things{display:grid;grid-template-columns:1fr 1fr;gap:34px 0;margin-top:30px}
+.things li{position:relative;left:auto;top:auto;width:auto}.t-ridge{grid-column:1/-1;padding:0 5vw}
+.things a{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.things svg{width:auto;height:170px;max-width:42vw}.t-ridge svg{width:100%;height:auto;max-width:none}.t-photo-wall svg,.t-one-day svg{height:140px}.t-ski-run svg{height:200px}.t-goggles svg{width:42vw;height:auto}
+.things li .tag{position:static;translate:none;margin-top:10px;padding:3px 10px 5px;white-space:normal;max-width:46vw;font-size:17px;line-height:1.4}.things .t-ridge .tag{max-width:none}
+.tag i{display:block;font-size:15px}.tag b{display:block}
+:is(.t-goggles,.t-snow-globe,.t-chairlift,.t-classic) a:before{content:"";position:absolute;left:0;right:0;bottom:62px;height:12px;background:var(--wood);box-shadow:0 5px 0 var(--edge)}
+:is(.t-goggles,.t-snow-globe,.t-chairlift,.t-classic) .tag{margin-top:24px!important}
+.next{padding-inline:5vw}}
+@media(min-width:801px) and (max-width:1250px){.words h1{font-size:calc(74*var(--u))}.words>p:not(.count){display:none}}
