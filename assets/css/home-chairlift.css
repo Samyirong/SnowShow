@@ -1,0 +1,15 @@
+/* 坐在吊椅上往上看：橘色吊椅、紫色清晨，越高越白 */
+:root{--plum:#2f1a3d;--dawn:#c9c4ee;--chair:#f0642a}
+body{background:#fff;color:var(--plum);font:500 19px/1.85 "Chiron Sung HK",serif}
+h1,h2{font-weight:900}:focus-visible{outline:3px solid var(--chair);outline-offset:4px}
+body>header{z-index:40}
+.ride{height:1150vh;position:relative}.stage{position:sticky;top:0;height:100svh;min-height:560px;overflow:hidden;background:var(--dawn)}
+.stage>*{position:absolute}.white,.top{inset:0}.white{background:#f3f6fb;opacity:0}.top{opacity:0}.top img{width:100%;height:100%;object-fit:cover}
+.peaks,.wood{left:-5%;width:110%;bottom:0;height:auto;will-change:transform}.cable{inset:0;width:100%;height:100%}.snow{inset:0;width:100%;height:100%;pointer-events:none}
+.seats{left:0;top:0}.seat{position:absolute;left:0;top:0;width:var(--w);transform-origin:50% 0;will-change:transform}.seat svg{display:block;width:100%;overflow:visible}.seat a{position:absolute;left:8%;right:8%;top:var(--t);aspect-ratio:4/3;overflow:hidden;background:#fff}.seat img{width:100%;height:100%;object-fit:cover}.seat b{position:absolute;left:8%;bottom:calc(var(--w)*.035);color:#fff;font-size:clamp(20px,1.9vw,30px);font-weight:900;line-height:1.2}
+.say{left:4vw;top:17vh;z-index:5}.say h1{font-size:clamp(54px,8vw,134px);line-height:1.12;letter-spacing:-.02em}.say p{margin-top:14px}
+.end{left:4vw;bottom:8vh;z-index:6;color:#fff;visibility:hidden;opacity:0}.end h2{font-size:clamp(48px,7vw,116px)}.end a{display:inline-block;margin-top:14px;padding:12px 26px;background:var(--chair);color:#2a0f04;font-weight:900}.end a:hover{background:#fff}
+.board{left:50%;bottom:-1vh;width:min(440px,74vw);margin-left:calc(min(440px,74vw)/-2);transform-origin:50% 140%;z-index:4;will-change:transform}
+.up{right:4vw;bottom:4vh;z-index:7;padding:10px 18px;background:var(--plum);color:#fff;font-weight:700}.up:hover{background:var(--chair);color:#2a0f04}
+.about{background:#e6e3f8}footer{background:var(--plum);color:#fff}
+@media(max-width:800px){.ride{height:900vh}.say{left:5vw;top:120px}.say h1{font-size:min(16.5vw,78px)}.end{left:5vw;bottom:13vh}.up{right:5vw;bottom:3vh}.board{left:4vw;width:57vw;margin:0;bottom:0}.peaks,.wood{width:270%;left:-85%}}

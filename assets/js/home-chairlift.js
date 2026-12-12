@@ -1,0 +1,20 @@
+(()=>{
+const {small}=SNOW_HOME,$=s=>document.querySelector(s),still=matchMedia('(prefers-reduced-motion:reduce)').matches,ride=$('.ride'),stage=$('.stage');
+// 對面下山的吊椅，每一張坐著一年的同伴
+const P=[[2008,'2008-eldora'],[2010,'2010-cimg3224'],[2011,'2011-r0027244'],[2012,'2012-img_2814'],[2013,'2013-img_3221'],[2014,'2014-img_1048'],[2015,'2015-img_1312'],[2016,'2016-niseko'],[2018,'2018-1517112451307'],[2019,'2019-20190127_092917'],[2020,'2020-nagano'],[2023,'2023-1674910258622_original'],[2024,'2024-img_1199'],[2025,'2025-img_2661'],[2026,'2026-whistler-mountains']];
+$('.seats').innerHTML=P.map(([y,f])=>`<div class="seat"><svg viewBox="0 0 500 560" aria-hidden="true"><path d="M250 0V70M250 70L24 150V500H476V150Z" fill="none" stroke="#f0642a" stroke-width="14" stroke-linejoin="round"/><circle cx="250" cy="4" r="15" fill="#2f1a3d"/><path d="M10 486H490V552H10Z" fill="#2f1a3d"/></svg><a href="companions.html?year=${y}"><img src="images/companions/${f}.webp" alt="${y} 年的同行合照" ${y>2010?'loading="lazy"':''}></a><b>${y}</b></div>`).join('');
+const seats=[...document.querySelectorAll('.seat')],cv=$('.snow'),c=cv.getContext('2d'),flakes=Array.from({length:240},()=>({x:Math.random(),y:Math.random(),r:1+Math.random()*3.4,v:.05+Math.random()*.12}));
+let W,H,w,p=0,q=null,sp=0,raf=0,seen=true,t0=0;const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ease=v=>v*v*(3-2*v);
+const line=x=>H*(W<800?.2:.17)+(W*.5-x)*(W<800?.16:.2);
+function size(){W=stage.clientWidth;H=stage.clientHeight;w=Math.min(W*(W<800?.8:.36),H*.57);stage.style.setProperty('--w',w+'px');stage.style.setProperty('--t',w*.318+'px');const D=Math.min(1.5,devicePixelRatio||1);cv.width=W*D;cv.height=H*D;c.setTransform(D,0,0,D,0,0);$('.cable path').setAttribute('d',`M-50 ${line(-50)}L${W+50} ${line(W+50)}`);read();q=p;frame()}
+function read(){const b=ride.getBoundingClientRect();p=cl(-b.top/(b.height-H))}
+function frame(){const N=P.length,u=cl(q/.9),t=u*(N+1.15)-1.15,gap=W<800?W*1.02:W*.56;seats.forEach((s,i)=>{const x=W*.5+(i-t)*gap+(W<800?0:W*.06),on=x>-w&&x<W+w;s.style.visibility=on?'visible':'hidden';if(on)s.style.transform=`translate(${x-w/2}px,${line(x)}px) rotate(${still?0:cl(sp*-90,-7,7)+Math.sin(performance.now()/900+i)*.8}deg)`});
+ const hi=ease(cl((q-.86)/.08));$('.peaks').style.transform=`translateY(${q*H*.45}px)`;$('.wood').style.transform=`translateY(${q*H*1.6}px)`;$('.white').style.opacity=ease(cl((q-.3)/.5));$('.top').style.opacity=hi;$('.cable').style.opacity=cl((q-.02)/.03)*(1-hi);$('.seats').style.opacity=1-hi;$('.seats').style.visibility=hi>.98?'hidden':'visible';
+ const say=$('.say'),a=1-cl((q-.012)/.035);say.style.opacity=a;say.style.visibility=a?'visible':'hidden';const e=$('.end'),z=cl((q-.92)/.05);e.style.opacity=z;e.style.visibility=z?'visible':'hidden';const bd=$('.board');bd.style.transform=`translateY(${cl((q-.9)/.06)*260}px) rotate(${still?0:cl(sp*60,-6,6)+Math.sin(performance.now()/1300)*1.6}deg)`;
+ c.clearRect(0,0,W,H);if(still)return;const n=Math.round(flakes.length*cl((q-.05)/.7)*(1-hi*.75));c.fillStyle='#fff';c.strokeStyle='rgba(120,110,170,.35)';c.beginPath();for(let i=0;i<n;i++){const f=flakes[i];c.moveTo(f.x*W+f.r,f.y*H);c.arc(f.x*W,f.y*H,f.r,0,7)}c.fill();c.lineWidth=.8;c.stroke()}
+function loop(t){raf=0;const dt=Math.min(.05,(t-t0)/1000||.016);t0=t;read();const o=q;q+=(p-q)*(still?1:Math.min(1,dt*9));sp+=((q-o)/dt-sp)*Math.min(1,dt*6);for(const f of flakes){f.y+=f.v*dt*(1+q*2);f.x-=dt*.03*(1+q*3);if(f.y>1.02){f.y=-.02;f.x=Math.random()*1.2}if(f.x<-.02)f.x=1.02}frame();if(seen&&!still)raf=requestAnimationFrame(loop)}
+const kick=()=>{if(!raf&&seen)raf=requestAnimationFrame(loop)};addEventListener('scroll',kick,{passive:true});let w0=0;addEventListener('resize',()=>{if(innerWidth!==w0||innerWidth>800){w0=innerWidth;size()}});
+// 用 Tab 走到某張吊椅時，把它帶到畫面中間
+seats.forEach((s,i)=>s.querySelector('a').addEventListener('focus',e=>{if(e.target.matches(':focus-visible'))to(i)}));const to=i=>scrollTo({top:ride.offsetTop+(i+1.15)/(P.length+1.15)*.9*(ride.offsetHeight-H),behavior:'instant'});
+new IntersectionObserver(([e])=>{seen=e.isIntersecting;kick()}).observe(ride);w0=innerWidth;size();kick();
+})();

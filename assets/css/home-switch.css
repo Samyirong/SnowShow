@@ -21,7 +21,9 @@
   position: absolute;
   top: calc(100% + 6px);
   right: 0;
-  min-width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-width: 220px;
   background: #fff;
   color: #172238;
   box-shadow: 0 8px 28px #0b183540;

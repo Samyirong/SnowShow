@@ -1,0 +1,12 @@
+/* 頁面是雪鏡的黑色鏡框，畫面裡的霧可以擦掉 */
+:root{--foam:#17191d;--lime:#b7f34a;--fog:#e6eef3}
+body{background:#e9edf0;color:var(--foam);font:400 20px/1.75 Iansui,sans-serif}
+h1,h2{font-weight:400}:focus-visible{outline:3px solid #2857d6;outline-offset:4px}
+.mask{position:relative;height:100svh;min-height:620px;overflow:hidden}
+.strap{position:absolute;left:0;right:0;top:34%;height:24%;background:repeating-linear-gradient(0deg,#2857d6 0 14px,#17191d 14px 20px,#ff5d8f 20px 34px,#17191d 34px 40px)}
+.lens{position:absolute;overflow:hidden;touch-action:none;cursor:crosshair;background:#9db7c8}.lens img,.lens canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none}.lens canvas{transition:opacity .8s}
+.frame{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.bar{position:absolute;left:4vw;right:4vw;bottom:0;height:104px;display:flex;align-items:center;gap:14px 26px}.bar strong{font-weight:400;font-size:30px;line-height:1.3}.bar p{flex:1}.bar p a{text-decoration:underline;text-underline-offset:6px}
+.bar button{min-height:52px;padding:0 24px;border:2px solid var(--foam);border-radius:26px;background:none;white-space:nowrap}.bar .new{background:var(--foam);color:#fff}.bar button:hover{background:#2857d6;border-color:#2857d6;color:#fff}
+.about{background:#fff}footer{background:var(--foam);color:#fff}
+@media(max-width:800px){.mask{min-height:600px;height:94svh}.bar{height:170px;flex-wrap:wrap;align-content:center;left:5vw;right:5vw;gap:8px 10px}.bar p{flex:1 0 100%;line-height:1.4}.bar strong{font-size:26px}.bar button{flex:1;padding:0 10px;font-size:18px}}
