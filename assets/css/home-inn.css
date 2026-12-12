@@ -51,7 +51,9 @@ h1,h2,b{font-weight:900}:focus-visible{outline:3px solid var(--glow);outline-off
 .next{max-width:none;width:100%;margin:0;padding-inline:4vw;background:var(--snow);color:#22335c}.about{background:#fff;color:#22335c}footer{background:#22335c}
 @media(max-width:800px){
  .night{display:block;min-height:0;padding:108px 5vw 30px;--w:min(90vw,560px)}.words{width:auto;margin:0 0 14px}.words h1{font-size:min(14.5vw,76px)}.say{margin:8px 0 12px;min-height:3.6em;max-width:none}.btns button{min-height:48px}
- .inn{margin:0 auto}.attic .win{width:calc(var(--w)*.15)}.attic{bottom:-7%}.wall{margin:0 3%;padding-top:calc(var(--w)*.05)}.rooms{grid-template-columns:repeat(3,1fr);gap:8px calc(var(--w)*.03)}.win b{font-size:15px}.win .pane{border-width:3px}
+ .inn{margin:0 auto}
+ /* 屋頂下兩扇窗和其他窗一樣大：放不進三角形的部分往下移到牆上，牆面讓出 --drop 的高度 */
+ .inn{--drop:calc(var(--w)*.158 + 24px)}.attic .win{width:calc(var(--w)*.28)}.attic{bottom:calc(var(--drop)*-1);gap:calc(var(--w)*.03)}.wall{margin:0 3%;padding-top:calc(var(--drop) + 8px)}.rooms{grid-template-columns:repeat(3,1fr);gap:8px calc(var(--w)*.03)}.win b{font-size:15px}.win .pane{border-width:3px}
  .ground{height:calc(var(--w)*.34);margin-inline:3%;grid-template-columns:1fr 50% 1fr}.cloths b{font-size:calc(var(--w)*.1)}.lamp{width:calc(var(--w)*.11);height:calc(var(--w)*.14)}
  .diner{padding:60px 0 56px}.dhead{display:block;padding:0 5vw 26px}.dhead p{margin-top:10px}.table{grid-template-columns:1fr;gap:34px;padding:32px 5vw 0}.eat{gap:20px}.big{width:40vw}.what span,.bill p{font-size:17px}.stack{width:150px;gap:0 8px}.stack i{width:70px;height:12px}.stack.many i{width:33px;height:10px}.bill{gap:20px}
  .room{width:100vw;max-height:100svh;height:100svh}.room .in{grid-template-columns:1fr;min-height:100%;grid-template-rows:auto 1fr}.room figure{height:auto}.room>.in>figure{position:static}.shut{position:fixed}.room>.in>figure img{height:auto;max-height:50svh}.note{padding:20px 5vw 22px}.next{padding-inline:5vw}}
