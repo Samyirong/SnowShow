@@ -52,9 +52,9 @@ const DISHES=[[2010,1,'咖哩飯'],[2010,43,'每樣都想點的櫥窗'],[2011,3,
 ].map(([y,n,name,at])=>({y,name,at:at||ROOMS.find(r=>r.y===y).at,src:`images/inn/dish-${String(n).padStart(2,'0')}.webp`}));
 const $=s=>document.querySelector(s),still=matchMedia('(prefers-reduced-motion:reduce)').matches,wait=ms=>new Promise(r=>setTimeout(r,ms));
 
-// 窗戶：第一次點開燈，再點一次走進去
+// 窗戶：最早兩年在閣樓，往下依序排到最近一年。第一次點開燈，再點一次走進去
 const night=$('.night'),say=$('.say'),btn=$('.all');
-ROOMS.forEach((r,i)=>{const b=r.b=document.createElement('button');b.type='button';b.className='win';b.innerHTML=`<span class="pane"><img src="images/inn/window-${r.y}.webp" alt=""><i></i><i></i></span><b>${r.y}</b>`;b.setAttribute('aria-label',`${r.y} 年，${r.at}，開燈`);b.onclick=()=>r.on?enter(i):light(r);(i>11?$('.attic'):$('.rooms')).append(b)});
+ROOMS.forEach((r,i)=>{const b=r.b=document.createElement('button');b.type='button';b.className='win';b.innerHTML=`<span class="pane"><img src="images/inn/window-${r.y}.webp" alt=""><i></i><i></i></span><b>${r.y}</b>`;b.setAttribute('aria-label',`${r.y} 年，${r.at}，開燈`);b.onclick=()=>r.on?enter(i):light(r);(i<2?$('.attic'):$('.rooms')).append(b)});
 let running=false;
 function light(r){r.on=true;r.b.classList.add('on');r.b.setAttribute('aria-label',`${r.y} 年，${r.at}，走進房間`);night.classList.add('any');const left=ROOMS.filter(a=>!a.on).length;
  if(!left){night.classList.add('full');say.textContent='整間旅館都亮了。走進哪一晚都可以，肚子餓就掀開一樓的暖簾。';btn.hidden=true}
