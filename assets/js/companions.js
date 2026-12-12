@@ -124,7 +124,19 @@
     filter(button.dataset.filterYear);
     $("#timeline-list").scrollIntoView({ block: "start", behavior: "auto" });
   });
-  filter("all");
+  // 從首頁合照牆進來時，直接顯示網址指定的年份
+  const requestedYear = new URLSearchParams(location.search).get("year");
+  const hasYear = data.years.some(
+    (entry) => String(entry.year) === requestedYear,
+  );
+  filter(hasYear ? requestedYear : "all");
+  if (hasYear)
+    requestAnimationFrame(() =>
+      $(".friends-year-bar").scrollIntoView({
+        block: "start",
+        behavior: "instant",
+      }),
+    );
   data.moments.forEach((photo) => {
     const figure = create("figure", "friends-moment");
     const caption = create("figcaption", "", photo.caption);
