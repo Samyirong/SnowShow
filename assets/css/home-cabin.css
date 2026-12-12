@@ -67,10 +67,12 @@ a:is(:hover,:focus-visible,.hit) .cover{transform:scaleX(.72) skewY(-5deg)}.cove
 .things{display:grid;grid-template-columns:1fr 1fr;gap:34px 0;margin-top:30px}
 .things li{position:relative;left:auto;top:auto;width:auto}.t-ridge{grid-column:1/-1;padding:0 5vw}
 .things a{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
-.things svg{width:auto;height:170px;max-width:42vw}.t-ridge svg{width:100%;height:auto;max-width:none}.t-photo-wall svg,.t-one-day svg{height:140px}.t-ski-run svg{height:200px}.t-goggles svg{width:42vw;height:auto}
+.things svg{width:auto;height:170px;max-width:42vw}.t-ridge svg{width:100%;height:auto;max-width:none}.t-photo-wall svg,.t-one-day svg{height:140px}.t-ski-run svg{height:200px}.t-goggles svg{width:42vw}
 .things li .tag{position:static;translate:none;margin-top:10px;padding:3px 10px 5px;white-space:normal;max-width:46vw;font-size:17px;line-height:1.4}.things .t-ridge .tag{max-width:none}
 .tag i{display:block;font-size:15px}.tag b{display:block}
-:is(.t-goggles,.t-snow-globe,.t-chairlift,.t-classic) a:before{content:"";position:absolute;left:0;right:0;bottom:62px;height:12px;background:var(--wood);box-shadow:0 5px 0 var(--edge)}
-:is(.t-goggles,.t-snow-globe,.t-chairlift,.t-classic) .tag{margin-top:24px!important}
+/* 層板接在東西正下方，說明折成幾行都不會被蓋住 */
+:is(.t-goggles,.t-snow-globe,.t-chairlift,.t-classic) a{justify-content:flex-start}:is(.t-goggles,.t-snow-globe,.t-chairlift,.t-classic) svg{order:-2}
+:is(.t-goggles,.t-snow-globe,.t-chairlift,.t-classic) a:before{content:"";order:-1;flex:none;align-self:stretch;height:12px;background:var(--wood);box-shadow:0 5px 0 var(--edge)}
+:is(.t-goggles,.t-snow-globe,.t-chairlift,.t-classic) .tag{margin-top:15px}
 .next{padding-inline:5vw}}
 @media(min-width:801px) and (max-width:1250px){.words h1{font-size:calc(74*var(--u))}.words>p:not(.count){display:none}}
