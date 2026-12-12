@@ -22,3 +22,10 @@
     menu.querySelector("summary").focus();
   });
 })();
+
+// 首頁內容由程式補上後高度會改變，重新對準網址指定的段落（例如「關於我」）
+document.addEventListener("DOMContentLoaded", () => {
+  const target = location.hash && document.getElementById(location.hash.slice(1));
+  if (target)
+    requestAnimationFrame(() => target.scrollIntoView({ behavior: "instant" }));
+});
