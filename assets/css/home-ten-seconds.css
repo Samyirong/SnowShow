@@ -1,0 +1,34 @@
+:root{--dusk:#2b3b66;--deep:#1e2b50;--haze:#b9c5e4;--snow:#fff}
+body{background:var(--dusk);color:#fff;font:16px/1.85 "Noto Sans TC",sans-serif}
+h1,h2,.big,.logo{font-family:"WDXL Lubrifont TC","Noto Sans TC",sans-serif;font-weight:400}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.hero{position:relative;height:100svh;min-height:600px;overflow:hidden;background:var(--deep);display:flex;flex-direction:column}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(#14204380,transparent 24%,transparent 42%,#142043d9);pointer-events:none}
+.hero>*:not(video){position:relative;z-index:2}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 4vw;gap:24px}.logo{font-size:30px}
+header nav{display:flex;gap:26px;font-weight:500}header nav a{padding:8px 0;white-space:nowrap}header nav a:hover{text-decoration:underline;text-underline-offset:6px}
+.title{margin-top:auto;padding:0 4vw;display:flex;justify-content:space-between;align-items:flex-end;gap:30px}
+.big{display:block;font-size:clamp(84px,17vw,270px);line-height:.98;white-space:nowrap}
+.meta{padding-bottom:22px;min-width:230px}.meta p{margin-bottom:10px}
+.ctl{display:flex;gap:10px}.ctl button,.ctl a{min-height:46px;padding:0 18px;border:1px solid #fff;background:#14204366;display:inline-flex;align-items:center;font-weight:500;white-space:nowrap}.ctl button:hover,.ctl a:hover{background:#fff;color:var(--deep)}
+.strip{display:flex;overflow-x:auto;padding:14px 4vw 18px;gap:4px;scrollbar-width:none}
+.strip button{background:none;border:0;padding:8px 12px 10px;min-height:46px;white-space:nowrap;position:relative;color:#dfe6f8}.strip button::after{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:3px;background:#fff;transform:scaleX(var(--p,0));transform-origin:0 50%}
+.strip button[aria-current]{color:#fff;font-weight:700}
+.wrap{width:min(92%,1360px);margin:auto}
+.intro{padding:120px 0 90px;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end}.intro h1{font-size:clamp(60px,8vw,128px);line-height:1.05}.intro p{font-size:19px;max-width:28em;color:#e4eaf8}
+.wall{display:grid;grid-template-columns:repeat(6,1fr);gap:3px}
+.wall a{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--deep)}.wall img{width:100%;height:100%;object-fit:cover}
+.wall a::after{content:"";position:absolute;inset:50% 0 0;background:linear-gradient(transparent,#142043d0)}.wall span{position:absolute;left:12px;bottom:8px;z-index:1;font-weight:500}
+.wall a:nth-child(1),.wall a:nth-child(12){grid-column:span 2;grid-row:span 2}.wall a:nth-child(1) span,.wall a:nth-child(12) span{font:400 44px/1.2 "WDXL Lubrifont TC"}
+h2{font-size:clamp(44px,5.4vw,84px);line-height:1.1}
+.us{padding:120px 0;display:grid;grid-template-columns:7fr 4fr;gap:56px;align-items:center}.us img{width:100%}.us p,.about p{margin:18px 0 24px;color:#e4eaf8}
+.lk{text-decoration:underline;text-underline-offset:7px;font-weight:500;display:inline-block;padding:8px 0}
+.about{background:var(--haze);color:var(--deep)}.about .wrap{display:grid;grid-template-columns:1fr 360px;gap:60px;align-items:end}.about .wrap>div{padding:100px 0}.about p{color:var(--deep);max-width:32em}
+footer{background:var(--deep);padding:60px 4vw;display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}footer b{font:400 44px/1.1 "WDXL Lubrifont TC"}
+@media(max-width:800px){
+ header{flex-direction:column;align-items:stretch;gap:2px;padding:12px 5vw}header nav{overflow-x:auto;gap:18px;font-size:15px}
+ .title{flex-direction:column;align-items:flex-start;gap:8px;padding:0 5vw}.meta{padding-bottom:4px}.strip{padding-inline:calc(5vw - 12px)}
+ .big{font-size:25vw}.intro,.us,.about .wrap{grid-template-columns:1fr;gap:28px}.intro{padding:72px 0 56px}.us{padding:72px 0}.about .wrap>div{padding:64px 0 10px}.about img{width:70%}
+ .wall{grid-template-columns:repeat(2,1fr)}
+}

@@ -1,0 +1,85 @@
+.home-switch {
+  position: relative;
+  z-index: 10;
+  font-size: 15px;
+  line-height: 1.4;
+}
+.home-switch summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid currentColor;
+  white-space: nowrap;
+  cursor: pointer;
+  list-style: none;
+}
+.home-switch summary::-webkit-details-marker {
+  display: none;
+}
+.home-switch > div {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  min-width: 100%;
+  background: #fff;
+  color: #172238;
+  box-shadow: 0 8px 28px #0b183540;
+}
+.home-switch a {
+  display: flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 0 16px;
+  white-space: nowrap;
+}
+.home-switch a:hover {
+  background: #e6edf7;
+}
+.home-switch a[aria-current] {
+  background: #172238;
+  color: #fff;
+}
+@media (max-width: 800px) {
+  body > header,
+  .hero > header {
+    position: relative;
+  }
+  body > header:not(.site-header) .home-switch,
+  .hero > header .home-switch {
+    position: absolute;
+    top: 8px;
+    right: 5vw;
+  }
+}
+@media (max-width: 760px) {
+  .home-page .site-header {
+    grid-template-columns: 1fr auto auto;
+    column-gap: 14px;
+  }
+  .site-header .home-switch {
+    grid-column: 3;
+    grid-row: 1;
+    font-size: 13px;
+  }
+}
+@media (max-width: 1100px) {
+  .home-page .header-social {
+    white-space: nowrap;
+  }
+  .home-page .header-social span {
+    display: none;
+  }
+  .home-page .site-nav {
+    gap: 18px;
+  }
+  .site-header .home-switch summary {
+    padding: 0 10px;
+  }
+}
+@media (min-width: 761px) and (max-width: 940px) {
+  /* 空間不足時先收起，關於我段落仍有 Instagram 連結 */
+  .home-page .header-social {
+    display: none;
+  }
+}
