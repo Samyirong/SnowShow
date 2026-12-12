@@ -16,22 +16,40 @@ const ROOMS=[
 [2025,'北海道','兩座高塔，站在星野的雪山前。','藍天下的兩座高塔，後面是有雪道的山'],
 [2026,'惠斯勒','沙發留給滑累的人。','有大窗和沙發的客廳']
 ].map(([y,at,line,alt])=>({y,at,line,alt}));
-// 年份、檔名編號、菜名；地方和那年的房間不同時才另外寫。最後的 1 表示大家圍桌的合照，另有完整照片 table-編號
-const DISHES=[[2010,1,'咖哩飯'],[2010,43,'每樣都想點的櫥窗'],[2010,44,'圍著吃的一鍋','苗場、神樂',1],[2011,3,'自助餐，什麼都拿一點'],[2011,45,'漢堡排，再拿一盤'],
-[2012,5,'雪場裡的一碗丼飯'],[2012,46,'滑完先碰杯','苗場、神樂',1],[2012,47,'面對雪道的早餐','苗場、神樂',1],[2013,6,'鮭魚卵海膽鮪魚丼'],[2013,7,'滿滿的海膽丼'],
-[2013,48,'雪山前的冰淇淋'],[2013,49,'海鮮丼'],[2013,50,'切好的牛肉'],[2013,51,'滿滿一大鍋'],[2013,52,'原木屋裡的晚餐','白馬',1],
-[2014,8,'長腳蟹'],[2014,9,'一盤一盤的小菜'],[2014,10,'霜淇淋'],[2014,53,'煎牛排'],[2014,54,'吃完的蟹殼山'],
-[2014,55,'一整桌人的晚餐','安比高原',1],[2015,11,'披薩','苗場、神樂'],[2015,12,'溏心蛋拉麵'],[2015,13,'白湯拉麵'],[2015,14,'海膽軍艦'],
-[2015,15,'一疊吃完的壽司盤'],[2015,56,'現烤大蝦'],[2015,57,'長桌晚餐','北海道',1],[2015,58,'窗邊的一餐','北海道',1],[2015,59,'木桶啤酒'],
-[2016,16,'壽喜燒'],[2016,17,'蔬菜拉麵'],[2016,18,'叉燒拉麵','北海道'],[2016,19,'淋滿醬汁的蛋包飯','北海道'],[2016,60,'大家的啤酒'],
-[2016,61,'披薩','北海道'],[2016,62,'排得長長的晚餐','藏王',1],[2018,20,'一鍋蛋粥'],[2018,21,'漢堡排'],[2018,22,'插著小旗子的咖哩'],
-[2018,23,'一人分一碗'],[2019,24,'大家的火鍋'],[2019,25,'滑完先乾杯'],[2019,63,'在屋裡煮的晚餐','妙高',1],[2020,27,'海苔叉燒拉麵'],
-[2020,28,'冒著煙的土鍋'],[2020,64,'漢堡排飯'],[2020,65,'粉紅色的霜淇淋'],[2020,66,'擺滿桌的燒肉','長野',1],[2020,67,'木屋裡的晚餐','長野',1],
-[2023,29,'炸豬排定食'],[2023,30,'滑蛋丼飯'],[2023,31,'醬油拉麵'],[2023,68,'淋滿醬汁的蛋包飯'],[2023,69,'窗外一整排雪山','越後湯澤',1],
-[2024,32,'一大碗草莓'],[2024,33,'厚切炸豬排'],[2024,34,'看著雪山吃午餐'],[2024,35,'山頂的霜淇淋'],[2024,70,'老屋裡的晚餐','越後湯澤',1],
+// 房間裡的合照：年份、檔名編號、說明；地方和那年的房間不同時才另外寫。-s 是小圖
+const TABLES=[[2010,44,'圍著吃的一鍋'],[2010,73,'餐廳裡的大桌'],[2010,74,'鍋子上桌，先合照'],[2011,75,'冰柱旁的一餐'],[2012,46,'滑完先碰杯'],
+[2012,47,'面對雪道的早餐'],[2012,76,'大家靠過來'],[2013,52,'原木屋裡的晚餐'],[2013,77,'原木屋的餐廳'],[2013,78,'原木牆邊的一桌'],
+[2013,79,'柴火爐邊'],[2014,55,'一整桌人的晚餐'],[2014,80,'和室裡的長桌'],[2014,81,'看到蟹腳的表情'],[2015,57,'長桌晚餐'],
+[2015,58,'窗邊的一餐'],[2016,82,'堆滿蔬菜的鍋'],[2016,83,'窗外是雪的晚餐'],[2016,84,'圓桌上的零食','北海道'],[2016,85,'菜都擺好了'],
+[2018,86,'火鍋還沒開'],[2018,87,'再拍一張'],[2019,63,'在屋裡煮的晚餐'],[2019,88,'食堂裡擠一張'],[2019,89,'窗邊的火鍋'],
+[2019,90,'圍著木桌'],[2019,91,'有人玩，有人要工作'],[2020,66,'擺滿桌的燒肉'],[2020,67,'木屋裡的晚餐'],[2020,92,'圍爐邊的長桌'],
+[2023,69,'窗外一整排雪山'],[2023,93,'老屋的客廳'],[2023,94,'腳抬高，休息'],[2024,70,'老屋裡的晚餐'],[2024,95,'燈下的宵夜'],
+[2024,96,'廚房邊的一餐'],[2024,97,'打一圈麻將'],[2024,98,'有人在廚房忙'],[2025,99,'雪林窗邊的一餐'],[2025,100,'大口吃螃蟹'],
+[2025,101,'比讚的一桌'],[2025,102,'滿滿一盤'],[2025,103,'窗外都是雪'],[2025,104,'一大盤蟹腳'],[2025,105,'大窗邊的餐廳'],
+[2025,106,'自助餐檯'],[2025,107,'整面玻璃的餐廳'],[2025,108,'晚上的餐廳'],[2026,72,'圍一圈吃晚餐'],[2026,109,'圍一圈，再一張'],
+[2026,110,'大家擠進鏡頭'],[2026,111,'烤雞和柳橙汁'],[2026,112,'柳橙汁乾杯'],[2026,113,'顧著一鍋湯'],[2026,114,'客廳裡邊吃邊聊'],
+[2026,115,'看球賽的晚上'],[2026,116,'惠斯勒的客廳']
+].map(([y,n,name,at])=>({y,name:at?`${name}，${at}`:name,src:`images/inn/table-${n}.webp`,small:`images/inn/table-${n}-s.webp`}));
+// 迴轉台的食物：年份、檔名編號、菜名；地方和那年的房間不同時才另外寫
+const DISHES=[[2010,1,'咖哩飯'],[2010,43,'每樣都想點的櫥窗'],[2011,3,'自助餐，什麼都拿一點'],[2011,117,'自助餐，再拿一輪'],[2011,118,'志賀的兩支玻璃瓶'],
+[2013,6,'鮭魚卵海膽鮪魚丼'],[2013,7,'滿滿的海膽丼'],[2013,48,'雪山前的冰淇淋'],[2013,49,'海鮮丼'],[2013,50,'切好的牛肉'],
+[2013,51,'滿滿一大鍋'],[2013,119,'淋著醬汁的一條魚'],[2013,120,'金色小杯，碰一下'],[2014,9,'一盤一盤的小菜'],[2014,10,'霜淇淋'],
+[2014,53,'煎牛排'],[2014,121,'堆成山的蟹腳'],[2014,122,'罐裝濃縮咖啡'],[2015,11,'披薩','苗場、神樂'],[2015,12,'溏心蛋拉麵'],
+[2015,13,'白湯拉麵'],[2015,14,'海膽軍艦'],[2015,15,'一疊吃完的壽司盤'],[2015,56,'現烤大蝦'],[2015,59,'木桶啤酒'],
+[2015,123,'飛機上先喝一杯'],[2016,16,'壽喜燒'],[2016,17,'蔬菜拉麵'],[2016,18,'叉燒拉麵','北海道'],[2016,19,'淋滿醬汁的蛋包飯','北海道'],
+[2016,60,'大家的啤酒'],[2016,61,'披薩','北海道'],[2016,62,'排得長長的晚餐'],[2016,124,'一桌的鍋和小菜'],[2016,125,'串起來的玉蒟蒻'],
+[2018,20,'一鍋蛋粥'],[2018,21,'漢堡排'],[2018,22,'插著小旗子的咖哩'],[2018,23,'一人分一碗'],[2018,126,'圓鍋烤肉'],
+[2018,127,'八方的肉片丼飯'],[2018,128,'紅罐子碰在一起'],[2018,129,'火鍋前先乾杯'],[2019,24,'大家的火鍋'],[2019,25,'滑完先乾杯'],
+[2019,130,'橘色的一鍋，大家分'],[2020,27,'海苔叉燒拉麵'],[2020,28,'冒著煙的土鍋'],[2020,64,'漢堡排飯'],[2020,65,'粉紅色的霜淇淋'],
+[2020,131,'撒滿海苔的丼飯'],[2020,132,'竹籃蕎麥麵'],[2020,133,'兩顆甜煮豆'],[2020,134,'玻璃瓶牛奶乾杯'],[2023,29,'炸豬排定食'],
+[2023,30,'滑蛋丼飯'],[2023,31,'醬油拉麵'],[2023,68,'淋滿醬汁的蛋包飯'],[2023,135,'滑蛋丼配湯'],[2023,136,'半熟蛋肉片丼'],
+[2024,32,'一大碗草莓'],[2024,33,'厚切炸豬排'],[2024,34,'看著雪山吃午餐'],[2024,35,'山頂的霜淇淋'],[2024,137,'雪山前的冰可樂'],
 [2025,36,'握壽司'],[2025,37,'味噌拉麵'],[2025,38,'厚切豬排咖哩'],[2025,39,'三杯啤酒'],[2025,71,'一人一支霜淇淋'],
-[2026,40,'起司漢堡'],[2026,41,'一盤肉丸'],[2026,42,'牛排'],[2026,72,'圍一圈吃晚餐','惠斯勒',1]
-].map(([y,n,name,at,w])=>{const k=String(n).padStart(2,'0');return{y,name,at:at||ROOMS.find(r=>r.y===y).at,src:`images/inn/dish-${k}.webp`,full:w&&`images/inn/table-${k}.webp`}});
+[2025,138,'炸排咖哩'],[2025,139,'擺滿托盤的早餐'],[2025,140,'加了蛋的拉麵'],[2025,141,'滑蛋炸雞丼'],[2025,142,'檸檬炸雞'],
+[2025,143,'紅通通的蟹腳'],[2025,144,'拉花咖啡'],[2025,145,'炸雞，靠近一點'],[2025,146,'雪地裡的熱咖啡'],[2026,40,'起司漢堡'],
+[2026,41,'一盤肉丸'],[2026,42,'牛排'],[2026,147,'可頌三明治'],[2026,148,'肉和生菜'],[2026,149,'滿桌的肉和青菜'],
+[2026,150,'一大盤雞翅'],[2026,151,'肉排配青菜'],[2026,152,'起司薯條和三明治'],[2026,153,'紅鍋裡的肉']
+].map(([y,n,name,at])=>({y,name,at:at||ROOMS.find(r=>r.y===y).at,src:`images/inn/dish-${String(n).padStart(2,'0')}.webp`}));
 const $=s=>document.querySelector(s),still=matchMedia('(prefers-reduced-motion:reduce)').matches,wait=ms=>new Promise(r=>setTimeout(r,ms));
 
 // 窗戶：第一次點開燈，再點一次走進去
@@ -44,17 +62,17 @@ function light(r){r.on=true;r.b.classList.add('on');r.b.setAttribute('aria-label
 btn.onclick=async()=>{if(running)return;running=true;for(const r of ROOMS.filter(a=>!a.on).sort(()=>Math.random()-.5)){if(r.on)continue;light(r);if(!still)await wait(170)}running=false};
 
 // 房間
-const room=$('.room');let at=0,from=null;
+const room=$('.room');let at=0;
 function fill(i){at=(i+ROOMS.length)%ROOMS.length;const r=ROOMS[at];if(!r.on)light(r);const im=room.querySelector('figure img');im.src=`images/inn/room-${r.y}.webp`;im.alt=r.alt;$('#rt').innerHTML=`${r.y}<span>${r.at}</span>`;room.querySelector('.line').textContent=r.line;
- room.querySelector('.ate').innerHTML=DISHES.filter(d=>d.y===r.y).map(d=>`<button type="button" aria-pressed="false" data-dish="${DISHES.indexOf(d)}"><img src="${d.src}" alt="">${d.name}</button>`).join('');room.querySelector('.lk').href='companions.html?year='+r.y;
+ room.querySelector('.ate').innerHTML=TABLES.map((t,k)=>t.y===r.y?`<button type="button" aria-pressed="false" data-table="${k}"><img src="${t.small}" alt="">${t.name}</button>`:'').join('');room.querySelector('.lk').href='companions.html?year='+r.y;
  room.querySelectorAll('[data-go]').forEach(b=>{const n=ROOMS[(at+ +b.dataset.go+ROOMS.length)%ROOMS.length];b.textContent=`${b.dataset.go<0?'上一間':'下一間'} ${n.y}`});room.scrollTop=0}
-// 點料理，左邊換成那盤的照片；再點一次換回房間
-function look(d){const r=ROOMS[at],im=room.querySelector('figure img'),b=room.querySelector(`[data-dish="${DISHES.indexOf(d)}"]`),on=b.getAttribute('aria-pressed')==='false';room.querySelectorAll('[data-dish]').forEach(o=>o.setAttribute('aria-pressed',on&&o===b));
- im.src=on?d.full||d.src:`images/inn/room-${r.y}.webp`;im.alt=on?d.name:r.alt;room.querySelector('.line').textContent=on?`${d.name}，${d.at}。`:r.line;room.scrollTop=0}
-function enter(i,d){from=document.activeElement;fill(i);if(d)look(d);room.showModal()}
-room.addEventListener('click',e=>{const g=e.target.closest('[data-go]'),m=e.target.closest('[data-dish]');if(g)fill(at+ +g.dataset.go);else if(m)look(DISHES[m.dataset.dish]);else if(e.target===room||e.target.closest('.shut'))room.close()});
+// 點合照，左邊換成那張；再點一次換回房間
+function look(b){const r=ROOMS[at],t=TABLES[b.dataset.table],im=room.querySelector('figure img'),on=b.getAttribute('aria-pressed')==='false';room.querySelectorAll('[data-table]').forEach(o=>o.setAttribute('aria-pressed',on&&o===b));
+ im.src=on?t.src:`images/inn/room-${r.y}.webp`;im.alt=on?t.name:r.alt;room.querySelector('.line').textContent=on?`${t.name}。`:r.line;if(innerWidth<=800)room.scrollTo({top:0,behavior:still?'instant':'smooth'})}
+function enter(i){fill(i);room.showModal()}
+room.addEventListener('click',e=>{const g=e.target.closest('[data-go]'),m=e.target.closest('[data-table]');if(g)fill(at+ +g.dataset.go);else if(m)look(m);else if(e.target===room||e.target.closest('.shut'))room.close()});
 room.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')fill(at-1);if(e.key==='ArrowRight')fill(at+1)});
-room.addEventListener('close',()=>(from&&from.closest('.diner')?from:ROOMS[at].b).focus({preventScroll:true}));
+room.addEventListener('close',()=>ROOMS[at].b.focus({preventScroll:true}));
 
 // 暖簾
 const noren=$('.noren');noren.onclick=async()=>{noren.classList.add('open');if(!still)await wait(480);$('#diner').scrollIntoView({behavior:still?'instant':'smooth'});await wait(1300);noren.classList.remove('open')};
@@ -73,7 +91,7 @@ function measure(){gap=(belt.firstChild.offsetWidth||180)*1.16;line=order.filter
 function take(d){if(taken.includes(d))return;const back=document.activeElement===d.b&&d.b.matches(':focus-visible');taken.push(d);
  if(!still){const f=d.b.getBoundingClientRect(),t=big.getBoundingClientRect(),g=d.b.cloneNode(true);g.removeAttribute('aria-label');g.setAttribute('aria-hidden','true');g.tabIndex=-1;g.style.cssText+=`;position:fixed;left:${f.left}px;top:${f.top}px;width:${f.width}px;height:${f.height}px;margin:0;transform:none;z-index:40;pointer-events:none;transform-origin:0 0`;document.body.append(g);g.animate([{transform:'none'},{transform:`translate(${t.left-f.left}px,${t.top-f.top}px) scale(${t.width/f.width})`}],{duration:420,easing:'cubic-bezier(.3,.8,.3,1)'}).onfinish=()=>{g.remove();serve(d)}}else serve(d);
  d.b.classList.add('gone');if(back){const n=order.indexOf(d);for(let i=1;i<order.length;i++){const o=order[(n+i)%order.length];if(!taken.includes(o)){o.b.focus();break}}}count()}
-function serve(d){big.classList.add('has');big.style.setProperty('--c',d.c);big.innerHTML=`<img src="${d.src}" alt="">`;$('.what').innerHTML=`<b>${d.name}</b><span>${d.y} 年，${d.at}</span>`+(d.full?'<button type="button" class="whole">看整張照片</button>':'');if(d.full)$('.whole').onclick=()=>enter(ROOMS.findIndex(r=>r.y===d.y),d)}
+function serve(d){big.classList.add('has');big.style.setProperty('--c',d.c);big.innerHTML=`<img src="${d.src}" alt="">`;$('.what').innerHTML=`<b>${d.name}</b><span>${d.y} 年，${d.at}</span>`}
 function count(){const n=taken.length,y=new Set(taken.map(d=>d.y)).size;stack.innerHTML='';stack.classList.toggle('many',n>22);for(let i=0;i<n;i+=11){const s=document.createElement('span');s.innerHTML=taken.slice(i,i+11).map(d=>`<i style="--c:${d.c}"></i>`).join('');stack.append(s)}
  sum.textContent=n===order.length?`${n} 盤全部吃完，${y} 個冬天都在肚子裡了。`:n?`今晚吃了 ${n} 盤，走過 ${y} 個冬天。`:'桌上還是空的。';again.hidden=!n}
 again.onclick=()=>{taken=[];order.forEach(d=>d.b.classList.remove('gone'));measure();big.className='big';big.innerHTML='';$('.what').innerHTML='<b>還沒拿</b><span>先拿一盤吧。</span>';count();belt.scrollIntoView({block:'center',behavior:still?'instant':'smooth'})};
