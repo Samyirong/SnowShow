@@ -4,6 +4,7 @@
     <meta charset="utf-8" />
     <script>/* 還沒開雪具間的鎖，就先回門口 */try{if(sessionStorage.getItem("snowshow-gear")!=="open")throw 0}catch{document.documentElement.style.visibility="hidden";location.replace("index.html?to="+encodeURIComponent(location.pathname.split("/").pop()+location.search+location.hash)+"#gate")}</script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
     <meta
       name="description"
       content="從 2008 到 2026，一起滑雪的人。一年一串合照，用夾子夾在繩子上。"

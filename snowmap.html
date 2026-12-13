@@ -4,6 +4,7 @@
     <meta charset="utf-8" />
     <script>/* 還沒開雪具間的鎖，就先回門口 */try{if(sessionStorage.getItem("snowshow-gear")!=="open")throw 0}catch{document.documentElement.style.visibility="hidden";location.replace("index.html?to="+encodeURIComponent(location.pathname.split("/").pop()+location.search+location.hash)+"#gate")}</script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
     <meta
       name="description"
       content="滑過的 36 座雪場都釘在這張地圖上，從北海道、白馬到加拿大的惠斯勒。點一根圖釘，看那座山的照片。"

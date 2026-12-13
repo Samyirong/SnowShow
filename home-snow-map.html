@@ -4,6 +4,7 @@
     <meta charset="utf-8" />
     <script>/* 還沒開雪具間的鎖，就先回門口 */try{if(sessionStorage.getItem("snowshow-gear")!=="open")throw 0}catch{document.documentElement.style.visibility="hidden";location.replace("index.html?to="+encodeURIComponent(location.pathname.split("/").pop()+location.search+location.hash)+"#gate")}</script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
     <meta
       name="description"
       content="拖動地圖，走近每一座滑過的山，看看那裡的雪。"
