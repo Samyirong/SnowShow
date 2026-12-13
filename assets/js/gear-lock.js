@@ -1,7 +1,7 @@
 // 雪具間門口的密碼鎖：轉對四個數字才進得去，這個分頁關掉前不用再轉一次
 (() => {
-  // 換算過的密碼；要換密碼就執行 python3 scripts/set-lock-code.py
-  const CODE = "b6ca7d87fff54d4010ca85015be839db:21b8c9e474b6b53f71707106de4d0e0ec0db589dbbd09ad4f5d366e34c922f1e";
+  // 換算過的密碼，最多兩組，哪一組都能開；要換密碼就執行 python3 scripts/set-lock-code.py
+  const CODES = ["b6ca7d87fff54d4010ca85015be839db:21b8c9e474b6b53f71707106de4d0e0ec0db589dbbd09ad4f5d366e34c922f1e", "1c7c28883059202c85b6a5e294f051c5:b02ea36171a20a8114e067372d0d833aa20420d815486e04cf3215adfd33c0ea"];
   const page = document.documentElement;
   if (!page.classList.contains("locked")) return;
   const gate = document.getElementById("gate"), box = gate.querySelector(".dials");
@@ -79,8 +79,9 @@
 
   gate.addEventListener("animationend", () => gate.classList.remove("no"));
   const bytes = (hex) => Uint8Array.from(hex.match(/../g), (h) => parseInt(h, 16));
-  async function right(code) {
-    const [salt, want] = CODE.split(":");
+  const right = async (code) => (await Promise.all(CODES.map((c) => fits(code, c)))).includes(true);
+  async function fits(code, stored) {
+    const [salt, want] = stored.split(":");
     const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(code), "PBKDF2", false, ["deriveBits"]);
     const got = await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: bytes(salt), iterations: 300000 }, key, 256);
     return bytes(want).every((b, i) => b === new Uint8Array(got)[i]);
