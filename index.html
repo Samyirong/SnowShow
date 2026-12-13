@@ -5,28 +5,28 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="屋裡掛著十二樣雪具，每一樣都通往一種看山的方式。挑一個，跟 Sam 上山。"
+      content="這些年在日本、美國和加拿大的雪山上看到的美好，留在這裡給你看。看完雪，再進雪具間挑一樣，跟 Sam 上山。"
     />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="SnowShow" />
     <meta property="og:locale" content="zh_TW" />
-    <meta property="og:title" content="SnowShow — 挑一樣，上山去" />
+    <meta property="og:title" content="SnowShow 雪，給你看" />
     <meta
       property="og:description"
-      content="屋裡掛著十二樣雪具，每一樣都通往一種看山的方式。挑一個，跟 Sam 上山。"
+      content="這些年在日本、美國和加拿大的雪山上看到的美好，留在這裡給你看。看完雪，再進雪具間挑一樣，跟 Sam 上山。"
     />
     <meta property="og:url" content="https://samyirong.github.io/SnowShow/" />
-    <meta property="og:image" content="https://samyirong.github.io/SnowShow/images/share/cabin.jpg" />
+    <meta property="og:image" content="https://samyirong.github.io/SnowShow/images/share/snow.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="雪具間牆上掛著雪板、雪鏡、雪花球和雪票" />
+    <meta property="og:image:alt" content="晨光照著山頂整排的樹冰" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="images/share/icon.svg?v=2" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="images/share/icon-180.png?v=2" />
     <link rel="manifest" href="manifest.webmanifest" />
     <meta name="apple-mobile-web-app-title" content="SnowShow" />
     <meta name="theme-color" content="#25695a" />
-    <title>SnowShow — 挑一樣，上山去</title>
+    <title>SnowShow 雪，給你看</title>
     <link rel="canonical" href="https://samyirong.github.io/SnowShow/" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -35,16 +35,25 @@
     <link rel="stylesheet" href="assets/css/home-switch.css" />
     <link rel="stylesheet" href="assets/css/home-play.css" />
     <link rel="stylesheet" href="assets/css/home-cabin.css" />
+    <link rel="stylesheet" href="assets/css/first-snow.css" />
+    <script src="assets/js/first-snow.js" defer></script>
     <script src="assets/js/home-switch.js" defer></script>
     <script src="assets/js/home-cabin.js" defer></script>
   </head>
-  <body>
+  <body class="in-snow">
 <a class="skip" href="#next">跳過小屋</a>
-<header><a class="logo" href="index.html">SnowShow</a><nav aria-label="主要導覽"><a href="snowmap.html">雪場地圖</a><a href="resort.html">雪場風景</a><a href="video.html">雪上影像</a><a href="companions.html">一起滑過的我們</a><a href="#about">關於我</a></nav>
+<section class="snow" id="snow" aria-label="這些年看見的雪">
+<picture class="shot on"><source media="(max-aspect-ratio:4/5)" srcset="images/snow/nagano-2011-tall.webp"><img srcset="images/snow/nagano-2011-m.webp 1440w, images/snow/nagano-2011.webp 2400w" sizes="max(100vw,160vh)" src="images/snow/nagano-2011-m.webp" alt="晨光照著山頂整排的樹冰" draggable="false" fetchpriority="high"></picture>
+<a class="logo" href="#snow">SnowShow<span>雪，給你看</span></a>
+<h1>這些年，<br>我看見的雪。</h1>
+<div class="foot"><p class="where">長野，2011</p><a class="down" href="#room">進雪具間</a><p class="note"></p>
+<div class="time"><button type="button" class="play" aria-label="暫停"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="stop" d="M4 2h4v16H4zM12 2h4v16h-4z"/><path class="go" d="M4 2l14 8-14 8z"/></svg></button><input class="day" type="range" min="0" max="23" value="0" aria-label="從清晨到夜裡的雪景" aria-valuetext="長野，2011"></div></div>
+</section>
+<header><a class="logo" href="#snow">SnowShow</a><nav aria-label="主要導覽"><a href="snowmap.html">雪場地圖</a><a href="resort.html">雪場風景</a><a href="video.html">雪上影像</a><a href="companions.html">一起滑過的我們</a><a href="#about">關於我</a></nav>
 <details class="home-switch"><summary>換首頁樣式</summary><div><a href="index.html" data-home="cabin" aria-current="page">雪具間</a><a href="home-ridge.html" data-home="ridge">稜線</a><a href="home-ten-seconds.html" data-home="ten-seconds">十秒</a><a href="home-one-day.html" data-home="one-day">一天</a><a href="home-photo-wall.html" data-home="photo-wall">合照</a><a href="home-ticket.html" data-home="ticket">雪票</a><a href="home-snow-map.html" data-home="snow-map">雪地圖</a><a href="home-ski-run.html" data-home="ski-run">滑下去</a><a href="home-goggles.html" data-home="goggles">雪鏡</a><a href="home-snow-globe.html" data-home="snow-globe">雪花球</a><a href="home-chairlift.html" data-home="chairlift">纜車</a><a href="home-inn.html" data-home="inn">旅館</a><a href="home-classic.html" data-home="classic">經典</a></div></details></header>
-<main><section class="room" aria-label="雪具間"><div class="set">
+<main><section class="room" id="room" aria-label="雪具間"><div class="set">
 <div class="bulbs" aria-hidden="true"><i data-bulb="ridge"></i><i data-bulb="photo-wall"></i><i data-bulb="one-day"></i><i data-bulb="ten-seconds"></i><i data-bulb="ticket"></i><i data-bulb="snow-map"></i><i data-bulb="ski-run"></i><i data-bulb="goggles"></i><i data-bulb="snow-globe"></i><i data-bulb="chairlift"></i><i data-bulb="inn"></i><i data-bulb="classic"></i></div>
-<div class="words"><h1>挑一樣，<br>上山去。</h1><p>屋裡有十二樣東西，點一下就出發。</p><div class="btns"><button type="button" class="pick">幫我挑一個</button><a href="home-ridge.html" data-home="ridge" class="direct">直接看旅程</a></div><p class="count" role="status"></p></div>
+<div class="words"><h2>挑一樣，<br>上山去。</h2><p>屋裡有十二樣東西，點一下就出發。</p><div class="btns"><button type="button" class="pick">幫我挑一個</button><a href="home-ridge.html" data-home="ridge" class="direct">直接看旅程</a></div><p class="count" role="status"></p></div>
 <div class="rail" aria-hidden="true"></div><div class="plank" aria-hidden="true"></div>
 <ul class="things">
 <li class="t-ridge"><a href="home-ridge.html" data-home="ridge"><svg viewBox="0 0 460 330" aria-hidden="true"><defs><clipPath id="pane"><path d="M22 22h416v272H22z"/></clipPath><linearGradient id="aur" x2="1"><stop stop-color="#7dffc0" stop-opacity="0"/><stop offset=".4" stop-color="#7dffc0"/><stop offset=".75" stop-color="#b48cff"/><stop offset="1" stop-color="#b48cff" stop-opacity="0"/></linearGradient></defs><path d="M0 0h460v316H0z" fill="#e2a55a"/><g clip-path="url(#pane)"><image href="images/small/resorts/niseko/2015-01.webp" x="22" y="22" width="416" height="272" preserveAspectRatio="xMidYMid slice" /><path class="aurora" d="M20 110C110 20 190 130 280 60S400 40 440 80V22H20z" fill="url(#aur)"/><g class="fall" fill="#fff"><circle cx="22" cy="22" r="2"/><circle cx="279" cy="227" r="3"/><circle cx="120" cy="160" r="4"/><circle cx="377" cy="93" r="2"/><circle cx="218" cy="27" r="3"/><circle cx="59" cy="232" r="4"/><circle cx="316" cy="165" r="2"/><circle cx="157" cy="99" r="3"/><circle cx="414" cy="32" r="4"/><circle cx="255" cy="237" r="2"/><circle cx="97" cy="171" r="3"/><circle cx="354" cy="104" r="4"/><circle cx="195" cy="37" r="2"/><circle cx="36" cy="243" r="3"/><circle cx="293" cy="176" r="4"/><circle cx="134" cy="109" r="2"/><circle cx="391" cy="43" r="3"/><circle cx="232" cy="248" r="4"/><circle cx="73" cy="181" r="2"/><circle cx="330" cy="115" r="3"/><circle cx="172" cy="48" r="4"/><circle cx="429" cy="253" r="2"/><circle cx="270" cy="187" r="3"/><circle cx="111" cy="120" r="4"/><circle cx="368" cy="53" r="2"/><circle cx="209" cy="259" r="3"/><circle cx="50" cy="192" r="4"/><circle cx="307" cy="125" r="2"/><circle cx="148" cy="59" r="3"/><circle cx="405" cy="264" r="4"/><circle cx="247" cy="197" r="2"/><circle cx="88" cy="131" r="3"/><circle cx="345" cy="64" r="4"/><circle cx="186" cy="269" r="2"/><circle cx="22" cy="-250" r="2"/><circle cx="279" cy="-45" r="3"/><circle cx="120" cy="-112" r="4"/><circle cx="377" cy="-179" r="2"/><circle cx="218" cy="-245" r="3"/><circle cx="59" cy="-40" r="4"/><circle cx="316" cy="-107" r="2"/><circle cx="157" cy="-173" r="3"/><circle cx="414" cy="-240" r="4"/><circle cx="255" cy="-35" r="2"/><circle cx="97" cy="-101" r="3"/><circle cx="354" cy="-168" r="4"/><circle cx="195" cy="-235" r="2"/><circle cx="36" cy="-29" r="3"/><circle cx="293" cy="-96" r="4"/><circle cx="134" cy="-163" r="2"/><circle cx="391" cy="-229" r="3"/><circle cx="232" cy="-24" r="4"/><circle cx="73" cy="-91" r="2"/><circle cx="330" cy="-157" r="3"/><circle cx="172" cy="-224" r="4"/><circle cx="429" cy="-19" r="2"/><circle cx="270" cy="-85" r="3"/><circle cx="111" cy="-152" r="4"/><circle cx="368" cy="-219" r="2"/><circle cx="209" cy="-13" r="3"/><circle cx="50" cy="-80" r="4"/><circle cx="307" cy="-147" r="2"/><circle cx="148" cy="-213" r="3"/><circle cx="405" cy="-8" r="4"/><circle cx="247" cy="-75" r="2"/><circle cx="88" cy="-141" r="3"/><circle cx="345" cy="-208" r="4"/><circle cx="186" cy="-3" r="2"/></g></g><path d="M230 22v272M22 158h416" stroke="#e2a55a" stroke-width="12"/><path d="M-0 0h460v316H0zM22 22v272h416V22z" fill="none" stroke="#a9682f" stroke-width="4"/><path d="M22 294c50-26 90-8 140-18s90 10 130 2 90-14 146 16z" fill="#fff"/><path d="M-8 306h476v22H-8z" fill="#c98640"/></svg><span class="tag"><b>稜線</b><i>看窗外，一個冬天一座稜線</i></span></a></li>

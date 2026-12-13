@@ -1,0 +1,31 @@
+/* 一打開先看雪：滿版照片，下面才是雪具間 */
+/* --bar 是手機網址列佔掉的高度：照片鋪到它後面，按鈕留在它上面 */
+:root{--snow:max(100lvh,420px);--bar:calc(100lvh - 100svh)}
+.snow{position:relative;height:var(--snow);overflow:hidden;background:#a7acb1;color:#fff;touch-action:pan-y;user-select:none;-webkit-user-select:none;isolation:isolate}
+.shot{position:absolute;inset:0;z-index:-2;opacity:0;visibility:hidden;transition:opacity 1.6s,visibility 0s 1.6s}
+.shot.on{opacity:1;visibility:visible;z-index:-1;transition:opacity 1.6s}
+.shot img{width:100%;height:100%;object-fit:cover;transform:scale(1.05);transition:transform 1s 1.6s}
+.shot.on img{transform:none;transition:transform 9s cubic-bezier(.2,.5,.4,1)}
+/* 雪很亮，字底下墊一層淡淡的陰影 */
+.snow:after{content:"";position:absolute;inset:auto 0 0;height:calc(220px + var(--bar));z-index:-1;background:linear-gradient(#0c1c2c00,#0c1c2c99);pointer-events:none}
+.snow .logo{position:absolute;left:4vw;top:14px;padding:8px 0}
+.snow h1{position:absolute;left:4vw;top:15%;font-size:clamp(46px,6.6vw,112px);line-height:1.25;font-weight:500;transition:opacity 1.2s;pointer-events:none}
+.snow .logo span{margin-left:.7em;font-weight:500}
+.snow .logo,.snow h1{text-shadow:0 1px 18px #0c1c2c73,0 0 3px #0c1c2c40}
+.away h1{opacity:0}
+.foot{position:absolute;inset:auto 4vw calc(26px + var(--bar));display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 28px}
+.where{font-size:22px;line-height:44px}.note{font-size:18px;line-height:1.6;max-width:30em}.note:empty{display:none}
+.down{display:flex;align-items:center;min-height:44px;white-space:nowrap;text-decoration:underline;text-underline-offset:6px}
+.time{grid-column:1/-1;display:flex;align-items:center;gap:10px}
+.play{flex:none;width:44px;height:44px;margin-left:-12px;padding:12px;border:0;background:none}
+.play svg{display:block;width:20px;height:20px;fill:currentColor}.play .go,.paused .stop{display:none}.paused .go{display:block}
+.day{appearance:none;-webkit-appearance:none;flex:1;min-width:0;height:44px;margin:0;background:url(../../images/snow/strip.webp) center/100% 12px no-repeat;cursor:pointer;touch-action:none}
+.day::-webkit-slider-thumb{-webkit-appearance:none;width:calc(100%/24);height:26px;border:3px solid #fff;background:none}
+.day::-moz-range-thumb{box-sizing:border-box;width:calc(100%/24);height:26px;border:3px solid #fff;border-radius:0;background:none}
+.day::-moz-range-track{background:none}
+/* 雪具間的頁首接在照片後面 */
+body>header{top:var(--snow)}
+/* iPhone 的狀態列和網址列會跟著頁面底色，看雪時換成灰藍 */
+body.in-snow{background:#5f6f80}
+@media(max-width:800px){.snow .logo{left:5vw}.snow h1{left:5vw;top:12%;font-size:min(13.5vw,84px)}.foot{inset:auto 5vw calc(14px + var(--bar))}.where{font-size:19px}.note{font-size:17px;grid-column:1/-1}}
+@media(max-height:480px){.snow h1{font-size:44px}.foot{bottom:calc(6px + var(--bar))}}
