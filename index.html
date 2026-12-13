@@ -36,7 +36,10 @@
     <link rel="stylesheet" href="assets/css/home-play.css" />
     <link rel="stylesheet" href="assets/css/home-cabin.css" />
     <link rel="stylesheet" href="assets/css/first-snow.css" />
+    <link rel="stylesheet" href="assets/css/gear-lock.css" />
+    <script>try{if(sessionStorage.getItem("snowshow-gear")!=="open")throw 0}catch{document.documentElement.classList.add("locked")}</script>
     <script src="assets/js/first-snow.js" defer></script>
+    <script src="assets/js/gear-lock.js" defer></script>
     <script src="assets/js/home-switch.js" defer></script>
     <script src="assets/js/home-cabin.js" defer></script>
   </head>
@@ -48,6 +51,21 @@
 <h1>這些年，<br>我看見的雪。</h1>
 <div class="foot"><p class="where">長野，2011</p><a class="down" href="#room">進雪具間</a><p class="note"></p>
 <div class="time"><button type="button" class="play" aria-label="暫停"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="stop" d="M4 2h4v16H4zM12 2h4v16h-4z"/><path class="go" d="M4 2l14 8-14 8z"/></svg></button><input class="day" type="range" min="0" max="33" value="0" aria-label="從清晨到夜裡的雪景" aria-valuetext="長野，2011"></div></div>
+</section>
+<section class="gate" id="gate" aria-label="雪具間的密碼鎖">
+<div class="ask"><h2>雪具間鎖著。</h2><p class="say" role="status">轉到對的四個數字，再按紅鈕。</p></div>
+<div class="rig">
+<svg viewBox="0 0 400 700" aria-hidden="true">
+<defs><clipPath id="deck1"><rect x="84" y="24" width="110" height="640" rx="55"/></clipPath><clipPath id="deck2"><rect x="206" y="52" width="110" height="612" rx="55"/></clipPath></defs>
+<path class="ground" d="M-2000 596h4400v400h-4400z" fill="#6b3b25"/>
+<g class="cable"><path class="c s2" pathLength="1" d="M338 190C338 150 62 150 62 190"/><path class="g s2" pathLength="1" d="M338 187C338 147 62 147 62 187"/></g>
+<g class="rack"><path d="M-2000 186h4400v42h-4400z" fill="#c98640"/><path d="M-2000 186h4400v9h-4400z" fill="#e2a55a"/><path d="M-2000 222h4400v6h-4400z" fill="#8f5a29"/></g>
+<g class="board b1"><rect x="84" y="24" width="110" height="640" rx="55" fill="#ff6b4a"/><g clip-path="url(#deck1)"><circle cx="139" cy="118" r="34" fill="#ffcf3d"/><path d="M60 330l62-110 30 44 50-72v200H60z" fill="#23406b"/><path d="M122 220l-29 52 22-11 15 16 14-24zM202 192l-34 49 16-5 18 10z" fill="#fff"/><path d="M60 330h150v400H60z" fill="#23406b"/><path d="M70 590q36-28 70-6t70-8v130H70z" fill="#fff"/></g></g>
+<g class="board b2"><rect x="206" y="52" width="110" height="612" rx="55" fill="#8fd3ff"/><g clip-path="url(#deck2)"><path d="M200 130l120 60v46l-120-60zM200 214l120 60v22l-120-60z" fill="#fff"/><path d="M200 330h130v400H200z" fill="#3f9c80"/><path d="M200 300l120 60v44l-120-60z" fill="#3f9c80"/><path d="M200 560l120 60v26l-120-60z" fill="#ffcf3d"/></g></g>
+<g class="cable"><path class="c s1" pathLength="1" d="M338 345V190"/><path class="g s1" pathLength="1" d="M335 345V190"/><path class="c s3" pathLength="1" d="M62 190V345"/><path class="g s3" pathLength="1" d="M59 190V345"/></g>
+</svg>
+<div class="lock" role="group" aria-label="四位數密碼鎖"><div class="dials"></div><button type="button" class="open">打開</button></div>
+</div>
 </section>
 <header><a class="logo" href="#snow">SnowShow</a><nav aria-label="主要導覽"><a href="snowmap.html">雪場地圖</a><a href="resort.html">雪場風景</a><a href="video.html">雪上影像</a><a href="companions.html">一起滑過的我們</a><a href="#about">關於我</a></nav>
 <details class="home-switch"><summary>換首頁樣式</summary><div><a href="index.html" data-home="cabin" aria-current="page">雪具間</a><a href="home-ridge.html" data-home="ridge">稜線</a><a href="home-ten-seconds.html" data-home="ten-seconds">十秒</a><a href="home-one-day.html" data-home="one-day">一天</a><a href="home-photo-wall.html" data-home="photo-wall">合照</a><a href="home-ticket.html" data-home="ticket">雪票</a><a href="home-snow-map.html" data-home="snow-map">雪地圖</a><a href="home-ski-run.html" data-home="ski-run">滑下去</a><a href="home-goggles.html" data-home="goggles">雪鏡</a><a href="home-snow-globe.html" data-home="snow-globe">雪花球</a><a href="home-chairlift.html" data-home="chairlift">纜車</a><a href="home-inn.html" data-home="inn">旅館</a><a href="home-classic.html" data-home="classic">經典</a></div></details></header>

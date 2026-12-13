@@ -2,6 +2,7 @@
 <html lang="zh-Hant">
   <head>
     <meta charset="utf-8" />
+    <script>/* 還沒開雪具間的鎖，就先回門口 */try{if(sessionStorage.getItem("snowshow-gear")!=="open")throw 0}catch{document.documentElement.style.visibility="hidden";location.replace("index.html?to="+encodeURIComponent(location.pathname.split("/").pop()+location.search+location.hash)+"#gate")}</script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"

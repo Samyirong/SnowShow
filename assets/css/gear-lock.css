@@ -1,0 +1,59 @@
+/* 雪具間門口的四位數密碼鎖：雪景照常看，往下走到這裡才要轉密碼 */
+/* 鎖著的時候，頁面只到雪具間門口為止，後面的內容先收起來 */
+/* --under：iPhone 的畫面會露到網址列後面，地板多鋪一段 */
+html.locked{--under:0px;overflow-x:hidden}
+@media(pointer:coarse){html.locked{--under:64px}}
+.locked body{height:calc(var(--snow)*2 + var(--under));overflow:clip}
+.locked .next,.locked .about,.locked body>footer,.locked .skip{display:none}
+.locked body>header,.locked main{visibility:hidden}
+.locked.opening body>header,.locked.opening main{visibility:visible}
+.gate{display:none}
+/* --u 是鎖頭布景的單位，整組雪架是 400 x 700 */
+.locked .gate{--u:min(100vw/400,100svh/690);display:block;position:absolute;left:0;right:0;top:var(--snow);height:calc(var(--snow) + var(--under));z-index:99;overflow:hidden;color:#fff;user-select:none;-webkit-user-select:none}
+/* 兩扇木門，門縫對著兩張板子中間；--mid 是門縫的位置 */
+.gate{--mid:64%}
+.gate:before,.gate:after{content:"";position:absolute;top:0;bottom:0;background:linear-gradient(#123a30,#123a30) 0 0/100% 18px no-repeat,repeating-linear-gradient(90deg,#1f594b 0 92px,#174539 92px 96px);transition:transform .9s cubic-bezier(.6,0,.3,1) .95s}
+.gate:before{left:0;right:calc(100% - var(--mid));border-right:3px solid #0d2c24}
+.gate:after{left:var(--mid);right:0;border-left:3px solid #0d2c24}
+.gate.done:before{transform:translateX(-101%)}.gate.done:after{transform:translateX(101%)}
+.gate .ask{position:absolute;left:4vw;top:calc(42svh);z-index:3;transition:opacity .4s}
+.gate h2{font-size:clamp(40px,5.4vw,88px);line-height:1.25;font-weight:500}
+.gate .say{margin-top:14px;font-size:20px;min-height:1.6em}
+.gate .rig{position:absolute;z-index:2;left:var(--mid);bottom:calc(var(--bar) + var(--under));width:calc(400*var(--u));height:calc(700*var(--u));margin-left:calc(-200*var(--u))}
+.gate .rig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.gate .board{transform-box:view-box;transition:transform 1s cubic-bezier(.5,0,.8,.5) .7s}
+.gate .b1{transform-origin:139px 660px}.gate .b2{transform-origin:261px 660px}
+.gate .cable path{fill:none;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}
+.gate .cable .c{stroke:#17191d;stroke-width:13}.gate .cable .g{stroke:#6b7480;stroke-width:3}
+.gate .lock{position:absolute;left:calc(30*var(--u));top:calc(330*var(--u));width:calc(340*var(--u));height:calc(176*var(--u));padding:0 calc(17*var(--u));display:flex;align-items:center;justify-content:space-between;border-radius:calc(44*var(--u));background:#ffcf3d;box-shadow:inset 0 calc(-9*var(--u)) 0 #e0a716,inset 0 calc(5*var(--u)) 0 #ffe48a,0 calc(10*var(--u)) calc(22*var(--u)) #0c1c2c66}
+.gate .dials{position:relative;display:flex;gap:calc(5*var(--u));padding:calc(6*var(--u));border-radius:calc(14*var(--u));background:#b98408}
+/* 兩邊的小三角形指著要對齊的那一排 */
+.gate .dials:before,.gate .dials:after{content:"";position:absolute;top:50%;width:calc(9*var(--u));height:calc(16*var(--u));margin-top:calc(-8*var(--u));background:#d8432f;z-index:2}
+.gate .dials:before{left:calc(-5*var(--u));clip-path:polygon(0 0,100% 50%,0 100%)}
+.gate .dials:after{right:calc(-5*var(--u));clip-path:polygon(100% 0,0 50%,100% 100%)}
+.gate .dial{position:relative;width:calc(51*var(--u));height:calc(132*var(--u));overflow:hidden;border-radius:calc(8*var(--u));background:#0d1114;perspective:calc(520*var(--u));cursor:grab;touch-action:none;outline-offset:3px}
+.gate .dial:active{cursor:grabbing}
+.gate .dial:focus-visible,.gate .open:focus-visible{outline:3px solid #15302a}
+.gate .drum{position:absolute;left:0;right:0;top:50%;height:calc(54*var(--u));margin-top:calc(-27*var(--u));transform-style:preserve-3d}
+/* 十個面圍成一圈；83 是 54 高的十邊形從圓心到面的距離 */
+.gate .drum b{position:absolute;inset:0;display:grid;place-items:center;font-size:calc(38*var(--u));line-height:1;font-weight:800;color:#fff6e3;background:linear-gradient(#0d1114 0 5%,#4c5a61 5% 9%,#2b353a 9% 91%,#151b1e 91% 95%,#0d1114 95%);transform:rotateX(calc(var(--i)*-36deg)) translateZ(calc(83*var(--u)));backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.gate .dial:after{content:"";position:absolute;inset:0;background:linear-gradient(#0d1114e6,#0d111400 34% 66%,#0d1114e6);pointer-events:none}
+.gate .open{width:calc(52*var(--u));height:calc(84*var(--u));border:0;border-radius:calc(20*var(--u));background:#d8432f;color:#fff;font:800 calc(17*var(--u))/1 "Chiron GoRound TC",sans-serif;box-shadow:0 calc(7*var(--u)) 0 #96281a;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.gate .open:active,.gate.done .open{transform:translateY(calc(6*var(--u)));box-shadow:0 1px 0 #96281a}
+/* 密碼不對：鋼索繃緊，鎖拉一下又彈回來 */
+.gate.no .lock,.gate.no .cable{animation:tug .42s}
+@keyframes tug{20%,60%{transform:translateY(calc(9*var(--u)))}40%,80%{transform:translateY(calc(-3*var(--u)))}}
+/* 打開：鋼索一段一段收回，鎖掉下去，板子往兩邊倒，門滑開 */
+.gate.done .cable path{stroke-dashoffset:-1;transition:stroke-dashoffset .2s linear}
+.gate.done .cable .s2{transition-delay:.2s}.gate.done .cable .s3{transition-delay:.4s}
+.gate.done .cable path.c,.gate.done .cable path.g{stroke-linecap:butt}
+.gate.done .lock{transform:translateY(calc(620*var(--u))) rotate(9deg);transition:transform .55s cubic-bezier(.6,0,.9,.6) .6s}
+.gate.done .b1{transform:translateX(-60vw) rotate(-62deg)}.gate.done .b2{transform:translateX(60vw) rotate(62deg)}
+.gate.done .rack,.gate.done .ground{opacity:0;transition:opacity .6s .95s}
+.gate.done .ask{opacity:0}
+@media(max-aspect-ratio:1/1){
+.locked .gate{--u:min(100vw/400,(100svh - 124px)/670)}
+.gate{--mid:50%}.gate .ask{left:5vw;top:22px}.gate h2{font-size:min(10.5vw,60px)}.gate .say{font-size:17px;margin-top:4px}
+}
+@media(max-height:480px){.gate h2{font-size:34px}.gate .say{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.gate *,.gate:before,.gate:after{transition-duration:.01s!important;transition-delay:0s!important;animation:none!important}}
