@@ -57,7 +57,7 @@ const night=$('.night'),say=$('.say'),btn=$('.all');
 ROOMS.forEach((r,i)=>{const b=r.b=document.createElement('button');b.type='button';b.className='win';b.innerHTML=`<span class="pane"><img src="images/inn/window-${r.y}.webp" alt=""><i></i><i></i></span><b>${r.y}</b>`;b.setAttribute('aria-label',`${r.y} 年，${r.at}，開燈`);b.onclick=()=>r.on?enter(i):light(r);(i<2?$('.attic'):$('.rooms')).append(b)});
 let running=false;
 function light(r){r.on=true;r.b.classList.add('on');r.b.setAttribute('aria-label',`${r.y} 年，${r.at}，走進房間`);night.classList.add('any');const left=ROOMS.filter(a=>!a.on).length;
- if(!left){night.classList.add('full');say.textContent='整間旅館都亮了。走進哪一晚都可以，肚子餓就掀開一樓的暖簾。';btn.hidden=true}
+ if(!left){night.classList.add('full');say.textContent='整間旅館都亮了。走進哪一晚都可以，肚子餓掀紅暖簾，想泡湯掀紫色的「ゆ」。';btn.hidden=true}
  else if(!running)say.textContent=`${r.y} 年，${r.at}。${r.line}再點一次，走進去看看。`}
 btn.onclick=async()=>{if(running)return;running=true;for(const r of ROOMS.filter(a=>!a.on).sort(()=>Math.random()-.5)){if(r.on)continue;light(r);if(!still)await wait(170)}running=false};
 
