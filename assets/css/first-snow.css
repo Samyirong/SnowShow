@@ -20,8 +20,8 @@
 .play{flex:none;width:44px;height:44px;margin-left:-12px;padding:12px;border:0;background:none}
 .play svg{display:block;width:20px;height:20px;fill:currentColor}.play .go,.paused .stop{display:none}.paused .go{display:block}
 .day{appearance:none;-webkit-appearance:none;flex:1;min-width:0;height:44px;margin:0;background:url(../../images/snow/strip.webp) center/100% 12px no-repeat;cursor:pointer;touch-action:none}
-.day::-webkit-slider-thumb{-webkit-appearance:none;width:calc(100%/24);height:26px;border:3px solid #fff;background:none}
-.day::-moz-range-thumb{box-sizing:border-box;width:calc(100%/24);height:26px;border:3px solid #fff;border-radius:0;background:none}
+.day::-webkit-slider-thumb{-webkit-appearance:none;width:max(100%/34,14px);height:26px;border:3px solid #fff;background:none}
+.day::-moz-range-thumb{box-sizing:border-box;width:max(100%/34,14px);height:26px;border:3px solid #fff;border-radius:0;background:none}
 .day::-moz-range-track{background:none}
 /* 雪具間的頁首接在照片後面 */
 body>header{top:var(--snow)}
