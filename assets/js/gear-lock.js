@@ -102,7 +102,7 @@
       say.textContent = "拉不開，數字不對。";
       return;
     }
-    done = true; say.textContent = "開了。"; gate.classList.add("done"); page.classList.add("opening");
+    done = true; say.textContent = "開了。"; window.snowMusic?.open(); gate.classList.add("done"); page.classList.add("opening");
     setTimeout(enter, matchMedia("(prefers-reduced-motion:reduce)").matches ? 50 : 2000);
   });
 
