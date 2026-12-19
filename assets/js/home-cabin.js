@@ -1,8 +1,9 @@
 // 雪具間：玩過的亮燈（由 home-switch.js 記錄）、隨機挑一樣，離開前讓東西先動一下
 (() => {
   const KEY = "snowshow-played";
-  const SEEN_KEY = "snowshow-award-seen";
-  const DATE_KEY = "snowshow-award-date";
+  // 第 13 樣（GPS 手錶）加進來後換新的鑰匙：集滿十二燈的人，十三燈全亮時會再拿到一張新的紀念票
+  const SEEN_KEY = "snowshow-award13-seen";
+  const DATE_KEY = "snowshow-award13-date";
   const $ = (s) => document.querySelector(s);
   const links = [...document.querySelectorAll(".things a")];
   const room = $(".room"), pick = $(".pick"), count = $(".count");
@@ -68,7 +69,7 @@
   awardClose?.addEventListener("click", () => award.close());
   award?.addEventListener("click", (e) => { if (e.target === award) award.close(); });
 
-  // 如果剛打開密碼鎖時已經是十二燈全亮且尚未領過雪票，解鎖後補彈一次
+  // 如果剛打開密碼鎖時已經是十三燈全亮且尚未領過雪票，解鎖後補彈一次
   if (document.documentElement.classList.contains("locked")) {
     const mo = new MutationObserver(() => {
       if (!document.documentElement.classList.contains("locked")) {
@@ -99,7 +100,7 @@
       ? "每玩一樣，就亮一顆燈。"
       : !all
         ? `玩過 ${n} / ${links.length}，還有 ${links.length - n} 顆燈沒亮。`
-        : "十二顆燈都亮了，看看窗外。";
+        : "十三顆燈都亮了，看看窗外。";
     if (all) {
       if (!readStr(DATE_KEY)) writeStr(DATE_KEY, today());
       maybeAutoOpen();

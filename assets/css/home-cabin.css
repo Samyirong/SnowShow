@@ -1,4 +1,4 @@
-/* 雪具間：漆成綠色的木板牆，十二樣東西各自通往一種首頁。--u 是布景的一個單位（布景 1600×900） */
+/* 雪具間：漆成綠色的木板牆，十三樣東西：十二樣通往一種首頁，GPS 手錶通往「那天的路」。--u 是布景的一個單位（布景 1600×900） */
 :root{--wall:#25695a;--groove:#1c5447;--wood:#dc9f55;--edge:#b0713a;--floor:#6b3b25;--ink:#15302a;--lamp:#ffcf3d}
 body{background:var(--wall);color:#fff;font:500 18px/1.7 "Chiron GoRound TC",sans-serif}
 h1,h2{font-weight:800}:focus-visible{outline:3px solid var(--lamp);outline-offset:4px}
@@ -7,7 +7,7 @@ h1,h2{font-weight:800}:focus-visible{outline:3px solid var(--lamp);outline-offse
 .room.all{--wall:#17423b;--groove:#11332d}
 .room.all:before{opacity:1}
 .set{position:relative;width:calc(1600*var(--u));height:calc(900*var(--u));margin:auto;z-index:2}
-.bulbs{position:absolute;left:0;right:0;top:calc(70*var(--u));display:grid;grid-template-columns:repeat(12,1fr)}
+.bulbs{position:absolute;left:0;right:0;top:calc(70*var(--u));display:grid;grid-template-columns:repeat(13,1fr)}
 .bulbs i{position:relative;height:calc(26*var(--u));border-bottom:2px solid var(--ink);border-radius:0 0 50% 50%}
 .bulbs i:after{content:"";position:absolute;left:50%;top:100%;width:max(15px,calc(30*var(--u)));aspect-ratio:3/4;translate:-50% 0;border-radius:45% 45% 50% 50%;background:#5d978a;border:2px solid #8fc0b4;border-top:5px solid var(--ink);transition:background .4s,box-shadow .4s}
 .bulbs .on:after{background:var(--lamp);border-color:#ffe694;border-top-color:var(--ink);box-shadow:0 0 18px 6px #ffcf3d80}
@@ -29,7 +29,7 @@ h1,h2{font-weight:800}:focus-visible{outline:3px solid var(--lamp);outline-offse
 .t-ridge{--x:570;--y:140;--w:450}.t-photo-wall{--x:1070;--y:140;--w:290}.t-one-day{--x:1400;--y:165;--w:150}
 .t-ten-seconds{--x:75;--y:512;--w:112}.t-ticket{--x:214;--y:512;--w:122}.t-snow-map{--x:362;--y:532;--w:184}
 .t-ski-run{--x:594;--y:494;--w:118}
-.t-goggles{--x:760;--y:613;--w:232}.t-snow-globe{--x:1030;--y:554;--w:153}.t-chairlift{--x:1212;--y:552;--w:200}.t-classic{--x:1434;--y:594;--w:136}.t-inn{--x:1300;--y:338;--w:104}
+.t-goggles{--x:760;--y:613;--w:232}.t-snow-globe{--x:1030;--y:554;--w:153}.t-chairlift{--x:1212;--y:552;--w:200}.t-classic{--x:1434;--y:594;--w:136}.t-inn{--x:1300;--y:338;--w:104}.t-watch{--x:1462;--y:352;--w:80}
 .tag{position:absolute;top:calc(100% + 8*var(--u));left:50%;translate:-50% 0;padding:1px 12px;border-radius:4px;background:#fff;color:var(--ink);text-align:center;white-space:nowrap;font-size:max(14px,calc(20*var(--u)));line-height:1.6}
 .tag b{font-weight:800}.tag i{display:none;font-style:normal;font-size:max(14px,calc(18*var(--u)))}
 .t-goggles .tag,.t-snow-globe .tag,.t-chairlift .tag,.t-classic .tag{top:calc(100% + 24*var(--u))}
@@ -43,13 +43,17 @@ h1,h2{font-weight:800}:focus-visible{outline:3px solid var(--lamp);outline-offse
 .all .bulbs .on:after{animation:bulb-breathe 3.6s ease-in-out infinite}
 .all .bulbs .on:nth-child(3n+2):after{animation-delay:1.2s}
 .all .bulbs .on:nth-child(3n):after{animation-delay:2.4s}
-.hand{transform-origin:80px 80px}.sw{transform-origin:60px 166px}.lean{transform-origin:73px 380px;transform:rotate(5deg)}.lantern{transform-origin:55px 7px}.halo{opacity:0;transition:opacity .4s}.played .halo{opacity:.28}.t-ten-seconds svg,.t-ticket svg{transform-origin:50% 2%}.cover{transform-origin:10px 0}
+.hand{transform-origin:80px 80px}.sw{transform-origin:60px 166px}.lean{transform-origin:73px 380px;transform:rotate(5deg)}.lantern{transform-origin:55px 7px}.halo{opacity:0;transition:opacity .4s}.played .halo{opacity:.28}.t-ten-seconds svg,.t-ticket svg{transform-origin:50% 2%}.t-watch svg{transform-origin:50% 11%}.cover{transform-origin:10px 0}
 a:is(:hover,:focus-visible,.hit) .fall{animation-duration:4s}
 a:is(:hover,:focus-visible,.hit) .ph{animation:sway .9s ease-in-out}
 a:is(:hover,:focus-visible,.hit) .hand{animation:turn .9s cubic-bezier(.5,0,.2,1)}a:is(:hover,:focus-visible,.hit) .h2{animation-duration:1.4s}
 .t-ten-seconds a:is(:hover,:focus-visible,.hit) svg{animation:swing 1.1s ease-in-out}
 a:is(:hover,:focus-visible,.hit) .lantern{animation:swing 1.1s ease-in-out}a:is(:hover,:focus-visible,.hit) .halo{opacity:.5}
 .t-ticket a:is(:hover,:focus-visible,.hit) svg{animation:flip .9s ease-in-out}
+/* GPS 手錶：晃一下，路線從頭重畫一次，定位點閃一閃 */
+.t-watch a:is(:hover,:focus-visible,.hit) svg{animation:swing 1.1s ease-in-out}.route{stroke-dasharray:1}
+a:is(:hover,:focus-visible,.hit) .route{animation:route 1.2s ease-out}a:is(:hover,:focus-visible,.hit) .gps{animation:gps .4s ease-in-out 1.1s 3 alternate}.gps{transform-origin:72px 92px}
+@keyframes route{from{stroke-dashoffset:1}}@keyframes gps{to{transform:scale(1.6);opacity:.5}}
 a:is(:hover,:focus-visible,.hit) .pin{animation:drop .6s cubic-bezier(.3,1.6,.5,1)}
 a:is(:hover,:focus-visible,.hit) .lean{animation:lean .9s ease-in-out}
 a:is(:hover,:focus-visible,.hit) .glare{animation:glare .8s ease-in-out}
@@ -70,7 +74,7 @@ a:is(:hover,:focus-visible,.hit) .cover{transform:scaleX(.72) skewY(-5deg)}.cove
 @keyframes aurora-drift{0%,100%{transform:translateY(0) scaleY(1);opacity:.82}50%{transform:translateY(-6px) scaleY(1.08);opacity:1}}
 @keyframes bulb-breathe{0%,100%{filter:brightness(1)}50%{filter:brightness(1.22)}}
 .veil{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .35s .35s;z-index:20}.leaving .veil{opacity:1}
-/* 十二燈全亮：完滑紀念雪票 */
+/* 十三燈全亮：完滑紀念雪票 */
 .award{margin:auto;padding:24px 16px;border:0;background:transparent;color:var(--ink);max-width:none;overflow:visible}
 .award::backdrop{background:radial-gradient(ellipse at 50% 20%,rgba(24,66,59,.78),rgba(8,22,20,.88));backdrop-filter:blur(6px)}
 .award-stage{display:flex;flex-direction:column;align-items:center;gap:18px;perspective:1200px}
@@ -111,7 +115,7 @@ a:is(:hover,:focus-visible,.hit) .cover{transform:scaleX(.72) skewY(-5deg)}.cove
 .words{position:static;width:auto;padding:0 5vw}.words h2{font-size:min(15.5vw,84px)}.words p{margin-top:8px;font-size:17px}.btns{margin-top:14px}.words .count{margin-top:8px}
 .rail,.plank{display:none}
 .things{display:grid;grid-template-columns:1fr 1fr;gap:34px 0;margin-top:30px}
-.things li{position:relative;left:auto;top:auto;width:auto}.t-ridge{grid-column:1/-1;padding:0 5vw}.t-inn{grid-column:1/-1}
+.things li{position:relative;left:auto;top:auto;width:auto}.t-ridge{grid-column:1/-1;padding:0 5vw}
 .things a{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
 .things svg{width:auto;height:170px;max-width:42vw}.t-ridge svg{width:100%;height:auto;max-width:none}.t-photo-wall svg,.t-one-day svg{height:140px}.t-ski-run svg{height:200px}.t-goggles svg{width:42vw}
 .things li .tag{position:static;translate:none;margin-top:10px;padding:3px 10px 5px;white-space:normal;max-width:46vw;font-size:17px;line-height:1.4}.things .t-ridge .tag{max-width:none}
