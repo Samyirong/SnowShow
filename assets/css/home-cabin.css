@@ -2,8 +2,11 @@
 :root{--wall:#25695a;--groove:#1c5447;--wood:#dc9f55;--edge:#b0713a;--floor:#6b3b25;--ink:#15302a;--lamp:#ffcf3d}
 body{background:var(--wall);color:#fff;font:500 18px/1.7 "Chiron GoRound TC",sans-serif}
 h1,h2{font-weight:800}:focus-visible{outline:3px solid var(--lamp);outline-offset:4px}
-.room{--u:min(calc(100vw / 1600),calc(max(100svh,640px) / 900));position:relative;overflow:hidden;background:linear-gradient(var(--floor),var(--floor)) bottom/100% calc(62*var(--u)) no-repeat,linear-gradient(#174539,#174539) 0 calc(100% - 62*var(--u))/100% calc(22*var(--u)) no-repeat,repeating-linear-gradient(90deg,var(--wall) 0 calc(94*var(--u)),var(--groove) calc(94*var(--u)) calc(98*var(--u)))}
-.set{position:relative;width:calc(1600*var(--u));height:calc(900*var(--u));margin:auto}
+.room{--u:min(calc(100vw / 1600),calc(max(100svh,640px) / 900));position:relative;overflow:hidden;background:linear-gradient(var(--floor),var(--floor)) bottom/100% calc(62*var(--u)) no-repeat,linear-gradient(#174539,#174539) 0 calc(100% - 62*var(--u))/100% calc(22*var(--u)) no-repeat,repeating-linear-gradient(90deg,var(--wall) 0 calc(94*var(--u)),var(--groove) calc(94*var(--u)) calc(98*var(--u)));transition:background-color 1.2s}
+.room:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse 46% 38% at 50% 24%,rgba(125,255,192,.18),rgba(180,140,255,.11) 48%,rgba(10,28,25,.42) 100%);transition:opacity 1.4s ease;z-index:1}
+.room.all{--wall:#17423b;--groove:#11332d}
+.room.all:before{opacity:1}
+.set{position:relative;width:calc(1600*var(--u));height:calc(900*var(--u));margin:auto;z-index:2}
 .bulbs{position:absolute;left:0;right:0;top:calc(70*var(--u));display:grid;grid-template-columns:repeat(12,1fr)}
 .bulbs i{position:relative;height:calc(26*var(--u));border-bottom:2px solid var(--ink);border-radius:0 0 50% 50%}
 .bulbs i:after{content:"";position:absolute;left:50%;top:100%;width:max(15px,calc(30*var(--u)));aspect-ratio:3/4;translate:-50% 0;border-radius:45% 45% 50% 50%;background:#5d978a;border:2px solid #8fc0b4;border-top:5px solid var(--ink);transition:background .4s,box-shadow .4s}
@@ -11,9 +14,12 @@ h1,h2{font-weight:800}:focus-visible{outline:3px solid var(--lamp);outline-offse
 .bulbs .on:nth-child(3n+2):after{background:#ff8a66;box-shadow:0 0 18px 6px #ff8a6680}.bulbs .on:nth-child(3n):after{background:#9adcff;box-shadow:0 0 18px 6px #9adcff80}
 .words{position:absolute;left:calc(70*var(--u));top:calc(150*var(--u));width:calc(460*var(--u))}
 .words h2{font-size:calc(88*var(--u));line-height:1.12}.words p{margin-top:calc(10*var(--u));font-size:max(15px,calc(21*var(--u)))}
-.btns{display:flex;align-items:center;gap:20px;margin-top:calc(12*var(--u))}
+.btns{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:calc(12*var(--u))}
 .pick{min-height:48px;padding:0 22px;border:0;border-radius:24px;background:var(--lamp);color:var(--ink);font-weight:800;white-space:nowrap}.pick:hover{background:#fff}.pick:disabled{background:#fff;cursor:default}
-.direct{padding:10px 0;white-space:nowrap;text-decoration:underline;text-underline-offset:6px}.words .count{margin-top:calc(6*var(--u))}
+.direct{padding:10px 0;white-space:nowrap;text-decoration:underline;text-underline-offset:6px}.all .direct{display:none}.words .count{margin-top:calc(6*var(--u))}
+.pass-btn{min-height:48px;padding:0 20px;border:2px solid #7dffc0;border-radius:24px;background:linear-gradient(120deg,rgba(125,255,192,.22),rgba(180,140,255,.24));color:#fff6e3;font:800 max(15px,calc(18*var(--u)))/1 "Chiron GoRound TC",sans-serif;white-space:nowrap;cursor:pointer;box-shadow:0 0 18px rgba(125,255,192,.28);transition:transform .2s,background .25s,box-shadow .25s}
+.pass-btn:hover{transform:translateY(-2px);background:linear-gradient(120deg,rgba(125,255,192,.34),rgba(180,140,255,.34));box-shadow:0 0 24px rgba(125,255,192,.45)}
+.pass-btn[hidden]{display:none}
 .rail,.plank{position:absolute;background:var(--wood);box-shadow:0 calc(6*var(--u)) 0 var(--edge)}
 .rail{left:calc(60*var(--u));top:calc(506*var(--u));width:calc(480*var(--u));height:calc(14*var(--u))}
 .plank{left:calc(745*var(--u));top:calc(752*var(--u));width:calc(815*var(--u));height:calc(18*var(--u))}
@@ -33,7 +39,10 @@ h1,h2{font-weight:800}:focus-visible{outline:3px solid var(--lamp);outline-offse
 .things a:hover svg,.things a:focus-visible svg,.things .spot svg{transform:translateY(calc(-6*var(--u)))}
 .things .spot .tag{background:#ff6b4a;color:#fff}
 /* 每樣東西自己的反應 */
-.ph{transform:rotate(var(--r))}.fall{animation:fall 14s linear infinite}.aurora{opacity:0;transition:opacity 1.5s}.all .aurora{opacity:.8}
+.ph{transform:rotate(var(--r))}.fall{animation:fall 14s linear infinite}.aurora{opacity:0;transition:opacity 1.5s}.all .aurora{opacity:.88;animation:aurora-drift 7s ease-in-out infinite}.all .fall{animation-duration:9s}.all .t-inn .halo{opacity:.48}
+.all .bulbs .on:after{animation:bulb-breathe 3.6s ease-in-out infinite}
+.all .bulbs .on:nth-child(3n+2):after{animation-delay:1.2s}
+.all .bulbs .on:nth-child(3n):after{animation-delay:2.4s}
 .hand{transform-origin:80px 80px}.sw{transform-origin:60px 166px}.lean{transform-origin:73px 380px;transform:rotate(5deg)}.lantern{transform-origin:55px 7px}.halo{opacity:0;transition:opacity .4s}.played .halo{opacity:.28}.t-ten-seconds svg,.t-ticket svg{transform-origin:50% 2%}.cover{transform-origin:10px 0}
 a:is(:hover,:focus-visible,.hit) .fall{animation-duration:4s}
 a:is(:hover,:focus-visible,.hit) .ph{animation:sway .9s ease-in-out}
@@ -58,7 +67,43 @@ a:is(:hover,:focus-visible,.hit) .cover{transform:scaleX(.72) skewY(-5deg)}.cove
 @keyframes shk{20%,60%{transform:rotate(-9deg) translateX(-6px)}40%,80%{transform:rotate(9deg) translateX(6px)}}
 @keyframes flakes{0%{transform:translateY(50px)}35%{transform:translateY(-46px) rotate(50deg)}}
 @keyframes ride{50%{transform:translate(60px,-12px)}}
+@keyframes aurora-drift{0%,100%{transform:translateY(0) scaleY(1);opacity:.82}50%{transform:translateY(-6px) scaleY(1.08);opacity:1}}
+@keyframes bulb-breathe{0%,100%{filter:brightness(1)}50%{filter:brightness(1.22)}}
 .veil{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .35s .35s;z-index:20}.leaving .veil{opacity:1}
+/* 十二燈全亮：完滑紀念雪票 */
+.award{margin:auto;padding:24px 16px;border:0;background:transparent;color:var(--ink);max-width:none;overflow:visible}
+.award::backdrop{background:radial-gradient(ellipse at 50% 20%,rgba(24,66,59,.78),rgba(8,22,20,.88));backdrop-filter:blur(6px)}
+.award-stage{display:flex;flex-direction:column;align-items:center;gap:18px;perspective:1200px}
+.award-card{position:relative;width:min(330px,86vw);aspect-ratio:330/510;cursor:pointer;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,1.25,.4,1)}
+.award-card.flipped{transform:rotateY(180deg)}
+.award-face{position:absolute;inset:0;display:flex;flex-direction:column;border-radius:22px;background:#fff6e3;color:var(--ink);overflow:hidden;backface-visibility:hidden;box-shadow:0 24px 60px rgba(0,0,0,.45),0 0 0 2px rgba(255,246,227,.35)}
+.award-back{transform:rotateY(180deg)}
+.award-hole{position:absolute;top:14px;left:50%;translate:-50% 0;width:44px;height:12px;border-radius:999px;background:#102924;box-shadow:inset 0 2px 4px rgba(0,0,0,.45),0 0 0 2px rgba(255,255,255,.22);z-index:3}
+.award-sky{flex:none;height:34%;overflow:hidden}.award-sky svg{display:block;width:100%;height:100%}
+.aw-aur{animation:aurora-drift 7s ease-in-out infinite}
+.award-body{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 24px 14px;text-align:center}
+.award-eyebrow{font-size:12px;font-weight:800;letter-spacing:.12em;color:#25695a}
+.award-body h3{margin-top:6px;font-size:30px;font-weight:800;line-height:1.2;color:var(--ink)}
+.award-sub{margin-top:8px;font-size:15px;line-height:1.65;color:#2d5249}
+.award-dots{display:flex;gap:7px;margin-top:16px}
+.award-dots i{width:10px;height:10px;border-radius:50%;background:var(--lamp);box-shadow:0 0 8px rgba(255,207,61,.75)}
+.award-dots i:nth-child(3n+2){background:#ff8a66;box-shadow:0 0 8px rgba(255,138,102,.75)}
+.award-dots i:nth-child(3n){background:#9adcff;box-shadow:0 0 8px rgba(154,220,255,.75)}
+.award-stub{flex:none;position:relative;padding:14px 22px 16px;border-top:2px dashed #d5c5a1;background:#f7ecd2}
+.award-stub:before,.award-stub:after{content:"";position:absolute;top:-10px;width:18px;height:18px;border-radius:50%;background:#102924}
+.award-stub:before{left:-10px}.award-stub:after{right:-10px}
+.award-meta{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:800;letter-spacing:.08em;color:#4a6b62}
+.award-bar{display:block;width:100%;height:26px;margin-top:8px;color:var(--ink);opacity:.82}
+.award-back-in{flex:1;position:relative;display:flex;flex-direction:column;justify-content:center;padding:48px 26px 20px}
+.award-note{margin-top:14px;font-size:16px;line-height:1.75;color:var(--ink)}
+.award-sign{margin-top:18px;font-size:15px;font-weight:800;text-align:right;color:#25695a}
+.award-stamp{position:absolute;right:20px;bottom:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;width:74px;height:74px;border:3px solid #d8432f;border-radius:50%;color:#d8432f;transform:rotate(-14deg);opacity:.86}
+.award-stamp span{font-size:18px;font-weight:800;line-height:1.1}.award-stamp b{font-size:11px;letter-spacing:.06em}
+.award-actions{display:flex;gap:12px}
+.award-actions button{min-height:42px;padding:0 20px;border-radius:22px;font:800 15px/1 "Chiron GoRound TC",sans-serif;cursor:pointer;transition:transform .15s,background .2s}
+.award-flip{border:0;background:var(--lamp);color:var(--ink)}.award-flip:hover{background:#fff}
+.award-close{border:2px solid rgba(255,246,227,.55);background:rgba(16,41,36,.7);color:#fff6e3}.award-close:hover{background:rgba(255,246,227,.18)}
+@media(prefers-reduced-motion:reduce){.all .aurora,.all .bulbs .on:after,.aw-aur{animation:none}.award-card{transition:none}}
 .next{max-width:none;width:100%;margin:0;padding-inline:4vw;background:#f4fbff;color:var(--ink)}.about{background:#fff;color:var(--ink)}footer{background:var(--floor)}
 @media(max-width:800px){
 .room{--u:calc(100vw / 800);padding:112px 0 40px;background:repeating-linear-gradient(90deg,var(--wall) 0 46px,var(--groove) 46px 48px)}
