@@ -63,25 +63,29 @@ body.real .maplibregl-canvas{filter:brightness(calc(1.03 - var(--warm,0) * .1)) 
 .tools .sound{width:36px;height:36px;border:1.5px solid #14304a33;border-radius:50%;background:#fff;color:var(--ink)}
 .shelf h2{margin:0;font-size:clamp(36px,6vw,56px);line-height:1.15;font-weight:800;letter-spacing:.02em}
 .shelf .lead{margin:10px 0 28px;max-width:34em;color:var(--soft);font-size:17px}
-#trips{display:flex;flex-wrap:wrap;gap:30px 28px}
-.trip{flex:none;max-width:100%}
-.trip h3{display:flex;align-items:baseline;gap:12px;margin:0 0 12px;font-size:20px;font-weight:800}
+#trips{display:flex;flex-direction:column;gap:44px}
+.trip h3{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 12px;margin:0 0 16px;font-size:24px;font-weight:800}
 .trip h3 small{font-size:15px;font-weight:500;color:var(--soft)}
-.cards{display:flex;flex-wrap:wrap;gap:14px}
-.card{width:220px}
-.card{display:flex;flex-direction:column;align-items:stretch;padding:0;border:0;border-radius:14px;overflow:hidden;background:#fff;color:var(--ink);font:inherit;text-align:left;cursor:pointer;box-shadow:0 2px 10px #14304a1f;transition:transform .2s,box-shadow .2s}
-@media(hover:hover){.card:hover{transform:translateY(-2px);box-shadow:0 8px 22px #14304a2e}}
-.card{touch-action:manipulation}
-.card:focus-visible,.change:focus-visible{outline:3px solid #ffd257;outline-offset:2px}
-.card svg{display:block;width:100%;height:auto;aspect-ratio:16/10;background:#f4f7f9}
-.card svg polyline{fill:none;stroke:var(--trail);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
-.card svg circle{fill:var(--ink)}
-.card .meta{padding:10px 14px 12px}
-.card b{display:block;font-size:18px;line-height:1.3}
-.card span{font-size:14px;color:var(--soft)}
-.card b small{margin-left:8px;font-size:14px;font-weight:500;color:var(--soft)}
-.card[aria-current="true"]{box-shadow:0 0 0 3px var(--ink)}
-@media(max-width:600px){.shelf-in{padding-left:16px;padding-right:16px}#trips{gap:24px 10px}.trip{width:calc(50% - 5px)}.trip.many{width:100%}.trip h3{flex-wrap:wrap;gap:0 8px;font-size:18px}.cards{display:grid;grid-template-columns:1fr;gap:10px}.trip.many .cards{grid-template-columns:1fr 1fr}.card{width:auto}.card b{font-size:16px}.card span{font-size:13px}}
+/* 每天一張纜車一日券：雪場一種票色，坐幾趟纜車就打幾個洞，日期像蓋上去的章 */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:24px 22px}
+.card{--c:#cfe8d5;--d:#2f7a52;position:relative;display:flex;min-height:148px;padding:0;border:0;border-radius:10px;background:var(--c);color:var(--ink);font:inherit;text-align:left;cursor:pointer;touch-action:manipulation;
+  transform:rotate(var(--r,0deg));box-shadow:0 1px 0 #14304a14,0 8px 18px -8px #14304a59;transition:transform .25s cubic-bezier(.2,1.4,.4,1),box-shadow .25s}
+@media(hover:hover){.card:hover{transform:rotate(0) translateY(-4px);box-shadow:0 1px 0 #14304a14,0 16px 26px -10px #14304a73}}
+.card:focus-visible,.change:focus-visible{outline:3px solid #ffd257;outline-offset:3px}
+.card[aria-current="true"]{transform:rotate(0);box-shadow:0 0 0 3px var(--ink),0 8px 18px -8px #14304a59}
+.card .stub{position:relative;flex:none;width:44px;display:grid;place-items:center;border-radius:10px 0 0 10px;background:var(--d);color:#fff;font-size:14px;font-weight:800;letter-spacing:.3em;writing-mode:vertical-rl}
+.card .stub::after{content:"";position:absolute;right:-4px;top:6px;bottom:6px;width:8px;background:radial-gradient(circle at 4px 5px,#eef3f6 2.4px,transparent 2.8px) 0 0/8px 11px repeat-y}
+.card .face{position:relative;flex:1;min-width:0;padding:14px 16px 12px 20px;overflow:hidden}
+.card svg{position:absolute;right:-4px;top:-6px;width:58%;height:110%;opacity:.32;pointer-events:none}
+.card svg polyline{fill:none;stroke:var(--d);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.card b{position:relative;display:block;font-size:28px;font-weight:800;line-height:1.15;letter-spacing:.04em}
+.card .no{position:relative;display:block;margin-top:4px;color:#14304a99;font-size:12px;letter-spacing:.12em;font-variant-numeric:tabular-nums}
+.card .stamp{position:absolute;right:14px;bottom:12px;padding:4px 10px 3px;border:2.5px solid #c8372acc;border-radius:7px;color:#c8372ae6;font-size:19px;font-weight:800;letter-spacing:.06em;transform:rotate(-8deg);font-variant-numeric:tabular-nums;mix-blend-mode:multiply}
+.card .punch{position:relative;display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;max-width:calc(100% - 74px)}
+.card .punch i{width:13px;height:13px;border-radius:50%;background:#eef3f6;box-shadow:inset 1.5px 2px 2px #14304a66}
+.card .meta{position:relative;display:table;margin-top:10px;font-size:13px;color:#14304acc}
+@media(max-width:600px){.shelf-in{padding-left:16px;padding-right:16px}#trips{gap:36px}.cards{grid-template-columns:1fr;gap:18px}.card b{font-size:26px}}
+@media(prefers-reduced-motion:reduce){.card{transition:none}}
 
 /* 下方：播放和時間軸 */
 .bar{position:fixed;z-index:500;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(760px,calc(100vw - 32px));display:flex;align-items:center;gap:14px;padding:10px 18px 10px 10px;border-radius:30px;background:#14304aeb;color:#fff;box-shadow:0 6px 24px #14304a40}
@@ -696,22 +700,21 @@ body.real .maplibregl-canvas{filter:brightness(calc(1.03 - var(--warm,0) * .1)) 
     if (!prev || day0 - prev.last > 5 * 864e5) trips.push({ key: d.date.slice(0, 7), days: [] });
     trips.at(-1).days.push(i); trips.at(-1).last = day0;
   });
+  // 每個雪場一種票色（淡色是票面，深色是票根），同一個雪場去好幾天顏色都一樣
+  const INK = [["#cfe8d5", "#2f7a52"], ["#f6cdbd", "#b9472c"], ["#cfe0f2", "#2f5f95"], ["#f3e2a2", "#8a6a12"], ["#ddd4ef", "#5b4a91"], ["#f4cfd9", "#a3405f"], ["#cde9e6", "#1f7470"], ["#e9dccb", "#7a5535"]];
+  const tone = {};
+  const colorOf = (name) => tone[name] || (tone[name] = INK[Object.keys(tone).length % INK.length]);
   function sketch(d) {
-    const step = Math.max(1, Math.floor(d.track.length / 300));
-    const k = Math.cos(d.track[0][1] * Math.PI / 180);
-    const xs = d.track.map((q) => q[2] * k), ys = d.track.map((q) => -q[1]);
-    const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
-    const s = Math.min(144 / (x1 - x0 || 1), 82 / (y1 - y0 || 1)), ox = (160 - (x1 - x0) * s) / 2, oy = (100 - (y1 - y0) * s) / 2;
-    const X = (lat, lon) => (ox + (lon * k - x0) * s).toFixed(1), Y = (lat) => (oy + (-lat - y0) * s).toFixed(1);
-    const pts = d.track.filter((_, j) => j % step === 0).map((q) => `${X(q[1], q[2])},${Y(q[1])}`).join(" ");
-    const pics = d.pics.map((p) => `<circle cx="${X(p.lat, p.lon)}" cy="${Y(p.lat)}" r="2.2"/>`).join("");
-    return `<svg viewBox="0 0 160 100" aria-hidden="true"><polyline points="${pts}"/>${pics}</svg>`;
+    const k = Math.cos(d.track[0][1] * Math.PI / 180), xs = d.track.map((q) => q[2] * k), ys = d.track.map((q) => -q[1]);
+    const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys), s = Math.min(100 / (x1 - x0 || 1), 100 / (y1 - y0 || 1));
+    return `<svg viewBox="-4 -4 108 108" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><polyline points="${d.track.map((q) => `${((q[2] * k - x0) * s).toFixed(1)},${((-q[1] - y0) * s).toFixed(1)}`).join(" ")}"/></svg>`;
   }
   $("#trips").innerHTML = trips.map((tp) => {
     const [y, m] = tp.key.split("-");
-    return `<section class="trip${tp.days.length > 1 ? " many" : ""}"><h3>${TRIP[tp.key] || REPLAY[tp.days[0]].name}<small>${y} 年 ${+m} 月</small></h3><div class="cards">${tp.days.map((i) => {
-      const d = REPLAY[i], [, mm, dd] = d.date.split("-");
-      return `<button type="button" class="card" data-i="${i}">${sketch(d)}<div class="meta"><b>${d.name}<small>${+mm}/${+dd}</small></b><span>${d.laps} 趟纜車・${d.pics.length ? d.pics.length + " 張照片" : "這天沒有照片"}</span></div></button>`;
+    return `<section class="trip"><h3>${TRIP[tp.key] || REPLAY[tp.days[0]].name}<small>${y} 年 ${+m} 月・${tp.days.length} 張票</small></h3><div class="cards">${tp.days.map((i, j) => {
+      const d = REPLAY[i], [, mm, dd] = d.date.split("-"), [c, dk] = colorOf(d.name), r = ((j * 37) % 5 - 2) * .7;
+      const what = `${d.laps} 趟纜車・${d.pics.length ? d.pics.length + " 張照片" : "這天沒有照片"}`;
+      return `<button type="button" class="card" data-i="${i}" style="--c:${c};--d:${dk};--r:${r}deg" aria-label="${d.name} ${+mm} 月 ${+dd} 日，${what}"><span class="stub" aria-hidden="true">一日券</span><span class="face" aria-hidden="true">${sketch(d)}<b>${d.name}</b><span class="no">No. ${d.date.replaceAll("-", "").slice(2)}</span><span class="stamp">${+mm}/${+dd}</span><span class="punch">${"<i></i>".repeat(d.laps)}</span><span class="meta">${what}</span></span></button>`;
     }).join("")}</div></section>`;
   }).join("");
   const shelf = $("#shelf");
