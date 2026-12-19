@@ -184,7 +184,7 @@ body.real .maplibregl-canvas{filter:brightness(calc(1.03 - var(--warm,0) * .1)) 
 <button type="button" class="look" id="look" hidden aria-label="關掉大圖"><figure><img alt=""><figcaption></figcaption></figure></button>
 
 <script src="assets/vendor/maplibre/maplibre-gl.js"></script>
-<script src="assets/replay/data.js?v=797f8bd3"></script>
+<script src="assets/replay/data.js?v=26b21288"></script>
 <script>
 (() => {
   REPLAY.sort((a, b) => a.date.localeCompare(b.date));
@@ -427,7 +427,7 @@ body.real .maplibregl-canvas{filter:brightness(calc(1.03 - var(--warm,0) * .1)) 
     T0 = Math.min(day.track[0][0], ...day.pics.map((p) => p.t)) - 60; T1 = Math.max(day.track.at(-1)[0], ...day.pics.map((p) => p.t));
     marks.forEach((m) => m.hide());
     marks = day.pics.map((p) => {
-      const m = pinAt(`<div class="photo"><button type="button" class="pin" aria-label="看 ${clock(p.t)} 的照片"><img src="${p.src}" alt=""></button></div>`).setLngLat([p.lon, p.lat]);
+      const m = pinAt(`<div class="photo"><button type="button" class="pin" aria-label="看 ${clock(p.t)} 的照片"><img src="${p.thumb || p.src}" alt="" decoding="async"></button></div>`).setLngLat([p.lon, p.lat]);
       m.pic = p;
       m.getElement().querySelector(".pin").addEventListener("click", (e) => { e.stopPropagation(); open(p); });
       return m;
