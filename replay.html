@@ -587,7 +587,7 @@ body.real .maplibregl-canvas{filter:brightness(calc(1.03 - var(--warm,0) * .1)) 
   }
   function open(p) {
     const box = $("#look"); box.querySelector("img").src = p.src; box.querySelector("figcaption").textContent = `${day.name}　${caption(p)}`;
-    box.hidden = false; box.focus();
+    box.hidden = false; box.focus(); layer("look");
     open.resume = playing; if (playing) play(false);
   }
   // 這天的線：把整天畫成一張雪道地圖風的紀念圖，山頂朝上
@@ -664,9 +664,17 @@ body.real .maplibregl-canvas{filter:brightness(calc(1.03 - var(--warm,0) * .1)) 
     box.classList.add("poster"); box.querySelector("img").src = src;
     box.querySelector("img").alt = `${day.name} ${day.date} 這天的路線紀念圖`;
     box.querySelector("figcaption").textContent = matchMedia("(hover:none)").matches ? "長按圖片就能存起來" : "按右鍵就能另存圖片";
-    box.hidden = false; box.focus();
+    box.hidden = false; box.focus(); layer("look");
   }
-  function closeLook() {
+  // 手機的「上一頁」（左緣滑回、返回鍵）一層一層退：大圖 → 這一天 → 選一天 → 雪具間
+  function layer(name) { if ((history.state || {}).layer !== name) history.pushState({ layer: name }, ""); }
+  addEventListener("popstate", () => {
+    const now = (history.state || {}).layer;
+    if (!$("#look").hidden && now !== "look") shutLook();
+    if (now !== "look" && now !== "day" && shelf.hidden) openShelf();
+  });
+  function closeLook() { if ((history.state || {}).layer === "look") history.back(); else shutLook(); }
+  function shutLook() {
     $("#look").classList.remove("poster"); $("#look").querySelector("img").alt = "";
     $("#look").hidden = true;
     if (open.resume) { open.resume = false; play(true); }
@@ -691,7 +699,7 @@ body.real .maplibregl-canvas{filter:brightness(calc(1.03 - var(--warm,0) * .1)) 
   }
   $("#speed").addEventListener("click", (e) => { speed = speed === 1 ? 3 : 1; e.target.textContent = speed === 1 ? "快" : "更快"; });
   $("#look").addEventListener("click", closeLook);
-  addEventListener("keydown", (e) => { if (e.key === "Escape") { if (!$("#look").hidden) closeLook(); else if (!shelf.hidden && day) shelf.hidden = true; } if (e.key === " " && e.target === document.body && shelf.hidden && day) { e.preventDefault(); play(!playing); } });
+  addEventListener("keydown", (e) => { if (e.key === "Escape") { if (!$("#look").hidden) closeLook(); else if (!shelf.hidden && day) { shelf.hidden = true; layer("day"); } } if (e.key === " " && e.target === document.body && shelf.hidden && day) { e.preventDefault(); play(!playing); } });
 
   // 選一天的書架：日期相隔五天以上算另一趟旅行
   const TRIP = { "2019-01": "妙高", "2020-02": "長野", "2023-01": "越後湯澤", "2023-08": "澳洲", "2024-02": "越後湯澤", "2025-02": "北海道", "2026-02": "惠斯勒" };
@@ -726,9 +734,9 @@ body.real .maplibregl-canvas{filter:brightness(calc(1.03 - var(--warm,0) * .1)) 
   shelf.addEventListener("click", (e) => {
     const c = e.target.closest(".card"); if (!c) return;
     shelf.querySelectorAll(".card").forEach((x) => x.removeAttribute("aria-current")); c.setAttribute("aria-current", "true");
-    shelf.hidden = true; pick(+c.dataset.i); $("#go").focus({ preventScroll: true });
+    shelf.hidden = true; layer("day"); pick(+c.dataset.i); $("#go").focus({ preventScroll: true });
   });
-  $("#change").addEventListener("click", openShelf);
+  $("#change").addEventListener("click", () => { if ((history.state || {}).layer === "day") history.back(); else openShelf(); });
   requestAnimationFrame((n) => { last = n; tick(n); });
   shelf.hidden = false;
   mapReady.then(() => { setBase(real); setThree(three); });
