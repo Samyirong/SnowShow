@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "assets/fonts"
 # 字型檔名：（Google Fonts 的字型, 用它的頁面）；第一頁的字自成一份，其他頁的字另外放
 SETS = {
-    "cabin": ("family=Chiron+GoRound+TC:wght@500;800", ["index", "companions", "resort", "snowmap", "video", "404"]),
+    "cabin": ("family=Chiron+GoRound+TC:wght@500;800", ["index", "companions", "replay", "resort", "snowmap", "video", "404"]),
     "chairlift": ("family=Chiron+Sung+HK:wght@400..900", ["home-chairlift"]),
     "classic": ("family=Noto+Sans+TC:wght@400..800&family=Noto+Serif+TC:wght@600..700", ["home-classic"]),
     "goggles": ("family=Iansui", ["home-goggles"]),

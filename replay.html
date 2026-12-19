@@ -1,0 +1,738 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<script>/* 還沒開雪具間的鎖，就先回門口 */try{if(sessionStorage.getItem("snowshow-gear")!=="open")throw 0}catch{document.documentElement.style.visibility="hidden";location.replace("index.html?to="+encodeURIComponent(location.pathname.split("/").pop()+location.search+location.hash)+"#gate")}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="description" content="選一天，跟著那天的 GPS 路線在 3D 雪山上再滑一次。坐幾趟纜車、在哪裡拍了照，都會一路出現。">
+<title>那天的路 — SnowShow</title>
+<link rel="icon" href="images/share/icon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="images/share/icon-180.png?v=2">
+<meta name="theme-color" content="#14304a">
+<link rel="stylesheet" href="assets/vendor/maplibre/maplibre-gl.css">
+<link rel="stylesheet" href="assets/fonts/cabin.css">
+<link rel="stylesheet" href="assets/css/music.css">
+<script src="assets/js/music.js" defer></script>
+<style>
+:root{--ink:#14304a;--soft:#5d7489;--trail:#ff6a3d;--paper:#fffdf8}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#dfe8ee;color:var(--ink);font:500 16px/1.6 "Chiron GoRound TC","PingFang TC",sans-serif;-webkit-font-smoothing:antialiased}
+#map{position:fixed;inset:0;background:#e9eff3}
+.maplibregl-canvas{filter:brightness(calc(1.02 - var(--warm,0) * .05)) sepia(calc(var(--warm,0) * .1))}
+body.real .maplibregl-canvas{filter:brightness(calc(1.03 - var(--warm,0) * .1)) sepia(calc(var(--warm,0) * .2))}
+.maplibregl-ctrl-attrib{font-size:11px}
+#map{transition:background .3s}body.real #map{background:#3b4a40}
+.flag{position:relative;width:0;height:0}
+.flag::before{content:"";position:absolute;left:-1px;bottom:0;width:2px;height:30px;background:var(--ink)}
+.flag span{position:absolute;left:1px;bottom:12px;padding:2px 8px 2px 6px;border-radius:0 4px 4px 0;background:var(--ink);color:#fff;font-size:13px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.toast{position:fixed;z-index:650;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,10px);padding:8px 16px;border-radius:20px;background:var(--trail);color:#fff;font-weight:700;box-shadow:0 6px 18px #ff6a3d55;opacity:0;transition:opacity .3s,transform .3s;pointer-events:none;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* 左上：哪一天、現在幾點、多高 */
+.head{position:fixed;z-index:500;left:max(16px,env(safe-area-inset-left));top:max(16px,env(safe-area-inset-top));width:min(360px,calc(100vw - 32px));padding:16px 18px 14px;border-radius:18px;background:#fffdf8ee;box-shadow:0 6px 24px #14304a2e;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.head .when{font-size:14px;color:var(--soft)}
+.head h1{margin:0;font-size:28px;line-height:1.25;font-weight:800}
+.now{display:flex;align-items:baseline;gap:14px;margin-top:6px}
+.now b{font-size:44px;line-height:1;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.now span{font-size:17px;color:var(--soft);font-variant-numeric:tabular-nums}
+.doing{display:flex;align-items:center;gap:8px;margin-top:4px;font-size:16px;font-weight:700;min-height:26px}
+.doing i{width:10px;height:10px;border-radius:50%;background:var(--c,#8aa0b3);flex:none}
+.doing small{font-size:14px;font-weight:500;color:var(--soft)}
+.tools{display:flex;gap:8px;margin-top:10px}
+/* 那天的纜車票：每坐一趟打一個洞 */
+.pass{display:flex;margin-top:10px;border-radius:7px;background:#fff;box-shadow:0 0 0 1px #14304a1c,0 2px 6px #14304a14;overflow:hidden}
+.pass[hidden]{display:none}
+.pass b{position:relative;flex:none;width:30px;display:grid;place-items:center;background:#e8462e;color:#fff;font-size:12px;font-weight:800;letter-spacing:.15em;writing-mode:vertical-rl}
+.pass b::after{content:"";position:absolute;right:-3px;top:0;bottom:0;width:6px;background:radial-gradient(circle at 3px 4px,#fff 1.6px,transparent 1.8px) 0 0/6px 8px repeat-y}
+.holes{display:grid;grid-template-columns:repeat(var(--cols,12),15px);gap:6px 7px;align-content:center;padding:8px 10px 8px 12px}
+.holes i{position:relative;width:15px;height:15px;border-radius:50%;border:1.5px dashed #14304a40;box-sizing:border-box}
+.holes i.hit{border:0;background:#c9d5df;box-shadow:inset 1px 1.5px 2px #14304a59}
+.holes i.now{animation:punch .45s cubic-bezier(.3,1.6,.5,1)}
+.holes i.now::after{content:"";position:absolute;left:2px;top:2px;width:11px;height:11px;border-radius:50%;background:#fff;box-shadow:0 1px 2px #14304a40;animation:chip .7s ease-in forwards}
+@keyframes punch{0%{transform:scale(1.7)}100%{transform:scale(1)}}
+@keyframes chip{0%{transform:translate(0,0) rotate(0);opacity:1}100%{transform:translate(10px,34px) rotate(140deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.holes i.now,.holes i.now::after{animation:none}}
+.change{min-height:36px;padding:4px 14px;border:1.5px solid #14304a33;border-radius:18px;background:#fff;color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+
+/* 選一天：每天一張小卡，畫著那天的路線 */
+.shelf{position:fixed;inset:0;z-index:1500;overflow-y:auto;background:#eef3f6;-webkit-overflow-scrolling:touch}
+.shelf[hidden]{display:none}
+.shelf-in{max-width:1040px;margin:0 auto;padding:max(40px,env(safe-area-inset-top)) 24px 48px}
+.shelf .home{display:inline-block;margin:0 0 14px;padding:6px 0;color:var(--soft);font-size:15px;text-decoration:none}.shelf .home:hover{color:var(--ink)}
+.tools .sound{width:36px;height:36px;border:1.5px solid #14304a33;border-radius:50%;background:#fff;color:var(--ink)}
+.shelf h2{margin:0;font-size:clamp(36px,6vw,56px);line-height:1.15;font-weight:800;letter-spacing:.02em}
+.shelf .lead{margin:10px 0 28px;max-width:34em;color:var(--soft);font-size:17px}
+#trips{display:flex;flex-wrap:wrap;gap:30px 28px}
+.trip{flex:none;max-width:100%}
+.trip h3{display:flex;align-items:baseline;gap:12px;margin:0 0 12px;font-size:20px;font-weight:800}
+.trip h3 small{font-size:15px;font-weight:500;color:var(--soft)}
+.cards{display:flex;flex-wrap:wrap;gap:14px}
+.card{width:220px}
+.card{display:flex;flex-direction:column;align-items:stretch;padding:0;border:0;border-radius:14px;overflow:hidden;background:#fff;color:var(--ink);font:inherit;text-align:left;cursor:pointer;box-shadow:0 2px 10px #14304a1f;transition:transform .2s,box-shadow .2s}
+@media(hover:hover){.card:hover{transform:translateY(-2px);box-shadow:0 8px 22px #14304a2e}}
+.card{touch-action:manipulation}
+.card:focus-visible,.change:focus-visible{outline:3px solid #ffd257;outline-offset:2px}
+.card svg{display:block;width:100%;height:auto;aspect-ratio:16/10;background:#f4f7f9}
+.card svg polyline{fill:none;stroke:var(--trail);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.card svg circle{fill:var(--ink)}
+.card .meta{padding:10px 14px 12px}
+.card b{display:block;font-size:18px;line-height:1.3}
+.card span{font-size:14px;color:var(--soft)}
+.card b small{margin-left:8px;font-size:14px;font-weight:500;color:var(--soft)}
+.card[aria-current="true"]{box-shadow:0 0 0 3px var(--ink)}
+@media(max-width:600px){.shelf-in{padding-left:16px;padding-right:16px}#trips{gap:24px 10px}.trip{width:calc(50% - 5px)}.trip.many{width:100%}.trip h3{flex-wrap:wrap;gap:0 8px;font-size:18px}.cards{display:grid;grid-template-columns:1fr;gap:10px}.trip.many .cards{grid-template-columns:1fr 1fr}.card{width:auto}.card b{font-size:16px}.card span{font-size:13px}}
+
+/* 下方：播放和時間軸 */
+.bar{position:fixed;z-index:500;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(760px,calc(100vw - 32px));display:flex;align-items:center;gap:14px;padding:10px 18px 10px 10px;border-radius:30px;background:#14304aeb;color:#fff;box-shadow:0 6px 24px #14304a40}
+.bar .go{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.bar .go svg{width:18px;height:18px;fill:currentColor}.go .stop,.playing .go .start{display:none}.playing .go .stop{display:block}
+.line{position:relative;flex:1;height:56px}
+.hill{position:absolute;left:9px;right:9px;top:4px;height:40px;width:calc(100% - 18px);overflow:visible;pointer-events:none}
+.hill .all{fill:#ffffff24}.hill .went{fill:#ff6a3d}.hill .edge{fill:none;stroke:#ffffff59;stroke-width:1.2;vector-effect:non-scaling-stroke}
+.line input{position:absolute;inset:0;width:100%;margin:0;appearance:none;-webkit-appearance:none;background:none;cursor:pointer;touch-action:none}
+.line input::-webkit-slider-runnable-track{height:56px;background:none}
+.line input::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:35px;border-radius:50%;background:var(--trail);border:3px solid #fff}
+.line input::-moz-range-track{height:56px;background:none}
+.line input::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--trail);border:3px solid #fff}
+.ticks{position:absolute;left:9px;right:9px;top:44px;height:0;pointer-events:none}
+.ticks::before{content:"";position:absolute;left:0;right:0;top:0;height:1.5px;background:#ffffff59}
+.ticks i{position:absolute;top:2px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#fff}
+.speed{flex:none;min-width:52px;min-height:36px;border:1.5px solid #ffffff66;border-radius:18px;background:none;color:#fff;font:inherit;font-size:14px;cursor:pointer}
+.go:focus-visible,.speed:focus-visible,.days button:focus-visible,.line input:focus-visible,.pin:focus-visible{outline:3px solid #ffd257;outline-offset:2px}
+
+/* 走到的點 */
+.me{width:22px;height:22px;border-radius:50%;background:#e8462e;border:4px solid #fff;box-shadow:0 0 0 0 #ff6a3d80;animation:beat 1.6s infinite}
+.me.lift{width:30px;height:30px;border-radius:9px;border-width:3px;background:#1c2b3d url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2v6M6 8h12M7 8v8a2 2 0 0 0 2 2h8M7 13h10M17 13v5'/%3E%3C/svg%3E") center/20px no-repeat;animation:none}
+@keyframes beat{70%{box-shadow:0 0 0 14px #ff6a3d00}100%{box-shadow:0 0 0 0 #ff6a3d00}}
+
+/* 照片：走到拍照的那一刻，在旁邊跳出來；地圖上留一個小圓 */
+.flash{position:fixed;z-index:700;right:max(24px,env(safe-area-inset-right));top:50%;margin:0;padding:10px 10px 8px;background:var(--paper);border-radius:4px;box-shadow:0 18px 40px #14304a66;transform:translateY(-58%) rotate(var(--r,2deg)) scale(.6);opacity:0;visibility:hidden;transition:transform .5s cubic-bezier(.2,1.4,.4,1),opacity .3s,visibility 0s .5s;pointer-events:none}
+.flash.show{transform:translateY(-58%) rotate(var(--r,2deg)) scale(1);opacity:1;visibility:visible;transition:transform .5s cubic-bezier(.2,1.4,.4,1),opacity .3s}
+.flash img{display:block;max-width:min(34vw,440px);max-height:56svh;width:auto;height:auto;border-radius:2px}
+.flash figcaption{margin-top:6px;font-size:15px;color:var(--soft);text-align:center}
+.pin{position:absolute;left:-18px;top:-18px;width:36px;height:36px;padding:0;border:3px solid #fff;border-radius:50%;overflow:hidden;background:#fff;box-shadow:0 3px 10px #14304a55;cursor:pointer;transform:scale(0);transition:transform .35s}
+.pin img{width:100%;height:100%;object-fit:cover;display:block}
+.photo.small .pin{transform:scale(1)}
+.photo.new .pin{transform:scale(1.35);box-shadow:0 0 0 6px #ff6a3d66}
+
+/* 點小圓看大張 */
+.look{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;padding:24px;background:#0c1c2ce6;border:0;width:100%;cursor:zoom-out}
+.look[hidden]{display:none}
+.look figure{margin:0;max-width:min(92vw,1000px)}
+.look img{display:block;max-width:100%;max-height:78svh;border-radius:4px;margin:auto}
+.look figcaption{margin-top:10px;color:#fff;text-align:center}
+.look.poster img{max-height:82svh;border-radius:6px;box-shadow:0 10px 40px #0008}
+
+/* 一天結束 */
+.end{position:fixed;z-index:600;left:50%;bottom:calc(110px + env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);padding:20px 26px;border-radius:20px;background:#fffdf8f2;box-shadow:0 10px 40px #14304a40;text-align:center}
+.end[hidden]{display:none}
+.end p{margin:0 0 12px;font-size:20px;font-weight:800;line-height:1.4}
+.stats{display:grid;grid-template-columns:repeat(4,auto);gap:4px 22px;justify-content:center;margin:0 0 16px}
+.stats div{display:flex;flex-direction:column-reverse}
+.stats dt{font-size:13px;color:var(--soft)}
+.stats dd{margin:0;font-size:26px;font-weight:800;line-height:1.2;font-variant-numeric:tabular-nums}
+.stats dd small{margin-left:2px;font-size:14px;font-weight:600}
+.endgo{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.end button{min-height:44px;padding:0 22px;border:0;border-radius:22px;background:var(--ink);color:#fff;font:inherit;cursor:pointer}
+.end button.ghost{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px #14304a44}
+.end button:focus-visible{outline:3px solid #ffd257;outline-offset:2px}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,auto);gap:8px 28px}.stats dd{font-size:22px}}
+
+@media(max-width:600px){
+  .head{padding:12px 14px 10px;border-radius:14px}
+  .head h1{font-size:22px}.now b{font-size:34px}
+  .bar{gap:8px;padding-right:10px}
+  .flash{left:50%;right:auto;top:max(12px,env(safe-area-inset-top));transform:translateX(-50%) rotate(var(--r,2deg)) scale(.6);transform-origin:50% 0}
+  .flash.show{transform:translateX(-50%) rotate(var(--r,2deg)) scale(1)}
+  .flash img{max-width:84vw;max-height:36svh}
+  .toast{bottom:auto;top:calc(max(16px,env(safe-area-inset-top)) + 210px)}
+}
+@media(prefers-reduced-motion:reduce){.me{animation:none}.flash,.pin{transition:none}}
+</style>
+</head>
+<body>
+<div id="map" aria-label="當天的滑雪路線地圖"></div>
+
+<section class="head">
+  <div class="when" id="when"></div>
+  <h1 id="where"></h1>
+  <div class="now"><b id="clock">--:--</b><span id="alt"></span></div>
+  <div class="doing" aria-live="off"><i id="dot"></i><span id="doing"></span><small id="laps"></small></div>
+  <div class="pass" id="pass" hidden aria-hidden="true"><b>一日券</b><div class="holes" id="holes"></div></div>
+  <div class="tools"><button type="button" class="change" id="change">換一天</button><button type="button" class="change" id="dim">平面</button></div>
+</section>
+
+<section class="shelf" id="shelf" aria-labelledby="shelftitle">
+  <div class="shelf-in">
+    <a class="home" href="index.html">← 回雪具間</a>
+    <h2 id="shelftitle">那天的路</h2>
+    <p class="lead">選一天，跟著那天的路線再滑一次。走到拍照的地方，照片就會出現。</p>
+    <div id="trips"></div>
+  </div>
+</section>
+
+<div class="bar" id="bar">
+  <button type="button" class="go" id="go" aria-label="播放"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="start" d="M5 2l13 8-13 8z"/><path class="stop" d="M4 2h4v16H4zM12 2h4v16h-4z"/></svg></button>
+  <div class="line"><svg class="hill" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><defs><clipPath id="wentclip"><rect id="wentrect" x="0" y="-10" width="0" height="120"/></clipPath></defs><path class="all" id="hillall"/><path class="went" id="hillwent" clip-path="url(#wentclip)"/><path class="edge" id="hilledge"/></svg><div class="ticks" id="ticks"></div><input type="range" id="seek" min="0" max="1000" value="0" aria-label="這一天的時間"></div>
+  <button type="button" class="speed" id="speed" aria-label="播放速度">快</button>
+</div>
+
+<div class="end" id="end" hidden><p id="endsay"></p><dl class="stats" id="stats"></dl><div class="endgo"><button type="button" id="again" class="ghost">再走一次</button><button type="button" id="drawit" class="ghost">這天的線</button><button type="button" id="next" hidden></button></div></div>
+<div class="toast" id="toast" role="status"></div>
+<figure class="flash" id="flash" aria-live="polite"><img alt=""><figcaption></figcaption></figure>
+<button type="button" class="look" id="look" hidden aria-label="關掉大圖"><figure><img alt=""><figcaption></figcaption></figure></button>
+
+<script src="assets/vendor/maplibre/maplibre-gl.js"></script>
+<script src="assets/replay/data.js?v=797f8bd3"></script>
+<script>
+(() => {
+  REPLAY.sort((a, b) => a.date.localeCompare(b.date));
+  const $ = (s) => document.querySelector(s);
+  const still = matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const clock = (s) => `${String(Math.floor(s / 3600)).padStart(2, "0")}:${String(Math.floor(s / 60) % 60).padStart(2, "0")}`;
+  const longDate = (s) => { const [y, m, d] = s.split("-").map(Number); return `${y} 年 ${m} 月 ${d} 日`; };
+
+  // 地圖：MapLibre，衛星實景鋪在真實地形上（地形資料：AWS 開放高程圖）
+  const wide = innerWidth > 700;
+  // 預設是雪道地圖的畫法；「實景」才換成衛星照片
+  let real = false;  // 衛星實景只留在私人預覽版
+  let three = localStorage.getItem("snowshow-replay-3d") !== "0";
+  const DEM = { type: "raster-dem", tiles: ["https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"], encoding: "terrarium", tileSize: 256, maxzoom: 15, attribution: '<a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">地形 Mapzen</a>' };
+  const empty = { type: "geojson", data: { type: "Feature", geometry: { type: "LineString", coordinates: [] } } };
+  const map = new maplibregl.Map({
+    container: "map", attributionControl: { compact: true }, maxPitch: 75, center: [138, 36.8], zoom: 6, fadeDuration: 0,
+    style: {
+      version: 8,
+      sources: {
+        pistes: { type: "raster", tiles: ["https://tiles.opensnowmap.org/pistes/{z}/{x}/{y}.png"], tileSize: 256, maxzoom: 18, attribution: '<a href="https://www.opensnowmap.org/">雪道 OpenSnowMap</a>' },
+        dem: DEM, relief: { ...DEM, attribution: "" }, ghost: empty, went: JSON.parse(JSON.stringify(empty)), lifts: JSON.parse(JSON.stringify(empty)),
+      },
+      layers: [
+        // 雪道地圖：雪白的山、藍灰的陰影，谷底帶一點林地的灰綠
+        { id: "bg", type: "background", paint: { "background-color": "#eef2f5" } },
+        { id: "relief", type: "color-relief", source: "relief", paint: { "color-relief-color": ["interpolate", ["linear"], ["elevation"], 0, "#9aa996", 3000, "#f7f9fb"] } },
+        { id: "shade", type: "hillshade", source: "relief", paint: { "hillshade-method": "multidirectional", "hillshade-illumination-direction": [315, 270, 350], "hillshade-illumination-altitude": [35, 30, 40], "hillshade-highlight-color": ["#ffffff", "#fdfbf5", "#ffffff"], "hillshade-shadow-color": ["#8096b3", "#93a6be", "#6e86a6"], "hillshade-exaggeration": .5 } },
+        { id: "pistes", type: "raster", source: "pistes", paint: { "raster-opacity": innerWidth > 700 ? .55 : .4, "raster-saturation": -.15 } },
+        // 這天坐過的纜車：雪道地圖上那種細細的直線，兩頭是站
+        { id: "lifts", type: "line", source: "lifts", paint: { "line-color": "#1c2b3d", "line-width": 1.6, "line-opacity": .8 } },
+        { id: "liftends", type: "circle", source: "lifts", filter: ["==", ["geometry-type"], "Point"], paint: { "circle-radius": 3, "circle-color": "#1c2b3d", "circle-stroke-color": "#fff", "circle-stroke-width": 1.5 } },
+        { id: "ghost", type: "line", source: "ghost", layout: { "line-join": "round", "line-cap": "round" }, paint: { "line-color": "#14304a", "line-opacity": .1, "line-width": 6 } },
+        { id: "ghost2", type: "line", source: "ghost", layout: { "line-join": "round" }, paint: { "line-color": "#14304a", "line-opacity": .5, "line-width": 1.6, "line-dasharray": [1, 3] } },
+        { id: "under", type: "line", source: "went", layout: { "line-join": "round", "line-cap": "round" }, paint: { "line-color": "#fff", "line-width": 8 } },
+        { id: "done", type: "line", source: "went", layout: { "line-join": "round", "line-cap": "round" }, paint: { "line-color": "#e8462e", "line-width": 4.5 } },
+      ],
+      sky: { "sky-color": "#9fc0de", "horizon-color": "#eef3f6", "fog-color": "#e6edf2", "sky-horizon-blend": .6, "horizon-fog-blend": .6, "fog-ground-blend": .85, "atmosphere-blend": .6 },
+    },
+  });
+  const mapReady = new Promise((ok) => map.on("load", ok));
+  map.touchPitch?.enable?.();
+
+  function setBase(on) {
+    real = on;
+    document.body.classList.toggle("real", on);
+    ["relief", "shade", "pistes"].forEach((id) => map.setLayoutProperty(id, "visibility", on ? "none" : "visible"));
+    map.setPaintProperty("ghost", "line-color", on ? "#000" : "#14304a"); map.setPaintProperty("ghost", "line-opacity", on ? .18 : .1);
+    map.setPaintProperty("ghost2", "line-color", on ? "#fff" : "#14304a"); map.setPaintProperty("ghost2", "line-opacity", on ? .8 : .5);
+    map.setPaintProperty("lifts", "line-color", on ? "#fff" : "#1c2b3d");
+    const b = $("#base"); if (b) { b.textContent = on ? "雪道圖" : "實景"; b.setAttribute("aria-label", on ? "換成雪道地圖" : "換成衛星實景"); }
+  }
+  // 每天的山依那天的高度上色：谷底灰綠、山腰淡雪、山頂雪白
+  function paintDay(d) {
+    const zs = d.track.map((q) => q[3]), lo = Math.min(...zs), hi = Math.max(...zs), span = Math.max(200, hi - lo);
+    map.setPaintProperty("relief", "color-relief-color", ["interpolate", ["linear"], ["elevation"],
+      lo - span * 1.2, "#7f8f80", lo - span * .45, "#9aa996", lo - 40, "#c4cec8", lo + span * .45, "#e4eaef", hi, "#f6f8fa", hi + span, "#ffffff"]);
+    // 纜車：每段往上的空白，畫成一條直線
+    const f = [], tr = d.track;
+    for (let k = 0; k < tr.length - 1; k++) {
+      if (d.mode[k] !== 1) continue;
+      let b = k; while (b + 1 < tr.length - 1 && d.mode[b + 1] === 1) b++;
+      const a = tr[k], z = tr[b + 1];
+      if (z[3] - a[3] > 60) f.push({ type: "Feature", geometry: { type: "LineString", coordinates: [ll(a), ll(z)] } }, { type: "Feature", geometry: { type: "Point", coordinates: ll(a) } }, { type: "Feature", geometry: { type: "Point", coordinates: ll(z) } });
+      k = b;
+    }
+    map.getSource("lifts").setData({ type: "FeatureCollection", features: f });
+  }
+  // 立體：地形稍微誇張一點，山才看得出來
+  function setThree(on) {
+    three = on; localStorage.setItem("snowshow-replay-3d", on ? "1" : "0");
+    map.setTerrain(on ? { source: "dem", exaggeration: EXAG } : null);
+    const b = $("#dim"); b.textContent = on ? "平面" : "立體"; b.setAttribute("aria-label", on ? "換成平面地圖" : "換成立體地形");
+    if (!day) return;
+    if (tracking) map.easeTo({ pitch: on ? 62 : 0, bearing: on ? day.view : 0, duration: still ? 0 : 900 });  // 高度交給 follow() 校正
+    else overview(true, $("#end").hidden ? 0 : (wide ? 210 : 240));
+  }
+  const line = (pts) => ({ type: "Feature", geometry: { type: "LineString", coordinates: pts } });
+  const ll = (q) => [q[2], q[1]];
+
+  // 地圖上的點：橘點、小旗子、照片小圓
+  function pinAt(html, cls = "") {
+    const el = document.createElement("div"); el.className = cls; el.innerHTML = html;
+    const m = new maplibregl.Marker({ element: el, anchor: "center", opacityWhenCovered: "1" });
+    m.on_ = false;
+    m.show = () => { if (!m.on_) { m.addTo(map); m.on_ = true; } return m; };
+    m.hide = () => { if (m.on_) { m.remove(); m.on_ = false; } return m; };
+    return m;
+  }
+  const me = pinAt('<div class="me"></div>', "me-wrap").setLngLat([0, 0]);
+  const flag = pinAt('<div class="flag"><span></span></div>');
+
+  let toastOff;
+  function toast(text) {
+    const el = $("#toast"); el.textContent = text; el.classList.add("show");
+    clearTimeout(toastOff); toastOff = setTimeout(() => el.classList.remove("show"), 2600);
+  }
+
+  // 鏡頭：先看整天的路，再拉近、斜斜地跟著人走，走完再拉遠
+  const safe = () => ({ top: wide ? 250 : Math.round(innerHeight * .42), left: wide ? 120 : 50, right: wide ? Math.min(innerWidth * .34, 440) + 100 : 50, bottom: wide ? 150 : 150 });
+  let tracking = false, near = 15;
+  const busy = () => map.isMoving() && map._flying;
+  function follow(here) {
+    if (!tracking || still || map._flying) return;
+    // 剛用時間軸跳過去：鏡頭直接到橘點那裡
+    if (follow.jump) { follow.jump = false; map.stop(); map.jumpTo({ center: ll(here), elevation: groundAt(ll(here), here[3]), padding: safe() }); return; }
+    // 平順地跟拍：每一格都把鏡頭往橘點靠一點，約半秒追上一半的距離
+    const now = performance.now(), dt = Math.min(100, now - (follow.last || now)); follow.last = now;
+    if (!playing || map.isEasing()) {
+      // 停著的時候也檢查：地形晚到、高度差太多就馬上校正
+      if (!map.isEasing()) { const g = groundAt(map.getCenter(), here[3]); if (Math.abs(map.getCenterElevation() - g) > 20) map.jumpTo({ elevation: g }); }
+      return;
+    }
+    const c = map.getCenter(), k = 1 - Math.exp(-dt / 700);
+    const to = [c.lng + (here[2] - c.lng) * k, c.lat + (here[1] - c.lat) * k];
+    map.jumpTo({ center: to, elevation: groundAt(to, here[3]), padding: safe() });
+  }
+  // 鏡頭對準的那一點的地面高度。MapLibre 只在鏡頭不動時才更新這個高度，
+  // 我們的鏡頭一直在動，地形又常常比鏡頭晚到，不自己給就會停在舊的高度（看到天空或鑽進山裡）
+  const EXAG = 1.4;
+  function groundAt(lngLat, z) {
+    if (!three) return 0;
+    const e = map.queryTerrainElevation(lngLat);
+    return e ? e : (z || 0) * EXAG;  // 地形還沒載到：先用 GPS 的高度
+  }
+  function zoomIn(cb) {
+    const q = day.track.find((q) => q[0] >= T) || day.track[0];
+    map._flying = true; tracking = true;
+    map.flyTo({ center: ll(q), zoom: near, pitch: three ? 62 : 0, bearing: three ? day.view : 0, padding: safe(), duration: still ? 0 : 2200, essential: true });
+    // 保險：飛行被打斷、沒收到 moveend 時，時間到也放開鏡頭
+    let done = false; const end = () => { if (done) return; done = true; map._flying = false; cb && cb(); };
+    map.once("moveend", end); setTimeout(end, (still ? 0 : 2200) + 600);
+  }
+  function overview(animate, low = 0) {
+    tracking = false; map.stop(); map._flying = false;
+    const pad = { top: wide ? 230 : 250, left: wide ? 40 : 20, right: wide ? Math.min(innerWidth * .34, 440) + 40 : 20, bottom: (wide ? 110 : 120) + low };
+    const bearing = three ? day.view : 0;
+    // 自己算縮放：把路線轉到鏡頭方向，看要多大才放得進可用的畫面
+    const el = map.getContainer(), W = el.clientWidth - pad.left - pad.right, H = el.clientHeight - pad.top - pad.bottom;
+    const merc = (q) => [(q[2] + 180) / 360 * 512, (180 - Math.log(Math.tan(Math.PI / 4 + q[1] * Math.PI / 360)) * 180 / Math.PI) / 360 * 512];
+    const a = -bearing * Math.PI / 180, step = Math.max(1, Math.floor(day.track.length / 400));
+    let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9, mx0 = 1e9, mx1 = -1e9, my0 = 1e9, my1 = -1e9;
+    for (let k = 0; k < day.track.length; k += step) {
+      const [mx, my] = merc(day.track[k]);
+      const rx = mx * Math.cos(a) - my * Math.sin(a), ry = mx * Math.sin(a) + my * Math.cos(a);
+      x0 = Math.min(x0, rx); x1 = Math.max(x1, rx); y0 = Math.min(y0, ry); y1 = Math.max(y1, ry);
+      mx0 = Math.min(mx0, mx); mx1 = Math.max(mx1, mx); my0 = Math.min(my0, my); my1 = Math.max(my1, my);
+    }
+    const zoom = Math.min(16, Math.log2(Math.min(W / (x1 - x0 || 1e-6), H / (y1 - y0 || 1e-6)))) + (three ? .3 : -.2);
+    const rx = (x0 + x1) / 2, ry = (y0 + y1) / 2, cx = rx * Math.cos(a) + ry * Math.sin(a), cy = -rx * Math.sin(a) + ry * Math.cos(a);
+    const center = [cx / 512 * 360 - 180, 360 / Math.PI * Math.atan(Math.exp((180 - cy / 512 * 360) * Math.PI / 180)) - 90];
+    const zs = day.track.map((q) => q[3]).sort((a, b) => a - b);
+    const opt = { center, elevation: groundAt(center, zs[zs.length >> 1]), zoom, bearing, pitch: three ? 48 : 0, padding: three ? { ...pad, bottom: pad.bottom + 30 } : pad };
+    if (animate && !still) map.flyTo({ ...opt, duration: 2000 }); else map.jumpTo(opt);
+    return opt.zoom;
+  }
+  map.on("dragstart", () => { tracking = false; });
+
+  let day, T, T0, T1, playing = false, hold = 0, speed = 1, last = 0, shown = 0, marks = [];
+  // 節奏：滑雪照實際時間走；坐纜車快兩倍；休息、吃飯快五倍。一整天約七十秒
+  const PACE = { "-1": 1, "1": 2, "0": 5 };
+  let unit = 1;
+  const at = (t) => { const tr = day.track; let lo = 0, hi = tr.length - 1; if (t < tr[0][0]) return -1; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (tr[m][0] <= t) lo = m; else hi = m - 1; } return lo; };
+  const modeAt = (t) => { const k = at(t); return k < 0 || t > day.track.at(-1)[0] ? 0 : day.mode[k]; };
+  const RATE = () => unit * PACE[modeAt(T)] * speed;
+
+  // 先把每天看一遍：每個點在做什麼、第幾趟纜車、最快的一段
+  function study(d) {
+    const tr = d.track, n = tr.length;
+    // 每個點在做什麼：往上是纜車，往下是在滑，沒什麼動是休息
+    // Strava 坐纜車時會自動暫停，所以纜車是一段沒紀錄、高度往上的空白
+    d.mode = tr.map((q, k) => {
+      const nx = tr[k + 1];
+      if (nx && nx[0] - q[0] >= 45) { const dz = nx[3] - q[3]; return dz > 20 ? 1 : dz < -20 ? -1 : 0; }
+      let a = k, b = k;
+      while (a > 0 && q[0] - tr[a - 1][0] <= 30 && tr[a][0] - tr[a - 1][0] < 45) a--;
+      while (b < n - 1 && tr[b + 1][0] - q[0] <= 30 && tr[b + 1][0] - tr[b][0] < 45) b++;
+      const dt = tr[b][0] - tr[a][0];
+      if (dt < 6) return -1;
+      const vz = (tr[b][3] - tr[a][3]) / dt;
+      const dx = Math.hypot((tr[b][1] - tr[a][1]) * 111195, (tr[b][2] - tr[a][2]) * 111195 * Math.cos(q[1] * Math.PI / 180)) / dt;
+      return vz > .8 ? 1 : dx < .7 ? 0 : -1;
+    });
+    // 算第幾趟：每段往上超過 60 公尺算一趟纜車
+    d.lap = []; let lap = 0, base = null, counted = false;
+    tr.forEach((q, k) => {
+      if (d.mode[k] === 1) {
+        if (base === null) { base = q[3]; counted = false; }
+        if (!counted && (tr[k + 1] || q)[3] - base > 60) { lap++; counted = true; }
+      } else if (d.mode[k] === -1) base = null;
+      d.lap.push(lap);
+    });
+    d.laps = lap;
+    // 這天最快的一刻：往下滑、十秒內走最遠的那段
+    d.fast = null;
+    for (let k = 0; k < n; k++) {
+      let b = k; while (b < n - 1 && tr[b + 1][0] - tr[k][0] <= 12 && tr[b + 1][0] - tr[b][0] < 20) b++;
+      const dt = tr[b][0] - tr[k][0]; if (dt < 8 || tr[b][3] - tr[k][3] > -5) continue;
+      let dist = 0; for (let j = k; j < b; j++) dist += Math.hypot((tr[j + 1][1] - tr[j][1]) * 111195, (tr[j + 1][2] - tr[j][2]) * 111195 * Math.cos(tr[j][1] * Math.PI / 180));
+      const v = dist / dt * 3.6;
+      if (v < 120 && (!d.fast || v > d.fast.v)) d.fast = { v, t: tr[b][0], lat: tr[b][1], lon: tr[b][2] };
+    }
+    // 這天滑下來的總高度：高度往下掉超過 15 公尺才算，濾掉 GPS 的抖動
+    const zs = tr.map((q, k) => { const w = tr.slice(Math.max(0, k - 2), k + 3).map((x) => x[3]).sort((a, b) => a - b); return w[w.length >> 1]; });
+    let ref = zs[0], down = 0;
+    for (const v of zs) { if (v < ref - 15) { down += ref - v; ref = v; } else if (v > ref) ref = v; }
+    d.down = Math.round(down);
+    // 整天的範圍，和鏡頭的方向：從山腳看向山頂
+    const lons = tr.map((q) => q[2]), lats = tr.map((q) => q[1]);
+    d.box = [[Math.min(...lons), Math.min(...lats)], [Math.max(...lons), Math.max(...lats)]];
+    const sorted = [...tr].sort((a, b) => a[3] - b[3]), k10 = Math.max(1, Math.floor(n / 10));
+    const avg = (arr, i) => arr.reduce((s, q) => s + q[i], 0) / arr.length;
+    const lo = sorted.slice(0, k10), hi = sorted.slice(-k10);
+    const dx = (avg(hi, 2) - avg(lo, 2)) * Math.cos(avg(lo, 1) * Math.PI / 180), dy = avg(hi, 1) - avg(lo, 1);
+    d.view = Math.round(Math.atan2(dx, dy) * 180 / Math.PI);
+  }
+  // 書架只有小索引；點到哪一天才去拿那天的完整軌跡和照片
+  function load(i) {
+    const d = REPLAY[i];
+    return d.ready || (d.ready = fetch(`assets/replay/d/${i}.json?v=${REPLAY_V}`).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then((x) => { d.track = x.track; d.pics = x.pics; study(d); }).catch((e) => { d.ready = null; throw e; }));
+  }
+
+  let cur = -1;
+  function pick(i) {
+    const wait = setTimeout(() => { toast("地圖載入中…"); clearTimeout(toastOff); }, 250);  // 一直顯示到載好
+    Promise.all([load(i), mapReady]).then(() => {
+      clearTimeout(wait); $("#toast").classList.remove("show"); show(i);
+      if (REPLAY[i + 1]) load(i + 1).catch(() => {});  // 順便先拿下一天
+    }, () => { clearTimeout(wait); toast("這天沒載到，按「換一天」再選一次"); });
+  }
+  function show(i) {
+    day = REPLAY[i]; cur = i;
+    shelf.querySelectorAll(".card").forEach((x) => x.toggleAttribute("aria-current", +x.dataset.i === i));
+    if (shelf.querySelector('[aria-current]')) shelf.querySelector('[aria-current]').setAttribute("aria-current", "true");
+    $("#when").textContent = longDate(day.date);
+    $("#where").textContent = day.name;
+    map.getSource("ghost").setData(line(day.track.map(ll))); paintDay(day);
+    near = Math.min(15, overview(false) + (wide ? .9 : .8));
+    T0 = Math.min(day.track[0][0], ...day.pics.map((p) => p.t)) - 60; T1 = Math.max(day.track.at(-1)[0], ...day.pics.map((p) => p.t));
+    marks.forEach((m) => m.hide());
+    marks = day.pics.map((p) => {
+      const m = pinAt(`<div class="photo"><button type="button" class="pin" aria-label="看 ${clock(p.t)} 的照片"><img src="${p.src}" alt=""></button></div>`).setLngLat([p.lon, p.lat]);
+      m.pic = p;
+      m.getElement().querySelector(".pin").addEventListener("click", (e) => { e.stopPropagation(); open(p); });
+      return m;
+    });
+    const tr = day.track, n = tr.length;
+    let eff = (tr[0][0] - T0) / 5 + (T1 - tr[n - 1][0]) / 5;
+    for (let k = 0; k < n - 1; k++) eff += (tr[k + 1][0] - tr[k][0]) / PACE[day.mode[k]];
+    unit = eff / (still ? 120 : 70);
+    flag.hide();
+    if (day.fast) flag.setLngLat([day.fast.lon, day.fast.lat]);
+    // 時間軸上的山：當天高度的起伏
+    const zs = tr.map((q) => q[3]), lo = Math.min(...zs) - 20, hi = Math.max(...zs);
+    const X = (s) => ((s - T0) / (T1 - T0)) * 1000, Y = (z) => 100 - ((z - lo) / (hi - lo)) * 92;
+    const step = Math.max(1, Math.floor(n / 400));
+    let d = `M${X(tr[0][0]).toFixed(1)},100`;
+    for (let k = 0; k < n; k += step) d += `L${X(tr[k][0]).toFixed(1)},${Y(tr[k][3]).toFixed(1)}`;
+    d += `L${X(tr[n - 1][0]).toFixed(1)},${Y(tr[n - 1][3]).toFixed(1)}`;
+    $("#hilledge").setAttribute("d", d.replace(/^M[^L]+L/, "M"));
+    d += `L${X(tr[n - 1][0]).toFixed(1)},100Z`;
+    $("#hillall").setAttribute("d", d); $("#hillwent").setAttribute("d", d);
+    $("#ticks").innerHTML = day.pics.map((p) => `<i style="left:${((p.t - T0) / (T1 - T0)) * 100}%"></i>`).join("");
+    $("#holes").innerHTML = "<i></i>".repeat(day.laps); $("#holes").style.setProperty("--cols", Math.ceil(day.laps / Math.ceil(day.laps / 12))); $("#pass").hidden = !day.laps; draw.punched = 0;
+    $("#end").hidden = true;
+    seek(T0); play(false);
+    clearTimeout(pick.wait);
+    if (!still) pick.wait = setTimeout(() => zoomIn(() => play(true)), 1300); else play(true);
+  }
+
+  // 跳到某個時間：之前的照片都變成小圓，之後的收起來
+  function seek(t) {
+    if (map._flying) map.stop();  // 拉近到一半就跳時間：先停掉飛行
+    T = Math.max(T0, Math.min(T1, t)); hold = 0; follow.jump = true; preload(T); flash.classList.remove("show");
+    shown = 0; $("#toast").classList.remove("show");
+    if (day.fast && day.fast.t <= T) showFlag(); else flag.hide();
+    marks.forEach((m) => { const el = m.getElement().firstChild; if (m.pic.t <= T) { m.show(); el.classList.add("small"); el.classList.remove("new"); shown++; } else m.hide(); });
+    spread();
+    draw();
+  }
+
+  function draw() {
+    const tr = day.track;
+    let k = tr.findIndex((p) => p[0] > T); if (k < 0) k = tr.length;
+    const path = tr.slice(0, k).map(ll);
+    let here = tr[Math.max(0, k - 1)];
+    const mk = Math.max(0, k - 1), mode = modeAt(T);
+    const say = [["停一下", "#8aa0b3"], ["搭纜車上山", "#3d8bff"], ["滑下來", "#ff6a3d"]][mode === 1 ? 1 : mode === -1 ? 2 : 0];
+    if ($("#doing").textContent !== say[0]) { $("#doing").textContent = say[0]; $("#dot").style.setProperty("--c", say[1]); }
+    $("#laps").textContent = day.lap[mk] ? `第 ${day.lap[mk]} 趟纜車` : "";
+    // 纜車票打洞：坐到第幾趟就打到第幾個洞，播放中剛打的那個會「喀」一下
+    const n = T >= day.track[0][0] ? day.lap[mk] : 0;
+    if (n !== draw.punched) {
+      const hs = $("#holes").children;
+      [...hs].forEach((h, i) => { h.classList.toggle("hit", i < n); h.classList.remove("now"); });
+      if (playing && n === draw.punched + 1 && hs[n - 1]) { const h = hs[n - 1]; h.classList.add("now"); setTimeout(() => h.classList.remove("now"), 800); }
+      draw.punched = n;
+    }
+    if (k > 0 && k < tr.length) { const a = tr[k - 1], b = tr[k], f = (T - a[0]) / Math.max(1, b[0] - a[0]); here = [T, a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f, a[3] + (b[3] - a[3]) * f]; path.push(ll(here)); }
+    map.getSource("went").setData(line(path));
+    me.setLngLat(ll(here)).show(); me.getElement().firstChild.classList.toggle("lift", mode === 1);
+    $("#clock").textContent = clock(T);
+    // 下午的光比較暖，傍晚再暗一點
+    const h = T / 3600;
+    document.body.style.setProperty("--warm", Math.max(0, Math.min(1, (h - 12.5) / 4)).toFixed(3));
+    $("#alt").textContent = `${Math.round(here[3]).toLocaleString("en-US")} 公尺`;
+    $("#seek").value = Math.round(((T - T0) / (T1 - T0)) * 1000);
+    $("#wentrect").setAttribute("width", ((T - T0) / (T1 - T0)) * 1000);
+    follow(here);
+  }
+
+  // 照片小圓疊在一起時，繞著原地排成一圈
+  function spread() {
+    const on = marks.filter((m) => m.on_);
+    const pts = on.map((m) => map.project(m.getLngLat()));
+    const used = new Array(on.length).fill(false);
+    on.forEach((m, i) => {
+      if (used[i]) return;
+      const g = [i]; used[i] = true;
+      for (let j = i + 1; j < on.length; j++) if (!used[j] && pts[i].dist(pts[j]) < 30) { g.push(j); used[j] = true; }
+      g.forEach((j, k) => {
+        const rad = g.length > 1 ? 16 + g.length * 3 : 0, a = (k / g.length) * Math.PI * 2 - Math.PI / 2;
+        on[j].getElement().firstChild.style.translate = `${(Math.cos(a) * rad).toFixed(1)}px ${(Math.sin(a) * rad).toFixed(1)}px`;
+      });
+    });
+  }
+  map.on("moveend", () => marks.length && spread());
+
+  // 走到拍照的那一刻：照片跳出來，停一下，再縮成小圓
+  const flash = $("#flash");
+  let flashOff;
+  // 照片說明：幾點、多高、當時在做什麼
+  const doingWhen = (t) => ({ 1: "坐纜車時拍的", 0: "停下來拍的", "-1": "滑到一半拍的" })[modeAt(t)];
+  const caption = (p) => `${clock(p.t)}・${p.z.toLocaleString("en-US")} 公尺・${doingWhen(p.t)}`;
+  // 先把接下來兩張照片載好，跳出來時才不會是空白
+  const loaded = new Set();
+  function preload(t) {
+    day.pics.filter((p) => p.t > t).slice(0, 2).forEach((p) => { if (!loaded.has(p.src)) { loaded.add(p.src); new Image().src = p.src; } });
+  }
+  function reveal(m) {
+    m.show();
+    const el = m.getElement().firstChild, p = m.pic, k = day.pics.indexOf(p);
+    el.classList.add("small", "new"); spread();
+    flash.style.setProperty("--r", (((k * 37) % 7) - 3) + "deg");
+    flash.querySelector("img").src = p.src;
+    flash.querySelector("figcaption").textContent = caption(p);
+    preload(p.t);
+    flash.classList.add("show");
+    hold = still ? 2000 : 2800;
+    clearTimeout(flashOff);
+    flashOff = setTimeout(() => { flash.classList.remove("show"); el.classList.remove("new"); }, hold - 250);
+  }
+
+  function tick(now) {
+    const dt = Math.min(100, now - last); last = now;
+    if (playing) {
+      if (hold > 0) hold -= dt;
+      else {
+        const next = T + (RATE() * dt) / 1000;
+        const m = marks.find((m) => m.pic.t > T && m.pic.t <= next);
+        T = m ? m.pic.t : Math.min(next, T1);
+        if (m) { reveal(m); shown++; }
+        if (day.fast && day.fast.t > T - (RATE() * dt) / 1000 && day.fast.t <= T) { showFlag(); toast(`這天最快的一段：${Math.round(day.fast.v)} km/h`); }
+        draw();
+        if (T >= T1) finish();
+      }
+    }
+    requestAnimationFrame(tick);
+  }
+
+  function showFlag() { flag.show(); flag.getElement().querySelector("span").textContent = `${Math.round(day.fast.v)} km/h`; }
+
+  function play(on) {
+    if (on && !tracking && !still && !map._flying) { const wasEnd = T >= T1; if (wasEnd) seek(T0); return zoomIn(() => play(true)); }
+    playing = on; $("#bar").classList.toggle("playing", on);
+    $("#go").setAttribute("aria-label", on ? "暫停" : "播放");
+    if (on && T >= T1) seek(T0);
+    if (on) $("#end").hidden = true;
+  }
+  function finish() {
+    play(false); overview(true, wide ? 210 : 240);
+    const [, mm, dd] = day.date.split("-");
+    $("#endsay").textContent = `${+mm} 月 ${+dd} 日，${day.name}${/[A-Za-z.]$/.test(day.name) ? " " : ""}的一天`;
+    const n = (v) => v.toLocaleString("en-US");
+    $("#stats").innerHTML = [["纜車", `${day.laps}<small>趟</small>`], ["滑下來", `${n(day.down)}<small>公尺</small>`], ["最快", day.fast ? `${Math.round(day.fast.v)}<small>km/h</small>` : "—"], ["照片", day.pics.length ? `${day.pics.length}<small>張</small>` : "—"]]
+      .map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
+    // 同一趟旅行還有下一天，就可以接著看
+    const tp = trips.find((x) => x.days.includes(cur)), nx = tp && tp.days[tp.days.indexOf(cur) + 1];
+    const nb = $("#next");
+    if (nx !== undefined) { const d = REPLAY[nx], [, m2, d2] = d.date.split("-"); nb.textContent = `接著看 ${+m2}/${+d2} ${d.name}`; nb.dataset.i = nx; nb.hidden = false; }
+    else nb.hidden = true;
+    $("#end").hidden = false;
+    (nb.hidden ? $("#again") : nb).focus({ preventScroll: true });
+  }
+  function open(p) {
+    const box = $("#look"); box.querySelector("img").src = p.src; box.querySelector("figcaption").textContent = `${day.name}　${caption(p)}`;
+    box.hidden = false; box.focus();
+    open.resume = playing; if (playing) play(false);
+  }
+  // 這天的線：把整天畫成一張雪道地圖風的紀念圖，山頂朝上
+  async function poster(d) {
+    await document.fonts.ready;
+    const W = 1080, H = 1350, c = document.createElement("canvas"); c.width = W; c.height = H;
+    const g = c.getContext("2d"), F = '"Chiron GoRound TC","PingFang TC",sans-serif', INK = "#14304a", SOFT = "#5d7489", RED = "#e8462e";
+    g.fillStyle = "#fbfaf6"; g.fillRect(0, 0, W, H);
+    // 紙上淡淡的雪坡：從下往上漸白
+    const sky = g.createLinearGradient(0, 300, 0, 1080); sky.addColorStop(0, "#fbfaf6"); sky.addColorStop(1, "#e9eff4");
+    g.fillStyle = sky; g.fillRect(40, 300, W - 80, 780);
+    g.fillStyle = SOFT; g.font = `600 30px ${F}`; g.fillText("那天的路・SnowShow", 80, 110);
+    g.fillStyle = INK; g.font = `800 92px ${F}`; g.fillText(d.name, 76, 212);
+    const [y, m, dd] = d.date.split("-").map(Number);
+    g.fillStyle = SOFT; g.font = `600 36px ${F}`; g.fillText(`${y} 年 ${m} 月 ${dd} 日`, 80, 268);
+    // 路線：依「山腳看向山頂」的方向轉，山頂在上
+    const tr = d.track, a = d.view * Math.PI / 180, k0 = Math.cos(tr[0][1] * Math.PI / 180);
+    const P = (lat, lon) => { const x = lon * k0 * 111.2, yy = lat * 111.2; return [x * Math.cos(a) - yy * Math.sin(a), -(x * Math.sin(a) + yy * Math.cos(a))]; };
+    const pts = tr.map((q) => P(q[1], q[2])), xs = pts.map((q) => q[0]), ys = pts.map((q) => q[1]);
+    const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+    const bx = 110, by = 340, bw = W - 220, bh = 700, s = Math.min(bw / (x1 - x0 || 1), bh / (y1 - y0 || 1));
+    const ox = bx + (bw - (x1 - x0) * s) / 2, oy = by + (bh - (y1 - y0) * s) / 2;
+    const S = ([x, yy]) => [ox + (x - x0) * s, oy + (yy - y0) * s];
+    g.lineJoin = g.lineCap = "round";
+    const runs = () => { g.beginPath(); for (let k = 0; k < tr.length - 1; k++) { if (d.mode[k] === 1 || tr[k + 1][0] - tr[k][0] >= 45) continue; const [ax, ay] = S(pts[k]), [zx, zy] = S(pts[k + 1]); g.moveTo(ax, ay); g.lineTo(zx, zy); } g.stroke(); };
+    g.strokeStyle = "#fff"; g.lineWidth = 13; runs();
+    g.strokeStyle = RED; g.lineWidth = 6.5; runs();
+    // 纜車：直線，兩頭是站
+    for (let k = 0; k < tr.length - 1; k++) {
+      if (d.mode[k] !== 1) continue;
+      let b = k; while (b + 1 < tr.length - 1 && d.mode[b + 1] === 1) b++;
+      if (tr[b + 1][3] - tr[k][3] > 60) {
+        const [ax, ay] = S(pts[k]), [zx, zy] = S(pts[b + 1]);
+        g.strokeStyle = "#1c2b3d8c"; g.lineWidth = 2; g.beginPath(); g.moveTo(ax, ay); g.lineTo(zx, zy); g.stroke();
+        for (const [px, py] of [[ax, ay], [zx, zy]]) { g.beginPath(); g.arc(px, py, 5, 0, 7); g.fillStyle = "#1c2b3d"; g.fill(); g.lineWidth = 2.5; g.strokeStyle = "#fff"; g.stroke(); }
+      }
+      k = b;
+    }
+    // 拍照的地方
+    d.pics.forEach((q) => { const [px, py] = S(P(q.lat, q.lon)); g.beginPath(); g.arc(px, py, 7, 0, 7); g.fillStyle = INK; g.fill(); g.lineWidth = 3; g.strokeStyle = "#fff"; g.stroke(); });
+    // 最快的地方插一面小旗
+    if (d.fast) {
+      const [px, py] = S(P(d.fast.lat, d.fast.lon)), label = `${Math.round(d.fast.v)} km/h`;
+      g.fillStyle = INK; g.fillRect(px - 1.5, py - 52, 3, 52);
+      g.font = `700 26px ${F}`; const w = g.measureText(label).width + 22;
+      g.beginPath(); g.roundRect(px + 1.5, py - 52, w, 36, [0, 6, 6, 0]); g.fill();
+      g.fillStyle = "#fff"; g.fillText(label, px + 12, py - 25);
+    }
+    // 下面四個數字
+    const n = (v) => v.toLocaleString("en-US");
+    const st = [[d.laps, "趟", "纜車"], [n(d.down), "公尺", "滑下來"], [d.fast ? Math.round(d.fast.v) : "—", d.fast ? "km/h" : "", "最快"], [d.pics.length || "—", d.pics.length ? "張" : "", "照片"]];
+    // 依實際寬度排開，四組平均分配剩下的空間
+    const wd = st.map(([v, u]) => { g.font = `800 60px ${F}`; const a = g.measureText(String(v)).width; g.font = `700 26px ${F}`; return a + (u ? 6 + g.measureText(u).width : 0); });
+    const gap = (W - 160 - wd.reduce((s, w) => s + w, 0)) / 3;
+    let x = 80;
+    st.forEach(([v, u, label], i) => {
+      g.fillStyle = INK; g.font = `800 60px ${F}`; g.fillText(String(v), x, 1160);
+      const vw = g.measureText(String(v)).width; g.font = `700 26px ${F}`; g.fillText(u, x + vw + 6, 1160);
+      g.fillStyle = SOFT; g.font = `600 28px ${F}`; g.fillText(label, x, 1204);
+      x += wd[i] + gap;
+    });
+    // 打滿洞的一日券
+    if (d.laps) {
+      const tx = 80, ty = 1240, th = 56, cols = Math.min(d.laps, 22), hw = Math.min(30, (W - 160 - 140) / cols - 8);
+      g.fillStyle = "#fff"; g.beginPath(); g.roundRect(tx, ty, W - 160, th, 10); g.fill(); g.strokeStyle = "#14304a22"; g.lineWidth = 2; g.stroke();
+      g.fillStyle = RED; g.beginPath(); g.roundRect(tx, ty, 96, th, [10, 0, 0, 10]); g.fill();
+      g.fillStyle = "#fff"; g.font = `800 24px ${F}`; g.fillText("一日券", tx + 12, ty + 37);
+      for (let i = 0; i < Math.min(d.laps, cols); i++) { const cx = tx + 122 + i * (hw + 8) + hw / 2; g.beginPath(); g.arc(cx, ty + th / 2, hw / 2, 0, 7); g.fillStyle = "#c9d5df"; g.fill(); }
+    }
+    return c.toDataURL("image/png");
+  }
+  async function openPoster() {
+    const box = $("#look"), src = await poster(day);
+    box.classList.add("poster"); box.querySelector("img").src = src;
+    box.querySelector("img").alt = `${day.name} ${day.date} 這天的路線紀念圖`;
+    box.querySelector("figcaption").textContent = matchMedia("(hover:none)").matches ? "長按圖片就能存起來" : "按右鍵就能另存圖片";
+    box.hidden = false; box.focus();
+  }
+  function closeLook() {
+    $("#look").classList.remove("poster"); $("#look").querySelector("img").alt = "";
+    $("#look").hidden = true;
+    if (open.resume) { open.resume = false; play(true); }
+  }
+
+  $("#go").addEventListener("click", () => play(!playing));
+  $("#next").addEventListener("click", (e) => pick(+e.currentTarget.dataset.i));
+  $("#again").addEventListener("click", () => { seek(T0); play(true); });
+  $("#drawit").addEventListener("click", openPoster);
+  $("#seek").addEventListener("input", (e) => { seek(T0 + (e.target.value / 1000) * (T1 - T0)); });
+  // 用手指或滑鼠：點哪裡就跳到哪裡，按住可以拖（iPhone 的原生滑桿只認得拖圓點）
+  {
+    const s = $("#seek"); let held = null;
+    const to = (e) => {
+      const b = s.getBoundingClientRect(), f = Math.max(0, Math.min(1, (e.clientX - b.left - 9) / (b.width - 18)));
+      s.value = Math.round(f * 1000); seek(T0 + f * (T1 - T0));
+    };
+    s.addEventListener("pointerdown", (e) => { if (e.button) return; e.preventDefault(); held = e.pointerId; s.setPointerCapture(held); s.focus({ preventScroll: true }); to(e); });
+    s.addEventListener("pointermove", (e) => { if (e.pointerId === held) to(e); });
+    const let_ = (e) => { if (e.pointerId === held) held = null; };
+    s.addEventListener("pointerup", let_); s.addEventListener("pointercancel", let_);
+  }
+  $("#speed").addEventListener("click", (e) => { speed = speed === 1 ? 3 : 1; e.target.textContent = speed === 1 ? "快" : "更快"; });
+  $("#look").addEventListener("click", closeLook);
+  addEventListener("keydown", (e) => { if (e.key === "Escape") { if (!$("#look").hidden) closeLook(); else if (!shelf.hidden && day) shelf.hidden = true; } if (e.key === " " && e.target === document.body && shelf.hidden && day) { e.preventDefault(); play(!playing); } });
+
+  // 選一天的書架：日期相隔五天以上算另一趟旅行
+  const TRIP = { "2019-01": "妙高", "2020-02": "長野", "2023-01": "越後湯澤", "2023-08": "澳洲", "2024-02": "越後湯澤", "2025-02": "北海道", "2026-02": "惠斯勒" };
+  const trips = [];
+  REPLAY.forEach((d, i) => {
+    const prev = trips.at(-1), day0 = Date.parse(d.date);
+    if (!prev || day0 - prev.last > 5 * 864e5) trips.push({ key: d.date.slice(0, 7), days: [] });
+    trips.at(-1).days.push(i); trips.at(-1).last = day0;
+  });
+  function sketch(d) {
+    const step = Math.max(1, Math.floor(d.track.length / 300));
+    const k = Math.cos(d.track[0][1] * Math.PI / 180);
+    const xs = d.track.map((q) => q[2] * k), ys = d.track.map((q) => -q[1]);
+    const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+    const s = Math.min(144 / (x1 - x0 || 1), 82 / (y1 - y0 || 1)), ox = (160 - (x1 - x0) * s) / 2, oy = (100 - (y1 - y0) * s) / 2;
+    const X = (lat, lon) => (ox + (lon * k - x0) * s).toFixed(1), Y = (lat) => (oy + (-lat - y0) * s).toFixed(1);
+    const pts = d.track.filter((_, j) => j % step === 0).map((q) => `${X(q[1], q[2])},${Y(q[1])}`).join(" ");
+    const pics = d.pics.map((p) => `<circle cx="${X(p.lat, p.lon)}" cy="${Y(p.lat)}" r="2.2"/>`).join("");
+    return `<svg viewBox="0 0 160 100" aria-hidden="true"><polyline points="${pts}"/>${pics}</svg>`;
+  }
+  $("#trips").innerHTML = trips.map((tp) => {
+    const [y, m] = tp.key.split("-");
+    return `<section class="trip${tp.days.length > 1 ? " many" : ""}"><h3>${TRIP[tp.key] || REPLAY[tp.days[0]].name}<small>${y} 年 ${+m} 月</small></h3><div class="cards">${tp.days.map((i) => {
+      const d = REPLAY[i], [, mm, dd] = d.date.split("-");
+      return `<button type="button" class="card" data-i="${i}">${sketch(d)}<div class="meta"><b>${d.name}<small>${+mm}/${+dd}</small></b><span>${d.laps} 趟纜車・${d.pics.length ? d.pics.length + " 張照片" : "這天沒有照片"}</span></div></button>`;
+    }).join("")}</div></section>`;
+  }).join("");
+  const shelf = $("#shelf");
+  function openShelf() {
+    play(false); clearTimeout(pick.wait); shelf.hidden = false; shelf.scrollTop = 0;
+    (shelf.querySelector('[aria-current="true"]') || shelf.querySelector(".card")).focus({ preventScroll: true });
+  }
+  shelf.addEventListener("click", (e) => {
+    const c = e.target.closest(".card"); if (!c) return;
+    shelf.querySelectorAll(".card").forEach((x) => x.removeAttribute("aria-current")); c.setAttribute("aria-current", "true");
+    shelf.hidden = true; pick(+c.dataset.i); $("#go").focus({ preventScroll: true });
+  });
+  $("#change").addEventListener("click", openShelf);
+  requestAnimationFrame((n) => { last = n; tick(n); });
+  shelf.hidden = false;
+  mapReady.then(() => { setBase(real); setThree(three); });
+  // 整站的音樂喇叭（music.js 放在右下角）：這頁右下角是地圖出處，改放進按鈕列
+  addEventListener("DOMContentLoaded", () => { const s = document.querySelector(".sound.float"); if (s) { s.classList.remove("float"); $(".tools").append(s); } });
+
+  $("#dim").addEventListener("click", () => setThree(!three));
+})();
+</script>
+</body>
+</html>
