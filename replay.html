@@ -22,6 +22,9 @@ html,body{margin:0;height:100%;background:#dfe8ee;color:var(--ink);font:500 16px
 .maplibregl-canvas{filter:brightness(calc(1.02 - var(--warm,0) * .05)) sepia(calc(var(--warm,0) * .1))}
 body.real .maplibregl-canvas{filter:brightness(calc(1.03 - var(--warm,0) * .1)) sepia(calc(var(--warm,0) * .2))}
 .maplibregl-ctrl-attrib{font-size:11px}
+/* 地圖會接走所有手指動作，iPhone 從左緣滑回上一頁就失效；左邊留一條透明窄邊給它 */
+.edge{position:fixed;z-index:400;left:0;top:0;bottom:0;width:22px;touch-action:pan-y}
+@media(hover:hover){.edge{display:none}}
 #map{transition:background .3s}body.real #map{background:#3b4a40}
 .flag{position:relative;width:0;height:0}
 .flag::before{content:"";position:absolute;left:-1px;bottom:0;width:2px;height:30px;background:var(--ink)}
@@ -157,6 +160,7 @@ body.real .maplibregl-canvas{filter:brightness(calc(1.03 - var(--warm,0) * .1)) 
 </head>
 <body>
 <div id="map" aria-label="當天的滑雪路線地圖"></div>
+<div class="edge" aria-hidden="true"></div>
 
 <section class="head">
   <div class="when" id="when"></div>
